@@ -13,10 +13,10 @@ export async function generateMetadata() {
 }
 
 export default async function ProductsPage() {
-  const [products, categories] = await Promise.all([getProducts(), getCategories()]);
+  const [products, categories, s] = await Promise.all([getProducts(), getCategories(), getSettings()]);
   return (
     <>
-      <PageHero title="Our Products" intro="Precision machined components made to your drawing and specification." crumbs={[{ name: 'Products' }]} siteUrl={siteUrl()} />
+      <PageHero title="Our Products" intro={s.productsIntro} crumbs={[{ name: 'Products' }]} siteUrl={siteUrl()} />
       <section className="mx-auto max-w-6xl px-4 py-12">
         {categories.length > 0 && (
           <nav aria-label="Categories" className="mb-8 flex flex-wrap gap-2">

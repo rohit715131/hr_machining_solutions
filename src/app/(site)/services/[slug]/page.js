@@ -1,9 +1,10 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getService, getServices, getSettings, getSlugs } from '@/lib/data';
+import { getFaqs, getMachines, getService, getServices, getSettings, getSlugs } from '@/lib/data';
 import { Img, JsonLd, PageHero, Prose, siteUrl, telLink, waLink } from '@/components/site/ui';
 import QuoteForm from '@/components/site/QuoteForm';
+import { ChecklistAndMaterials, FaqBlock, HowToOrder, WhyUs } from '@/components/site/DetailInfo';
 
 export async function generateStaticParams() {
   const docs = await getSlugs('services');
@@ -34,7 +35,7 @@ export default function ServicePage({ params }) {
 
 async function ServiceContent({ params }) {
   const { slug } = await params;
-  const [sv, s, all] = await Promise.all([getService(slug), getSettings(), getServices()]);
+  const [sv, s, all, machines, faqs] = await Promise.all([getService(slug), getSettings(), getServices(), getMachines(), getFaqs()]);
   if (!sv) notFound();
   const url = siteUrl();
   return (
@@ -54,7 +55,13 @@ async function ServiceContent({ params }) {
             </ul>
           )}
           <Prose md={sv.content} />
-          <div className="mt-12 rounded-xl bg-zinc-50 p-6">
+          <div className="mt-12 space-y-12">
+            <WhyUs settings={s} machines={machines} what={sv.title.toLowerCase()} />
+            <HowToOrder settings={s} />
+            <ChecklistAndMaterials settings={s} />
+            <FaqBlock faqs={faqs} />
+          </div>
+          <div id="quote-box" className="mt-12 rounded-xl bg-zinc-50 p-6">
             <h2 className="text-xl font-bold">Request a quote for {sv.title.toLowerCase()}</h2>
             <p className="mb-5 mt-1 text-sm text-zinc-600">Upload your drawing and we&apos;ll get back to you quickly.</p>
             <QuoteForm page={`/services/${sv.slug}`} defaultService={sv.title} />

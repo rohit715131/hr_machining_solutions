@@ -34,6 +34,8 @@ function fieldToSchema(field) {
       return { type: pairShape, default: [] };
     case 'list':
       return { type: [String], default: [] };
+    case 'items':
+      return { type: [Schema.Types.Mixed], default: undefined };
     case 'ref':
       return { type: Schema.Types.ObjectId, ref: MODEL_NAMES[field.ref] };
     case 'seo':
@@ -51,7 +53,7 @@ function fieldToSchema(field) {
 
 function buildSchema(fields) {
   const def = {};
-  for (const f of fields) def[f.name] = fieldToSchema(f);
+  for (const f of fields) if (f.type !== 'heading') def[f.name] = fieldToSchema(f);
   return new Schema(def, { timestamps: true });
 }
 
@@ -62,6 +64,11 @@ function model(name, schemaFactory) {
 export function getModel(resourceKey) {
   const name = MODEL_NAMES[resourceKey];
   if (!name) return null;
+  // Register referenced models first so .populate() works in a fresh process
+  // (e.g. products → categories), not only when another page loaded them earlier.
+  for (const f of resources[resourceKey].fields) {
+    if (f.type === 'ref' && f.ref !== resourceKey) getModel(f.ref);
+  }
   return model(name, () => {
     const schema = buildSchema(resources[resourceKey].fields);
     if (resourceKey === 'leads') {

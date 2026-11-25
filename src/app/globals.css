@@ -6,6 +6,7 @@
   --color-gold: #c9a23a;
   --color-gold-light: #e2c063;
   --color-gold-dark: #9c7a1f;
+  --color-on-gold: #000000;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -28,7 +29,7 @@ body {
 .bg-machined {
   background-color: var(--color-ink);
   background-image:
-    radial-gradient(ellipse at 70% -10%, rgba(201, 162, 58, 0.18), transparent 55%),
+    radial-gradient(ellipse at 70% -10%, color-mix(in srgb, var(--color-gold) 18%, transparent), transparent 55%),
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px);
 }
 
@@ -258,7 +259,7 @@ details > summary::-webkit-details-marker {
 /* stepper */
 .hx-step-label, .hx-step-num { color: #71717a; animation-name: hx-step-on; }
 @keyframes hx-step-on {
-  0%, 24% { color: #e2c063; }
+  0%, 24% { color: var(--color-gold-light); }
   25%, 100% { color: #71717a; }
 }
 .hx-step-bar { transform: scaleX(0); animation-name: hx-step-bar; animation-timing-function: linear; }
@@ -284,7 +285,7 @@ details > summary::-webkit-details-marker {
   .hx *, .hx-gear, .hx-rise { animation: none !important; }
   .hx-stage { opacity: 0; }
   .hx-s3 { opacity: 1; }
-  .hx-step-3 .hx-step-label, .hx-step-3 .hx-step-num { color: #e2c063; }
+  .hx-step-3 .hx-step-label, .hx-step-3 .hx-step-num { color: var(--color-gold-light); }
   .hx-step-3 .hx-step-bar { transform: scaleX(1); }
 }
 
@@ -301,3 +302,137 @@ details > summary::-webkit-details-marker {
   .hx-label { opacity: 0; }
   .hx-label.hx-step-3 { opacity: 1; }
 }
+
+/* ───────── "How a job works" timeline ───────── */
+.ps-gear { transition: transform 0.6s ease; }
+.ps-step:hover .ps-gear { transform: rotate(120deg); }
+
+/* Connector fills as the section scrolls into view (progressive enhancement). */
+.ps-line { transform: scaleY(1); }
+@media (min-width: 768px) { .ps-line { transform: scaleX(1); } }
+@supports (animation-timeline: view()) {
+  .ps-line {
+    animation: ps-fill-y linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 55%;
+  }
+  .ps-step {
+    animation: ps-in linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 25%;
+  }
+  .ps-step:nth-child(3) { animation-range: entry 11% cover 31%; }
+  .ps-step:nth-child(4) { animation-range: entry 17% cover 37%; }
+  .ps-step:nth-child(5) { animation-range: entry 23% cover 43%; }
+  @media (min-width: 768px) { .ps-line { animation-name: ps-fill-x; } }
+}
+@keyframes ps-fill-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes ps-fill-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes ps-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-line, .ps-step { animation: none !important; transform: none; opacity: 1; }
+}
+
+/* Capabilities page */
+.se-gear { animation: hx-rotate 24s linear infinite; }
+.se-panel { animation: se-in 0.35s ease-out both; }
+@keyframes se-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .se-gear, .se-panel { animation: none !important; } }
+
+/* ───────── Blog article ───────── */
+.prose-cms h2, .prose-cms h3 { scroll-margin-top: 96px; }
+.prose-cms .h-anchor {
+  margin-left: 0.4em;
+  color: var(--color-gold);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.prose-cms h2:hover .h-anchor, .prose-cms h3:hover .h-anchor, .prose-cms .h-anchor:focus { opacity: 1; }
+
+.prose-article { color: #3f3f46; }
+.prose-article > p:first-child { font-size: 1.2em; line-height: 1.7; color: #27272a; }
+.prose-article h2 {
+  position: relative;
+  margin-top: 2.2em;
+  padding-left: 0.9rem;
+  font-size: 1.65rem;
+}
+.prose-article h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  bottom: 0.2em;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--color-gold);
+}
+/* numbered lists as gold step circles */
+.prose-article ol { list-style: none; padding-left: 0; counter-reset: step; }
+.prose-article ol > li {
+  position: relative;
+  counter-increment: step;
+  padding: 0.85rem 1rem 0.85rem 3.25rem;
+  border: 1px solid #e4e4e7;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+.prose-article ol > li + li { margin-top: 0.6rem; }
+.prose-article ol > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0.9rem;
+  top: 0.8rem;
+  display: flex;
+  width: 1.6rem;
+  height: 1.6rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.prose-article blockquote {
+  border-left: 4px solid var(--color-gold);
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: color-mix(in srgb, var(--color-gold) 8%, white);
+  padding: 1rem 1.25rem;
+  font-style: normal;
+  color: #27272a;
+}
+.prose-article code {
+  border-radius: 0.3rem;
+  background: #f4f4f5;
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+}
+.prose-article a { text-underline-offset: 3px; }
+
+/* reading progress bar */
+.read-progress { transform: scaleX(0); }
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    animation: read-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@supports not (animation-timeline: scroll()) {
+  .read-progress { display: none; }
+}
+@keyframes read-progress { to { transform: scaleX(1); } }
+
+/* Gallery */
+.gal-item { animation: se-in 0.4s ease-out both; }
+.gal-zoom { animation: gal-zoom 0.25s ease-out both; }
+@keyframes gal-zoom { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .gal-item, .gal-zoom { animation: none !important; } }
+
+/* Get a Quote hero */
+.gq-float { animation: gq-float 4s ease-in-out infinite; }
+.gq-float-2 { animation-delay: -2s; }
+@keyframes gq-float { 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .gq-float { animation: none; } }

@@ -15,7 +15,7 @@ export default async function ServicesPage() {
   const [services, s] = await Promise.all([getServices(), getSettings()]);
   return (
     <>
-      <PageHero title="Our Services" intro={`Machining job work and subcontracting for industries across ${s.serviceAreas?.join(', ') || s.city}.`} crumbs={[{ name: 'Services' }]} siteUrl={siteUrl()} />
+      <PageHero title="Our Services" intro={s.servicesIntro} crumbs={[{ name: 'Services' }]} siteUrl={siteUrl()} />
       <section className="mx-auto max-w-6xl px-4 py-12">
         {services.length === 0 ? (
           <p className="py-16 text-center text-zinc-500">Services will appear here soon.</p>

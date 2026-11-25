@@ -3,15 +3,11 @@ import { getFaqs, getIndustries, getMachines, getProducts, getServices, getSetti
 import { Img, JsonLd, ProductCard, SectionHeading, ServiceCard, telLink, waLink } from '@/components/site/ui';
 import QuoteForm from '@/components/site/QuoteForm';
 import HeroProcess from '@/components/site/HeroProcess';
+import ProcessSteps from '@/components/site/ProcessSteps';
 
 export const metadata = { alternates: { canonical: '/' } };
 
-const STEPS = [
-  { t: 'Send us the drawing', d: 'PDF, DXF, STEP or just a clear photo with sizes. WhatsApp is fine too.' },
-  { t: 'We call you with a price', d: 'After checking material, quantity and tolerance, we tell you the rate and how many days it will take.' },
-  { t: 'The job goes on the machine', d: 'Turning, milling or grinding, done here in our own shop.' },
-  { t: 'Checked, packed, sent', d: 'Sizes are checked before packing. We send it across Delhi NCR, or you can pick it up.' },
-];
+const HOME_SERVICES = 6;
 
 export default async function HomePage() {
   const [s, services, featured, latest, machines, industries, testimonials, faqs] = await Promise.all([
@@ -60,7 +56,7 @@ export default async function HomePage() {
             <div className="hx-rise hx-rise-3 mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href="/get-quote"
-                className="rounded-md bg-gold px-6 py-3 font-semibold text-black transition hover:bg-gold-light"
+                className="rounded-md bg-gold px-6 py-3 font-semibold text-on-gold transition hover:bg-gold-light"
               >
                 Send us your drawing
               </Link>
@@ -95,12 +91,26 @@ export default async function HomePage() {
       {/* SERVICES */}
       {services.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 py-16 md:py-20">
-          <SectionHeading title="What we do" intro="Turning, milling and grinding to your drawing. One piece or a full batch, same care either way." />
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <SectionHeading title={s.homeServicesTitle} intro={s.homeServicesIntro} />
+            {services.length > HOME_SERVICES && (
+              <Link href="/services" className="mb-10 text-sm font-semibold text-gold-dark hover:underline">
+                See all services
+              </Link>
+            )}
+          </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((sv) => (
+            {services.slice(0, HOME_SERVICES).map((sv) => (
               <ServiceCard key={sv._id} service={sv} />
             ))}
           </div>
+          {services.length > HOME_SERVICES && (
+            <div className="mt-8 text-center">
+              <Link href="/services" className="inline-block rounded-md border border-zinc-300 px-6 py-3 text-sm font-semibold transition hover:border-gold hover:text-gold-dark">
+                View all {services.length} services
+              </Link>
+            </div>
+          )}
         </section>
       )}
 
@@ -109,7 +119,7 @@ export default async function HomePage() {
         <section className="bg-zinc-50 py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-4">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <SectionHeading title="Some parts we make" />
+              <SectionHeading title={s.homeProductsTitle} />
               <Link href="/products" className="mb-10 text-sm font-semibold text-gold-dark hover:underline">
                 See all products
               </Link>
@@ -124,23 +134,7 @@ export default async function HomePage() {
       )}
 
       {/* PROCESS */}
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-[0.8fr_1.2fr] md:py-20">
-        <div>
-          <h2 className="text-2xl font-extrabold tracking-tight md:text-4xl">How a job works with us</h2>
-          <p className="mt-3 text-zinc-600">No long forms, no waiting for a sales team. You talk directly to the people running the machines.</p>
-        </div>
-        <ol className="divide-y divide-zinc-200 border-y border-zinc-200">
-          {STEPS.map((st, i) => (
-            <li key={st.t} className="flex gap-5 py-5">
-              <span className="w-6 shrink-0 pt-0.5 font-mono text-sm text-gold-dark">{i + 1}.</span>
-              <div>
-                <h3 className="font-bold">{st.t}</h3>
-                <p className="mt-1 text-zinc-600">{st.d}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <ProcessSteps settings={s} />
 
       {/* MACHINES + INDUSTRIES */}
       {(machines.length > 0 || industries.length > 0) && (
@@ -148,7 +142,7 @@ export default async function HomePage() {
           <div className="mx-auto grid max-w-6xl gap-12 px-4 md:grid-cols-2">
             {machines.length > 0 && (
               <div>
-                <h2 className="text-2xl font-extrabold md:text-3xl">Machines in our shop</h2>
+                <h2 className="text-2xl font-extrabold md:text-3xl">{s.homeMachinesTitle}</h2>
                 <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
                   {machines.slice(0, 6).map((m) => (
                     <li key={m._id} className="flex items-center justify-between py-3">
@@ -164,7 +158,7 @@ export default async function HomePage() {
             )}
             {industries.length > 0 && (
               <div>
-                <h2 className="text-2xl font-extrabold md:text-3xl">Who we usually work for</h2>
+                <h2 className="text-2xl font-extrabold md:text-3xl">{s.homeIndustriesTitle}</h2>
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {industries.map((ind) => (
                     <li key={ind._id} className="rounded-full border border-white/15 px-4 py-2 text-sm text-zinc-200">
@@ -182,7 +176,7 @@ export default async function HomePage() {
       {/* TESTIMONIALS */}
       {testimonials.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 py-16 md:py-20">
-          <SectionHeading title="What customers say" />
+          <SectionHeading title={s.homeTestimonialsTitle} />
           <div className="grid gap-5 md:grid-cols-3">
             {testimonials.slice(0, 6).map((t) => (
               <figure key={t._id} className="rounded-xl border border-zinc-200 p-6">
@@ -204,7 +198,7 @@ export default async function HomePage() {
       {faqs.length > 0 && (
         <section className="bg-zinc-50 py-16 md:py-20">
           <div className="mx-auto max-w-3xl px-4">
-            <SectionHeading title="Questions people usually ask" />
+            <SectionHeading title={s.homeFaqTitle} />
             <div className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
               {faqs.map((f) => (
                 <details key={f._id} className="group px-5 py-4">
@@ -231,8 +225,8 @@ export default async function HomePage() {
       <section className="bg-machined py-16 text-white md:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-[1fr_1.4fr]">
           <div>
-            <h2 className="text-3xl font-extrabold">Got a drawing? Send it over.</h2>
-            <p className="mt-4 text-zinc-300">Fill this in, or just send the drawing on WhatsApp. We&apos;ll get back to you with a price.</p>
+            <h2 className="text-3xl font-extrabold">{s.quoteTitle}</h2>
+            <p className="mt-4 text-zinc-300">{s.quoteIntro}</p>
             <dl className="mt-8 space-y-4 text-sm">
               <div>
                 <dt className="text-zinc-500">Workshop</dt>

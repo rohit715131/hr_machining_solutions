@@ -1,0 +1,98 @@
+[
+  {
+    "title": "Stepped shaft with keyway",
+    "category": "Shafts",
+    "caption": "Turned and milled shaft, three diameters with a keyway.",
+    "image": {
+      "url": "/samples/gallery/stepped-shaft.webp",
+      "thumb": "/samples/gallery/stepped-shaft-600.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Stepped shaft with keyway"
+    }
+  },
+  {
+    "title": "Stainless steel bush set",
+    "category": "Bushes",
+    "caption": "SS 304 bushes turned and bored to size.",
+    "image": {
+      "url": "/samples/gallery/ss-bush-set.webp",
+      "thumb": "/samples/gallery/ss-bush-set-600.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Stainless steel bush set"
+    }
+  },
+  {
+    "title": "Machined flange",
+    "category": "Milled parts",
+    "caption": "Faced flange with a bolt circle and centre bore.",
+    "image": {
+      "url": "/samples/gallery/flange.webp",
+      "thumb": "/samples/gallery/flange-600.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Machined flange"
+    }
+  },
+  {
+    "title": "Threaded stud with nut",
+    "category": "Shafts",
+    "caption": "Turned stud with a cut thread and a hex nut.",
+    "image": {
+      "url": "/samples/gallery/threaded-stud.webp",
+      "thumb": "/samples/gallery/threaded-stud-600.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Threaded stud with nut"
+    }
+  },
+  {
+    "title": "Milled mounting plate",
+    "category": "Milled parts",
+    "caption": "Plate milled flat with pockets and drilled holes.",
+    "image": {
+      "url": "/samples/gallery/milled-plate.webp",
+      "thumb": "/samples/gallery/milled-plate-600.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Milled mounting plate"
+    }
+  },
+  {
+    "title": "Brass threaded inserts",
+    "category": "Bushes",
+    "caption": "Knurled brass inserts, turned in batches.",
+    "image": {
+      "url": "/samples/gallery/brass-inserts.webp",
+      "thumb": "/samples/gallery/brass-inserts-600.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Brass threaded inserts"
+    }
+  },
+  {
+    "title": "Spur gear blank",
+    "category": "Milled parts",
+    "caption": "Steel gear with bore, keyway and lightening holes.",
+    "image": {
+      "url": "/samples/gallery/spur-gear.webp",
+      "thumb": "/samples/gallery/spur-gear-600.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Spur gear blank"
+    }
+  },
+  {
+    "title": "Lathe in our workshop",
+    "category": "Workshop",
+    "caption": "Turning a shaft on the lathe.",
+    "image": {
+      "url": "/samples/gallery/workshop-lathe.webp",
+      "thumb": "/samples/gallery/workshop-lathe-600.webp",
+      "width": 1200,
+      "height": 900,
+      "alt": "Lathe in our workshop"
+    }
+  }
+]

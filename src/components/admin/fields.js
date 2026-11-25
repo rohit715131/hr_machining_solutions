@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { marked } from 'marked';
 import { api, uploadImages } from './api';
 import { STATUS_OPTIONS, getResource } from '@/lib/resources';
+import { THEME_DEFAULTS, THEME_PRESETS } from '@/lib/theme';
 
 export const inputCls =
   'w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 disabled:bg-zinc-50 disabled:text-zinc-600';
@@ -362,11 +363,141 @@ export function FileView({ field, value }) {
   );
 }
 
+export function ColorField({ field, value, onChange, doc }) {
+  const current = /^#[0-9a-f]{6}$/i.test(value || '') ? value : field.default;
+  const isAccent = field.name === 'themeAccent';
+  return (
+    <div>
+      <Label field={field} />
+      <div className="flex flex-wrap items-center gap-3">
+        <input
+          type="color"
+          value={current}
+          onChange={(e) => onChange(e.target.value)}
+          className="h-10 w-14 cursor-pointer rounded border border-zinc-300 bg-white p-1"
+          aria-label={`${field.label} picker`}
+        />
+        <input
+          className={`${inputCls.replace("w-full", "w-32")} font-mono uppercase`}
+          value={value || ''}
+          placeholder={field.default}
+          maxLength={7}
+          onChange={(e) => onChange(e.target.value.trim())}
+        />
+        {value && value !== field.default && (
+          <button type="button" onClick={() => onChange(field.default)} className="text-xs text-zinc-500 underline hover:text-zinc-800">
+            Reset to default
+          </button>
+        )}
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {THEME_PRESETS.map((p) => {
+          const preset = isAccent ? p.accent : p.dark;
+          return (
+            <button
+              key={p.name}
+              type="button"
+              title={p.name}
+              onClick={() => onChange(preset)}
+              className={`flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs ${current.toLowerCase() === preset ? 'border-zinc-900' : 'border-zinc-200 hover:border-zinc-400'}`}
+            >
+              <span className="h-4 w-4 rounded-full border border-black/10" style={{ background: preset }} />
+              {p.name}
+            </button>
+          );
+        })}
+      </div>
+      {isAccent && (
+        <div className="mt-4 flex items-center gap-3 rounded-md p-4" style={{ background: doc?.themeDark || THEME_DEFAULTS.themeDark }}>
+          <span className="rounded-md px-4 py-2 text-sm font-semibold" style={{ background: current, color: onColor(current) }}>
+            Get a Quote
+          </span>
+          <span className="text-sm font-semibold" style={{ color: current }}>
+            Link colour
+          </span>
+          <span className="text-xs text-zinc-400">Preview</span>
+        </div>
+      )}
+      <Help text={field.help} />
+    </div>
+  );
+}
+
+function onColor(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.55 ? '#000' : '#fff';
+}
+
+/** Repeatable list of small records, e.g. steps (title + text) or materials (name + note). */
+export function ItemsField({ field, value, onChange }) {
+  const rows = Array.isArray(value) ? value : [];
+  const sub = field.itemFields || [];
+  const blank = Object.fromEntries(sub.map((s) => [s.name, '']));
+  const set = (i, key, v) => onChange(rows.map((r, k) => (k === i ? { ...r, [key]: v } : r)));
+  const move = (i, d) => {
+    const j = i + d;
+    if (j < 0 || j >= rows.length) return;
+    const next = [...rows];
+    [next[i], next[j]] = [next[j], next[i]];
+    onChange(next);
+  };
+  return (
+    <div>
+      <Label field={field} />
+      <div className="space-y-3">
+        {rows.map((r, i) => (
+          <div key={i} className="rounded-lg border border-zinc-200 bg-zinc-50/60 p-3">
+            <div className="mb-2 flex items-center justify-between text-xs text-zinc-500">
+              <span className="font-semibold">#{i + 1}</span>
+              <span className="flex gap-1">
+                <button type="button" onClick={() => move(i, -1)} className="rounded border bg-white px-1.5 hover:bg-zinc-100" title="Move up">
+                  ↑
+                </button>
+                <button type="button" onClick={() => move(i, 1)} className="rounded border bg-white px-1.5 hover:bg-zinc-100" title="Move down">
+                  ↓
+                </button>
+                <button type="button" onClick={() => onChange(rows.filter((_, k) => k !== i))} className="rounded border bg-white px-1.5 text-red-600 hover:bg-red-50" title="Remove">
+                  ×
+                </button>
+              </span>
+            </div>
+            <div className={`grid gap-2 ${sub.length > 2 ? 'sm:grid-cols-[1fr_2fr_1fr]' : sub.length > 1 ? 'sm:grid-cols-[1fr_2fr]' : ''}`}>
+              {sub.map((sf) =>
+                sf.type === 'textarea' ? (
+                  <textarea key={sf.name} rows={2} className={inputCls} placeholder={sf.label} value={r?.[sf.name] || ''} onChange={(e) => set(i, sf.name, e.target.value)} />
+                ) : (
+                  <input key={sf.name} className={inputCls} placeholder={sf.label} value={r?.[sf.name] || ''} onChange={(e) => set(i, sf.name, e.target.value)} />
+                ),
+              )}
+            </div>
+          </div>
+        ))}
+        <button type="button" onClick={() => onChange([...rows, blank])} className="rounded-md border border-dashed px-3 py-1.5 text-xs hover:bg-zinc-50">
+          + Add {field.itemLabel || 'item'}
+        </button>
+      </div>
+      <Help text={field.help} />
+    </div>
+  );
+}
+
 /** Renders the right input for a field definition. */
 export function Field({ field, value, onChange, doc }) {
   const id = `f-${field.name}`;
   const common = { id, disabled: field.readOnly, className: inputCls };
   switch (field.type) {
+    case 'heading':
+      return (
+        <div className="border-b border-zinc-200 pb-1 pt-4 first:pt-0">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-zinc-500">{field.label}</h3>
+          {field.help && <p className="mt-0.5 text-xs text-zinc-400">{field.help}</p>}
+        </div>
+      );
+    case 'items':
+      return <ItemsField field={field} value={value} onChange={onChange} />;
+    case 'color':
+      return <ColorField field={field} value={value} onChange={onChange} doc={doc} />
     case 'image':
       return <ImageField field={field} value={value} onChange={onChange} />;
     case 'images':

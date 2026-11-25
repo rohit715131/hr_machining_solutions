@@ -2,6 +2,7 @@ import Header from '@/components/site/Header';
 import Footer from '@/components/site/Footer';
 import { JsonLd, siteUrl, telLink, waLink } from '@/components/site/ui';
 import { getServices, getSettings } from '@/lib/data';
+import { themeCss } from '@/lib/theme';
 
 export async function generateMetadata() {
   'use cache';
@@ -32,9 +33,12 @@ export default async function SiteLayout({ children }) {
   const [settings, services] = await Promise.all([getSettings(), getServices()]);
   const url = siteUrl();
   const sameAs = [settings.facebook, settings.instagram, settings.linkedin, settings.youtube, settings.indiamart, settings.mapLink].filter(Boolean);
+  const theme = themeCss(settings);
 
   return (
     <>
+      {/* Theme colours from Admin → Settings → Theme (only when changed from the defaults) */}
+      {theme && <style dangerouslySetInnerHTML={{ __html: theme }} />}
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-gold focus:px-4 focus:py-2">
         Skip to content
       </a>

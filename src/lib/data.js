@@ -2,32 +2,12 @@ import 'server-only';
 import { cacheLife, cacheTag } from 'next/cache';
 import { connectDB, plain } from './db';
 import { getModel, Settings } from './models';
+import { DEFAULT_SETTINGS } from './content';
 
 // All public reads are cached and tagged 'cms'. Any save in the admin panel
 // expires the tag, so the website updates on the next visit.
 
-export const DEFAULT_SETTINGS = {
-  siteName: 'HR Machining Solutions',
-  tagline: 'Precision Machining Job Work in Ghaziabad',
-  phone: '+91 96543 78704',
-  whatsapp: '919654378704',
-  email: '',
-  address: 'C-174, Bulandshahr Bypass Rd, Laxmi Vihar Colony, Block F, Bulandshahr Road Industrial Area',
-  city: 'Ghaziabad',
-  state: 'Uttar Pradesh',
-  pincode: '201009',
-  hours: 'Mon–Sat · 9:00 AM – 9:00 PM',
-  heroTitle: 'Lathe & milling job work in Ghaziabad',
-  heroSubtitle:
-    "We're a machine shop on Bulandshahr Road, Ghaziabad. Send us a drawing or a sample part and we'll tell you the price and how long it will take.",
-  stats: [],
-  serviceAreas: ['Ghaziabad', 'Noida', 'Sahibabad', 'Delhi NCR'],
-  aboutShort:
-    'HR Machining Solutions provides machining job work, subcontracting and custom engineering component manufacturing in Ghaziabad, Uttar Pradesh.',
-  seoTitle: 'HR Machining Solutions | Machining Job Work in Ghaziabad',
-  seoDescription:
-    'Lathe machine job work, milling job work, surface grinding and custom component manufacturing in Ghaziabad. Send your drawing for a quick quote.',
-};
+export { DEFAULT_SETTINGS } from './content';
 
 function prep(tag) {
   cacheLife('max');
@@ -121,9 +101,14 @@ export async function getPosts({ limit = 0 } = {}) {
   'use cache';
   prep('posts');
   await connectDB();
-  let q = getModel('posts').find(published).select('-content').sort({ publishedAt: -1, createdAt: -1 });
+  let q = getModel('posts').find(published).sort({ publishedAt: -1, createdAt: -1 });
   if (limit) q = q.limit(limit);
-  return plain(await q.lean());
+  const posts = plain(await q.lean());
+  // Send a reading-time estimate instead of the full article body.
+  return posts.map(({ content = '', ...rest }) => ({
+    ...rest,
+    readingMinutes: Math.max(1, Math.round(content.split(/\s+/).filter(Boolean).length / 200)),
+  }));
 }
 
 export async function getPost(slug) {

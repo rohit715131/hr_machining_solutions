@@ -152,7 +152,11 @@ const posts = [
 const settings = {
   key: 'site',
   serviceAreas: ['Ghaziabad', 'Noida', 'Sahibabad', 'Delhi NCR'],
-  aboutContent: `## Who we are\n\n**HR Machining Solutions** provides professional machining job work, subcontracting services and custom engineering component manufacturing in Ghaziabad, Uttar Pradesh.\n\nWe specialise in **lathe machine job work**, **milling machine job work** and **surface grinding**, supplying accurate parts to manufacturers across Delhi NCR.\n\n## Our approach\n\n- Work strictly as per drawing\n- Honest job-work pricing\n- Clear communication and on-time delivery`,
+  aboutContent: `**HR Machining Solutions** provides machining job work, subcontracting services and custom engineering component manufacturing in Ghaziabad, Uttar Pradesh.
+
+We specialise in **lathe machine job work**, **milling machine job work** and **surface grinding**, supplying accurate parts to manufacturers across Delhi NCR.
+
+Most jobs start with a drawing or a sample part. We look at the material, quantity and tolerance, give a clear price and delivery date, and machine the job in our own workshop.`,
 };
 
 async function seedCollection(name, docs) {

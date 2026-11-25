@@ -48,9 +48,9 @@ export default function HeroProcess() {
               <stop offset="1" stopColor="#5d6168" />
             </linearGradient>
             <linearGradient id="hxGold" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#f3d98a" />
-              <stop offset="0.45" stopColor="#c9a23a" />
-              <stop offset="1" stopColor="#7d6118" />
+              <stop offset="0" style={{ stopColor: 'var(--color-gold-light)' }} />
+              <stop offset="0.45" style={{ stopColor: 'var(--color-gold)' }} />
+              <stop offset="1" style={{ stopColor: 'var(--color-gold-dark)' }} />
             </linearGradient>
             <pattern id="hxGrid" width="16" height="16" patternUnits="userSpaceOnUse">
               <path d="M16 0H0V16" fill="none" stroke="rgba(255,255,255,0.05)" />
@@ -71,8 +71,8 @@ export default function HeroProcess() {
               </text>
             </g>
             <path d="M80 170 H440" stroke="#71717a" strokeDasharray="14 4 3 4" className="hx-fade-1" />
-            <path d="M110 130 H250 V145 H400 V195 H250 V210 H110 Z" fill="none" stroke="#e2c063" strokeWidth="2.5" strokeLinejoin="round" className="hx-draw" />
-            <path d="M250 145 V195" fill="none" stroke="#e2c063" strokeWidth="1.5" className="hx-draw" />
+            <path d="M110 130 H250 V145 H400 V195 H250 V210 H110 Z" fill="none" style={{ stroke: 'var(--color-gold-light)' }} strokeWidth="2.5" strokeLinejoin="round" className="hx-draw" />
+            <path d="M250 145 V195" fill="none" style={{ stroke: 'var(--color-gold-light)' }} strokeWidth="1.5" className="hx-draw" />
             <g className="hx-fade-2" stroke="#a1a1aa" fill="#d4d4d8" fontSize="12" fontWeight="600">
               <path d="M110 236 V244 M400 236 V244 M110 240 H400" />
               <text x="255" y="258" textAnchor="middle" stroke="none">
@@ -103,7 +103,7 @@ export default function HeroProcess() {
               <text x="142" y="86" fontSize="16" fontWeight="800" fill="#18181b" letterSpacing="1">
                 QUOTATION
               </text>
-              <text x="142" y="101" fontSize="10" fontWeight="700" fill="#9c7a1f" letterSpacing="0.6">
+              <text x="142" y="101" fontSize="10" fontWeight="700" style={{ fill: 'var(--color-gold-dark)' }} letterSpacing="0.6">
                 HR MACHINING SOLUTIONS
               </text>
               <path d="M142 109 H378" stroke="#e4e4e7" />
@@ -114,7 +114,7 @@ export default function HeroProcess() {
                 ['Delivery', '5 days'],
               ].map(([k, v], i) => (
                 <g key={k} className={`hx-row hx-row-${i + 1}`}>
-                  <circle cx="150" cy={128 + i * 30} r="7" fill="#c9a23a" />
+                  <circle cx="150" cy={128 + i * 30} r="7" style={{ fill: 'var(--color-gold)' }} />
                   <path d={`M146.5 ${128 + i * 30} l2.5 2.5 l4.5 -5`} stroke="#fff" strokeWidth="1.8" fill="none" />
                   <text x="166" y={132 + i * 30} fontSize="13" fill="#52525b">
                     {k}
@@ -145,7 +145,7 @@ export default function HeroProcess() {
             {/* headstock */}
             <rect x="24" y="78" width="76" height="156" rx="8" fill="#2b2d31" />
             <rect x="34" y="92" width="56" height="26" rx="4" fill="#0d0e10" />
-            <text x="62" y="109" textAnchor="middle" fontSize="10" fontWeight="700" fill="#e2c063" fontFamily="ui-monospace, monospace">
+            <text x="62" y="109" textAnchor="middle" fontSize="10" fontWeight="700" style={{ fill: 'var(--color-gold-light)' }} fontFamily="ui-monospace, monospace">
               1200 RPM
             </text>
             <circle cx="46" cy="140" r="6" fill="#1fa855" className="hx-blink" />
@@ -210,11 +210,11 @@ export default function HeroProcess() {
             <g className="hx-part">
               <rect x="130" y="84" width="110" height="70" rx="2" fill="url(#hxSteel)" />
               <rect x="240" y="97" width="140" height="44" rx="2" fill="url(#hxSteel)" />
-              <path d="M130 84 H240 V97 H380" stroke="#e2c063" strokeWidth="1.5" fill="none" opacity="0.8" />
+              <path d="M130 84 H240 V97 H380" style={{ stroke: 'var(--color-gold-light)' }} strokeWidth="1.5" fill="none" opacity="0.8" />
             </g>
             <g className="hx-measure">
-              <path d="M396 97 V141 M390 97 H402 M390 141 H402" stroke="#e2c063" strokeWidth="1.5" />
-              <text x="410" y="124" fontSize="12" fontWeight="700" fill="#e2c063" fontFamily="ui-monospace, monospace">
+              <path d="M396 97 V141 M390 97 H402 M390 141 H402" style={{ stroke: 'var(--color-gold-light)' }} strokeWidth="1.5" />
+              <text x="410" y="124" fontSize="12" fontWeight="700" style={{ fill: 'var(--color-gold-light)' }} fontFamily="ui-monospace, monospace">
                 Ø25.00
               </text>
             </g>

@@ -1,9 +1,10 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getProduct, getProducts, getSettings, getSlugs } from '@/lib/data';
+import { getFaqs, getMachines, getProduct, getProducts, getServices, getSettings, getSlugs } from '@/lib/data';
 import { Breadcrumbs, Img, JsonLd, ProductCard, Prose, siteUrl, telLink, waLink } from '@/components/site/ui';
 import QuoteForm from '@/components/site/QuoteForm';
+import { ChecklistAndMaterials, ContactCard, FaqBlock, HowToOrder, ProcessLinks, WhyUs } from '@/components/site/DetailInfo';
 
 export async function generateStaticParams() {
   const docs = await getSlugs('products');
@@ -34,7 +35,7 @@ export default function ProductPage({ params }) {
 
 async function ProductDetail({ params }) {
   const { slug } = await params;
-  const [p, s] = await Promise.all([getProduct(slug), getSettings()]);
+  const [p, s, machines, services, faqs] = await Promise.all([getProduct(slug), getSettings(), getMachines(), getServices(), getFaqs()]);
   if (!p) notFound();
   const related = await getProducts({ category: p.category?._id, exclude: p._id, limit: 4 });
   const url = siteUrl();
@@ -91,7 +92,7 @@ async function ProductDetail({ params }) {
               </table>
             )}
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#quote" className="rounded-md bg-gold px-6 py-3 font-semibold text-black hover:bg-gold-light">
+              <a href="#quote" className="rounded-md bg-gold px-6 py-3 font-semibold text-on-gold hover:bg-gold-light">
                 Get a quote
               </a>
               <a href={waLink(s, `Hi, I'm interested in: ${p.name}`)} target="_blank" rel="noopener" className="rounded-md border border-white/20 px-6 py-3 font-semibold hover:border-[#3fd17a]">
@@ -106,18 +107,24 @@ async function ProductDetail({ params }) {
       </section>
 
       <section className="mx-auto grid max-w-6xl gap-12 px-4 py-14 lg:grid-cols-[1fr_380px]">
-        <div>
-          {p.description ? (
-            <>
-              <h2 className="mb-4 text-2xl font-extrabold">Product details</h2>
-              <Prose md={p.description} />
-            </>
-          ) : null}
+        <div className="min-w-0 space-y-12">
+          <section>
+            <h2 className="mb-4 text-xl font-extrabold tracking-tight md:text-2xl">About this product</h2>
+            {p.description ? <Prose md={p.description} /> : <p className="text-zinc-700">{p.shortDescription}</p>}
+          </section>
+          <WhyUs settings={s} machines={machines} what="this part" />
+          <HowToOrder settings={s} />
+          <ChecklistAndMaterials settings={s} />
+          <ProcessLinks services={services} />
+          <FaqBlock faqs={faqs} />
         </div>
-        <aside className="self-start rounded-xl border border-zinc-200 bg-zinc-50 p-6 lg:sticky lg:top-24">
-          <h2 className="text-lg font-bold">Enquire about this product</h2>
-          <p className="mb-4 mt-1 text-sm text-zinc-600">Share quantity and drawing – we&apos;ll send a quote.</p>
-          <QuoteForm page={`/products/${p.slug}`} defaultService={p.name} />
+        <aside className="space-y-5 self-start lg:sticky lg:top-24">
+          <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-6">
+            <h2 className="text-lg font-bold">Enquire about this product</h2>
+            <p className="mb-4 mt-1 text-sm text-zinc-600">Share quantity and drawing, we&apos;ll send a quote.</p>
+            <QuoteForm page={`/products/${p.slug}`} defaultService={p.name} />
+          </div>
+          <ContactCard settings={s} message={`Hi, I'm interested in: ${p.name}`} />
         </aside>
       </section>
 

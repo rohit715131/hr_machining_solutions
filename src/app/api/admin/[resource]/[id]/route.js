@@ -33,7 +33,7 @@ export async function PUT(request, { params }) {
   const invalid = validate(config.fields, data, { partial: true });
   if (invalid) return Response.json({ error: invalid }, { status: 400 });
   await ensureSlug(Model, config.fields, data, id);
-  const item = await Model.findByIdAndUpdate(id, { $set: data }, { new: true, runValidators: true }).lean();
+  const item = await Model.findByIdAndUpdate(id, { $set: data }, { returnDocument: 'after', runValidators: true }).lean();
   if (!item) return Response.json({ error: 'Not found' }, { status: 404 });
   refreshSite();
   return Response.json({ item: plain(item) });

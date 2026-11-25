@@ -1,8 +1,9 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getCategories, getCategory, getProducts, getSlugs } from '@/lib/data';
+import { getCategories, getCategory, getFaqs, getMachines, getProducts, getServices, getSettings, getSlugs } from '@/lib/data';
 import { PageHero, ProductCard, siteUrl } from '@/components/site/ui';
+import { ChecklistAndMaterials, ContactCard, FaqBlock, HowToOrder, ProcessLinks, WhyUs } from '@/components/site/DetailInfo';
 
 export async function generateStaticParams() {
   const docs = await getSlugs('categories');
@@ -32,7 +33,14 @@ async function CategoryContent({ params }) {
   const { slug } = await params;
   const c = await getCategory(slug);
   if (!c) notFound();
-  const [products, categories] = await Promise.all([getProducts({ category: c._id }), getCategories()]);
+  const [products, categories, s, machines, services, faqs] = await Promise.all([
+    getProducts({ category: c._id }),
+    getCategories(),
+    getSettings(),
+    getMachines(),
+    getServices(),
+    getFaqs(),
+  ]);
   return (
     <>
       <PageHero title={c.name} intro={c.description} crumbs={[{ name: 'Products', href: '/products' }, { name: c.name }]} siteUrl={siteUrl()} />
@@ -60,6 +68,28 @@ async function CategoryContent({ params }) {
             ))}
           </div>
         )}
+      </section>
+
+      <section className="bg-zinc-50 py-14">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 lg:grid-cols-[1fr_320px]">
+          <div className="min-w-0 space-y-12">
+            <WhyUs settings={s} machines={machines} what={c.name.toLowerCase()} />
+            <HowToOrder settings={s} />
+            <ChecklistAndMaterials settings={s} />
+            <ProcessLinks services={services} />
+            <FaqBlock faqs={faqs} />
+          </div>
+          <aside className="space-y-5 self-start lg:sticky lg:top-24">
+            <div className="rounded-xl border border-zinc-200 bg-white p-5">
+              <p className="font-bold">Need {c.name.toLowerCase()} made to size?</p>
+              <p className="mt-1 text-sm text-zinc-600">Send the drawing or a sample photo and get a price.</p>
+              <Link href="/get-quote" className="mt-4 block rounded-md bg-gold py-2.5 text-center text-sm font-semibold text-on-gold transition hover:bg-gold-light">
+                Get a quote
+              </Link>
+            </div>
+            <ContactCard settings={s} message={`Hi, I need ${c.name}.`} />
+          </aside>
+        </div>
       </section>
     </>
   );

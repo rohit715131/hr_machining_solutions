@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "seed": "node scripts/seed.mjs",
-    "logo": "node scripts/make-logo.mjs"
+    "logo": "node scripts/make-logo.mjs",
+    "seed:gallery": "node scripts/seed-gallery.mjs",
+    "samples": "node scripts/make-gallery-samples.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

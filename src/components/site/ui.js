@@ -31,6 +31,34 @@ renderer.link = function ({ href, title, tokens }) {
   return `<a href="${safe}"${title ? ` title="${title}"` : ''}${external ? ' target="_blank" rel="noopener"' : ''}>${text}</a>`;
 };
 
+// h2/h3 get an id + hover "#" link so the table of contents can jump to them.
+const headingId = (text) =>
+  String(text)
+    .toLowerCase()
+    .replace(/<[^>]+>/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80);
+renderer.heading = function ({ tokens, depth, text }) {
+  const inner = this.parser.parseInline(tokens);
+  if (depth !== 2 && depth !== 3) return `<h${depth}>${inner}</h${depth}>`;
+  const id = headingId(text);
+  return `<h${depth} id="${id}">${inner}<a class="h-anchor" href="#${id}" aria-label="Link to this section">#</a></h${depth}>`;
+};
+
+/** Table of contents (h2/h3) for a markdown article. */
+export function getToc(md) {
+  if (!md) return [];
+  return marked
+    .lexer(md)
+    .filter((t) => t.type === 'heading' && (t.depth === 2 || t.depth === 3))
+    .map((t) => ({ id: headingId(t.text), text: t.text.replace(/[*_`]/g, ''), depth: t.depth }));
+}
+
+export function readingMinutes(md = '') {
+  return Math.max(1, Math.round(md.split(/\s+/).filter(Boolean).length / 200));
+}
+
 export function Prose({ md, className = '' }) {
   if (!md) return null;
   const html = marked.parse(md, { renderer, async: false });

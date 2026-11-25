@@ -34,7 +34,7 @@ function cleanPairs(v) {
 export function sanitize(fields, body) {
   const out = {};
   for (const f of fields) {
-    if (f.readOnly || !(f.name in body)) continue;
+    if (f.type === 'heading' || f.readOnly || !(f.name in body)) continue;
     const v = body[f.name];
     switch (f.type) {
       case 'number':
@@ -72,6 +72,17 @@ export function sanitize(fields, body) {
         break;
       case 'slug':
         out[f.name] = slugify(v);
+        break;
+      case 'items':
+        out[f.name] = Array.isArray(v)
+          ? v
+              .map((row) => Object.fromEntries((f.itemFields || []).map((sf) => [sf.name, str(row?.[sf.name]).slice(0, 500)])))
+              .filter((row) => Object.values(row).some(Boolean))
+              .slice(0, 30)
+          : [];
+        break;
+      case 'color':
+        out[f.name] = /^#[0-9a-f]{6}$/i.test(str(v)) ? str(v).toLowerCase() : '';
         break;
       default:
         out[f.name] = str(v);

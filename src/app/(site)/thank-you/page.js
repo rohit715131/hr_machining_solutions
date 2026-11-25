@@ -14,7 +14,7 @@ export default async function ThankYouPage() {
         <p className="mt-4 text-lg text-zinc-300">We have received your enquiry. Our team will contact you shortly.</p>
         <p className="mt-2 text-zinc-400">Urgent? Call us on {s.phone}.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <a href={telLink(s)} className="rounded-md bg-gold px-6 py-3 font-semibold text-black">
+          <a href={telLink(s)} className="rounded-md bg-gold px-6 py-3 font-semibold text-on-gold">
             Call now
           </a>
           <a href={waLink(s)} target="_blank" rel="noopener" className="rounded-md border border-white/20 px-6 py-3 font-semibold">

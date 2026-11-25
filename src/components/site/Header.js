@@ -1,6 +1,7 @@
+import { Suspense } from 'react';
 import Link from 'next/link';
 import Logo from './Logo';
-import { telLink } from './ui';
+import { DesktopLinks, DesktopNav, MobileMenu, MobileMenuFallback } from './NavMenu';
 
 export const NAV = [
   { href: '/products', label: 'Products' },
@@ -19,38 +20,15 @@ export default function Header({ settings }) {
         <Link href="/" aria-label={`${settings.siteName} – Home`} className="shrink-0">
           <Logo settings={settings} />
         </Link>
-        <nav aria-label="Main" className="ml-auto hidden items-center gap-6 text-sm text-zinc-300 lg:flex">
-          {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="transition hover:text-gold-light">
-              {n.label}
-            </Link>
-          ))}
-        </nav>
-        <a href={telLink(settings)} className="ml-auto hidden text-sm text-zinc-300 hover:text-white md:block lg:ml-0">
-          {settings.phone}
-        </a>
-        <Link href="/get-quote" className="hidden rounded-md bg-gold px-4 py-2 text-sm font-semibold text-black transition hover:bg-gold-light sm:block">
+        <Suspense fallback={<DesktopLinks items={NAV} />}>
+          <DesktopNav items={NAV} />
+        </Suspense>
+        <Link href="/get-quote" className="ml-auto hidden rounded-md bg-gold px-4 py-2 text-sm font-semibold text-on-gold transition hover:bg-gold-light sm:block lg:ml-0">
           Get a Quote
         </Link>
-        {/* No-JS mobile menu */}
-        <details className="relative ml-auto sm:ml-0 lg:hidden">
-          <summary aria-label="Open menu" className="cursor-pointer rounded-md border border-white/15 px-3 py-2 text-sm">
-            ☰
-          </summary>
-          <nav className="absolute right-0 top-12 w-60 rounded-lg border border-white/10 bg-ink-2 p-2 shadow-2xl">
-            <Link href="/" className="block rounded px-3 py-2.5 hover:bg-white/5">
-              Home
-            </Link>
-            {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="block rounded px-3 py-2.5 hover:bg-white/5">
-                {n.label}
-              </Link>
-            ))}
-            <Link href="/get-quote" className="mt-2 block rounded bg-gold px-3 py-2.5 text-center font-semibold text-black">
-              Get a Quote
-            </Link>
-          </nav>
-        </details>
+        <Suspense fallback={<MobileMenuFallback />}>
+          <MobileMenu items={NAV} />
+        </Suspense>
       </div>
     </header>
   );
