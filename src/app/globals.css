@@ -1,26 +1,303 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #0e0f11;
+  --color-ink-2: #17181b;
+  --color-gold: #c9a23a;
+  --color-gold-light: #e2c063;
+  --color-gold-dark: #9c7a1f;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Brushed-steel heading look, echoing the logo */
+.steel-text {
+  background: linear-gradient(180deg, #f4f4f5 0%, #c9ccd1 45%, #8d9199 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-machined {
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(ellipse at 70% -10%, rgba(201, 162, 58, 0.18), transparent 55%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px);
+}
+
+/* Typography for content written in the admin editor */
+.prose-cms {
+  color: #3f3f46;
+  line-height: 1.75;
+}
+.prose-cms > * + * {
+  margin-top: 1em;
+}
+.prose-cms h2 {
+  margin-top: 1.8em;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #18181b;
+  line-height: 1.3;
+}
+.prose-cms h3 {
+  margin-top: 1.5em;
+  font-size: 1.2rem;
+  font-weight: 650;
+  color: #18181b;
+}
+.prose-cms a {
+  color: var(--color-gold-dark);
+  text-decoration: underline;
+}
+.prose-cms strong {
+  color: #18181b;
+}
+.prose-cms ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.prose-cms ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.prose-cms li + li {
+  margin-top: 0.35em;
+}
+.prose-cms li::marker {
+  color: var(--color-gold);
+}
+.prose-cms blockquote {
+  border-left: 3px solid var(--color-gold);
+  padding-left: 1em;
+  font-style: italic;
+}
+.prose-cms table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.925em;
+}
+.prose-cms th,
+.prose-cms td {
+  border: 1px solid #e4e4e7;
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+.prose-cms th {
+  background: #f4f4f5;
+  color: #18181b;
+}
+.prose-cms img {
+  border-radius: 0.5rem;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* ───────── Hero process animation (12s loop, 4 stages × 3s) ───────── */
+.hx {
+  --cycle: 12s;
+}
+.hx-s1 { --d: 0s; }
+.hx-s2 { --d: 3s; }
+.hx-s3 { --d: 6s; }
+.hx-s4 { --d: 9s; }
+.hx-step-1 { --d: 0s; }
+.hx-step-2 { --d: 3s; }
+.hx-step-3 { --d: 6s; }
+.hx-step-4 { --d: 9s; }
+
+.hx-stage,
+.hx-draw,
+.hx-fade-1,
+.hx-fade-2,
+.hx-fade-3,
+.hx-chip,
+.hx-paper,
+.hx-row,
+.hx-stamp,
+.hx-tool,
+.hx-stock,
+.hx-sparks,
+.hx-part,
+.hx-measure,
+.hx-badge,
+.hx-truck,
+.hx-step-bar,
+.hx-step-label,
+.hx-step-num {
+  animation-duration: var(--cycle);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  animation-timing-function: ease-in-out;
+  animation-delay: var(--d);
+}
+
+.hx-stage { animation-name: hx-stage; }
+@keyframes hx-stage {
+  0% { opacity: 0; transform: translateY(8px); }
+  3%, 22% { opacity: 1; transform: none; }
+  25%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+
+/* 1 · drawing */
+.hx-draw { stroke-dasharray: 1000; animation-name: hx-draw; }
+@keyframes hx-draw {
+  0%, 2% { stroke-dashoffset: 1000; }
+  12%, 100% { stroke-dashoffset: 0; }
+}
+.hx-fade-1 { animation-name: hx-fade-1; }
+.hx-fade-2 { animation-name: hx-fade-2; }
+.hx-fade-3 { animation-name: hx-fade-3; }
+@keyframes hx-fade-1 { 0%, 3% { opacity: 0; } 7%, 100% { opacity: 1; } }
+@keyframes hx-fade-2 { 0%, 11% { opacity: 0; } 15%, 100% { opacity: 1; } }
+@keyframes hx-fade-3 { 0%, 15% { opacity: 0; } 18%, 100% { opacity: 1; } }
+.hx-chip { animation-name: hx-chip; }
+@keyframes hx-chip {
+  0%, 1% { opacity: 0; transform: translateY(-12px); }
+  5%, 100% { opacity: 1; transform: none; }
+}
+
+/* 2 · quotation */
+.hx-paper { animation-name: hx-paper; }
+@keyframes hx-paper {
+  0% { transform: translateY(24px) rotate(-1.5deg); }
+  5%, 100% { transform: none; }
+}
+.hx-row-1 { animation-name: hx-row-1; }
+.hx-row-2 { animation-name: hx-row-2; }
+.hx-row-3 { animation-name: hx-row-3; }
+.hx-row-4 { animation-name: hx-row-4; }
+@keyframes hx-row-1 { 0%, 5% { opacity: 0; transform: translateX(-10px); } 7%, 100% { opacity: 1; transform: none; } }
+@keyframes hx-row-2 { 0%, 8% { opacity: 0; transform: translateX(-10px); } 10%, 100% { opacity: 1; transform: none; } }
+@keyframes hx-row-3 { 0%, 11% { opacity: 0; transform: translateX(-10px); } 13%, 100% { opacity: 1; transform: none; } }
+@keyframes hx-row-4 { 0%, 14% { opacity: 0; transform: translateX(-10px); } 16%, 100% { opacity: 1; transform: none; } }
+.hx-stamp {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: hx-stamp;
+  animation-timing-function: cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes hx-stamp {
+  0%, 17% { opacity: 0; transform: scale(1.8); }
+  19.5%, 100% { opacity: 1; transform: scale(1); }
+}
+
+/* 3 · machining */
+.hx-tool { animation-name: hx-tool; animation-timing-function: linear; }
+@keyframes hx-tool {
+  0%, 4% { transform: translateX(0); }
+  20%, 100% { transform: translateX(-170px); }
+}
+.hx-stock {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation-name: hx-stock;
+  animation-timing-function: linear;
+}
+@keyframes hx-stock {
+  0%, 4% { transform: scaleX(1); }
+  20%, 100% { transform: scaleX(0); }
+}
+.hx-sparks { animation-name: hx-sparkwin; animation-timing-function: steps(1, end); }
+@keyframes hx-sparkwin {
+  0% { opacity: 0; }
+  4% { opacity: 1; }
+  20%, 100% { opacity: 0; }
+}
+.hx-spark { animation: hx-spark 0.5s ease-out infinite; }
+@keyframes hx-spark {
+  0% { transform: translate(0, 0); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+}
+.hx-spin { animation: hx-spin 0.18s linear infinite; }
+@keyframes hx-spin { to { transform: translateY(10px); } }
+.hx-spin-chuck { animation: hx-spin-chuck 0.3s linear infinite; }
+@keyframes hx-spin-chuck { to { transform: translateY(26px); } }
+.hx-blink { animation: hx-blink 1.2s ease-in-out infinite; }
+@keyframes hx-blink { 50% { opacity: 0.25; } }
+
+/* 4 · QC & dispatch */
+.hx-part { animation-name: hx-part; }
+@keyframes hx-part {
+  0% { opacity: 0; transform: translateX(-30px); }
+  4%, 100% { opacity: 1; transform: none; }
+}
+.hx-measure { animation-name: hx-fade-1; }
+.hx-badge {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: hx-badge;
+  animation-timing-function: cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+@keyframes hx-badge {
+  0%, 7% { opacity: 0; transform: scale(0.4); }
+  10%, 100% { opacity: 1; transform: scale(1); }
+}
+.hx-truck { animation-name: hx-truck; animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.4); }
+@keyframes hx-truck {
+  0%, 6% { transform: translateX(-150px); }
+  12% { transform: translateX(185px); }
+  17% { transform: translateX(195px); }
+  24%, 100% { transform: translateX(560px); }
+}
+.hx-road { animation: hx-road 0.45s linear infinite; }
+@keyframes hx-road { to { transform: translateX(-40px); } }
+
+/* stepper */
+.hx-step-label, .hx-step-num { color: #71717a; animation-name: hx-step-on; }
+@keyframes hx-step-on {
+  0%, 24% { color: #e2c063; }
+  25%, 100% { color: #71717a; }
+}
+.hx-step-bar { transform: scaleX(0); animation-name: hx-step-bar; animation-timing-function: linear; }
+@keyframes hx-step-bar {
+  0% { transform: scaleX(0); }
+  24.9% { transform: scaleX(1); }
+  25%, 100% { transform: scaleX(0); }
+}
+
+/* hero background extras */
+.hx-gear { animation: hx-rotate 60s linear infinite; transform-origin: center; }
+@keyframes hx-rotate { to { transform: rotate(360deg); } }
+.hx-rise { animation: hx-rise 0.8s ease-out both; }
+.hx-rise-2 { animation-delay: 0.12s; }
+.hx-rise-3 { animation-delay: 0.24s; }
+.hx-rise-4 { animation-delay: 0.36s; }
+@keyframes hx-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx *, .hx-gear, .hx-rise { animation: none !important; }
+  .hx-stage { opacity: 0; }
+  .hx-s3 { opacity: 1; }
+  .hx-step-3 .hx-step-label, .hx-step-3 .hx-step-num { color: #e2c063; }
+  .hx-step-3 .hx-step-bar { transform: scaleX(1); }
+}
+
+/* stage badge over the animation (HTML so it sizes to its text) */
+.hx-label {
+  animation: hx-label var(--cycle) ease-in-out var(--d) infinite both;
+}
+@keyframes hx-label {
+  0% { opacity: 0; transform: translateY(6px); }
+  3%, 22% { opacity: 1; transform: none; }
+  25%, 100% { opacity: 0; transform: translateY(-6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-label { opacity: 0; }
+  .hx-label.hx-step-3 { opacity: 1; }
 }
