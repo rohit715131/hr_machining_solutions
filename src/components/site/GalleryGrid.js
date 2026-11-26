@@ -1,8 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-/** Filterable masonry gallery with a keyboard-friendly lightbox. */
+/** Filterable masonry gallery with a lightbox: buttons, arrow keys and touch/mouse swipe. */
 export default function GalleryGrid({ items }) {
   const categories = useMemo(() => {
     const counts = new Map();
@@ -32,12 +32,47 @@ export default function GalleryGrid({ items }) {
     };
   }, [open, close, step]);
 
+  // Swipe (touch, pen or mouse drag) to move between photos.
+  const [dragX, setDragX] = useState(0);
+  const drag = useRef(null);
+  const swiped = useRef(false);
+  const onPointerDown = (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    drag.current = { x: e.clientX, y: e.clientY, moved: false };
+  };
+  const onPointerMove = (e) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+    if (!d.moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) d.moved = true;
+    if (d.moved) setDragX(dx);
+  };
+  const onPointerUp = (e) => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d) return;
+    if (d.moved) {
+      swiped.current = true; // don't treat the end of a swipe as a backdrop click
+      const dx = e.clientX - d.x;
+      if (Math.abs(dx) > 60 && list.length > 1) step(dx < 0 ? 1 : -1);
+    }
+    setDragX(0);
+  };
+  const onBackdropClick = () => {
+    if (swiped.current) {
+      swiped.current = false;
+      return;
+    }
+    close();
+  };
+
   const current = open >= 0 ? list[open] : null;
 
   return (
     <div>
       {categories.length > 1 && (
-        <div role="tablist" aria-label="Filter photos" className="mb-8 flex flex-wrap gap-2">
+        <div role="tablist" aria-label="Filter photos" className="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           {[['All', items.length], ...categories].map(([name, count]) => (
             <button
               key={name}
@@ -45,7 +80,7 @@ export default function GalleryGrid({ items }) {
               type="button"
               aria-selected={filter === name}
               onClick={() => setFilter(name)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+              className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition ${
                 filter === name ? 'bg-ink text-white shadow' : 'border border-zinc-300 text-zinc-700 hover:border-gold hover:text-zinc-900'
               }`}
             >
@@ -87,7 +122,13 @@ export default function GalleryGrid({ items }) {
       </div>
 
       {current && (
-        <div role="dialog" aria-modal="true" aria-label={current.title} className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4" onClick={close}>
+        <div role="dialog" aria-modal="true" aria-label={current.title} className="fixed inset-0 z-[60] flex touch-none select-none items-center justify-center bg-black/90 p-4"
+          onClick={onBackdropClick}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+        >
           <button type="button" onClick={close} aria-label="Close" className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-2xl text-white hover:bg-white/20">
             ×
           </button>
@@ -117,14 +158,20 @@ export default function GalleryGrid({ items }) {
               </button>
             </>
           )}
-          <figure key={current._id} className="gal-zoom flex max-h-full max-w-5xl flex-col items-center" onClick={(e) => e.stopPropagation()}>
+          <figure
+            key={current._id}
+            className="gal-zoom flex max-h-full max-w-5xl flex-col items-center"
+            style={{ transform: dragX ? `translateX(${dragX}px) rotate(${dragX / 60}deg)` : undefined, transition: dragX ? 'none' : 'transform .25s ease' }}
+            onClick={(e) => e.stopPropagation()}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={current.image?.url} alt={current.image?.alt || current.title} className="max-h-[78vh] w-auto rounded-lg object-contain shadow-2xl" />
+            <img src={current.image?.url} alt={current.image?.alt || current.title} draggable={false} className="pointer-events-none max-h-[70vh] w-auto rounded-lg object-contain shadow-2xl md:max-h-[78vh]" />
             <figcaption className="mt-4 text-center text-white">
               <p className="font-semibold">{current.title}</p>
               {current.caption && <p className="mt-1 text-sm text-zinc-400">{current.caption}</p>}
               <p className="mt-2 text-xs text-zinc-500">
                 {open + 1} / {list.length}
+                {list.length > 1 && <span className="md:hidden"> · Swipe for more</span>}
               </p>
             </figcaption>
           </figure>

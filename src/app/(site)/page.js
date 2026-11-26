@@ -46,44 +46,50 @@ export default async function HomePage() {
         </svg>
         <div aria-hidden className="absolute -bottom-40 -left-32 -z-10 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
 
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 md:py-20 lg:grid-cols-[1fr_1.05fr]">
-          <div>
+        {/* Mobile order: intro → animation → buttons. Desktop: text left, animation right. */}
+        <div className="mx-auto grid max-w-6xl gap-x-12 gap-y-7 px-4 pb-10 pt-8 md:py-20 lg:grid-cols-[1fr_1.05fr] lg:grid-rows-[auto_auto] lg:gap-y-0">
+          <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
             <p className="hx-rise text-sm text-zinc-400">
               Machine shop · {s.city}, {s.state}
             </p>
-            <h1 className="steel-text mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">{s.heroTitle}</h1>
-            <p className="mt-5 max-w-xl text-lg text-zinc-300">{s.heroSubtitle}</p>
-            <div className="hx-rise hx-rise-3 mt-8 flex flex-wrap items-center gap-3">
+            <h1 className="steel-text mt-4 text-[2rem] font-extrabold leading-[1.08] tracking-tight sm:text-4xl md:mt-5 md:text-6xl md:leading-[1.05]">{s.heroTitle}</h1>
+            <p className="mt-4 max-w-xl text-base text-zinc-300 md:mt-5 md:text-lg">{s.heroSubtitle}</p>
+          </div>
+
+          <div className="hx-rise hx-rise-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+            <HeroProcess />
+            <p className="mt-3 text-center text-xs text-zinc-500 md:mt-4">This is roughly how a job moves through our shop.</p>
+          </div>
+
+          <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
+            <div className="hx-rise hx-rise-3 grid grid-cols-2 items-center gap-3 sm:flex sm:flex-wrap lg:mt-8">
               <Link
                 href="/get-quote"
-                className="rounded-md bg-gold px-6 py-3 font-semibold text-on-gold transition hover:bg-gold-light"
+                className="rounded-md bg-gold px-3 py-3 text-center text-[15px] font-semibold text-on-gold transition hover:bg-gold-light sm:px-6 sm:text-base"
               >
                 Send us your drawing
               </Link>
-              <a href={telLink(s)} className="rounded-md border border-white/20 px-6 py-3 font-semibold transition hover:border-gold hover:text-gold-light">
-                Call {s.phone}
+              <a href={telLink(s)} className="rounded-md border border-white/20 px-3 py-3 text-center text-[15px] font-semibold transition hover:border-gold hover:text-gold-light sm:px-6 sm:text-base">
+                <span className="sm:hidden">Call us</span>
+                <span className="hidden sm:inline">Call {s.phone}</span>
               </a>
-              <a href={waLink(s, 'Hi, I need a quote for machining job work.')} target="_blank" rel="noopener" className="rounded-md px-2 py-3 font-semibold text-[#3fd17a] hover:underline">
+              <a href={waLink(s, 'Hi, I need a quote for machining job work.')} target="_blank" rel="noopener" className="col-span-2 rounded-md px-2 py-1 text-center font-semibold text-[#3fd17a] hover:underline sm:py-3 sm:text-left">
                 or WhatsApp us
               </a>
             </div>
-            <p className="hx-rise hx-rise-4 mt-8 text-sm text-zinc-400">
+            <p className="hx-rise hx-rise-4 mt-4 text-sm text-zinc-400 md:mt-8">
               Open {s.hours.replace(' · ', ', ')}
             </p>
             {stats.length > 0 && (
-            <dl className="hx-rise hx-rise-4 mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6">
-              {stats.slice(0, 3).map((st) => (
-                <div key={st.label}>
-                  <dt className="text-xs text-zinc-400">{st.label}</dt>
-                  <dd className="mt-1 text-lg font-bold text-white md:text-xl">{st.value}</dd>
-                </div>
-              ))}
-            </dl>
+              <dl className="hx-rise hx-rise-4 mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-6">
+                {stats.slice(0, 3).map((st) => (
+                  <div key={st.label}>
+                    <dt className="text-xs text-zinc-400">{st.label}</dt>
+                    <dd className="mt-1 text-lg font-bold text-white md:text-xl">{st.value}</dd>
+                  </div>
+                ))}
+              </dl>
             )}
-          </div>
-          <div className="hx-rise hx-rise-3">
-            <HeroProcess />
-            <p className="mt-4 text-center text-xs text-zinc-500">This is roughly how a job moves through our shop.</p>
           </div>
         </div>
       </section>
