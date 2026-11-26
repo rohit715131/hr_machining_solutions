@@ -44,6 +44,9 @@ export default function LoginForm() {
       <button disabled={busy} className="w-full rounded-md bg-amber-500 py-2.5 font-semibold text-black hover:bg-amber-400 disabled:opacity-60">
         {busy ? 'Signing in…' : 'Sign in'}
       </button>
+      <a href="/admin/forgot-password" className="block text-center text-sm text-zinc-400 hover:text-amber-400">
+        Forgot password?
+      </a>
     </form>
   );
 }

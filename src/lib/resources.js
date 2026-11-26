@@ -314,6 +314,14 @@ export const settingsSections = [
       },
       { name: 'quoteFormTitle', type: 'text', label: 'Form heading' },
       { name: 'quoteFormIntro', type: 'textarea', label: 'Form intro' },
+      { name: '_hPrivacy', type: 'heading', label: 'Privacy Policy page', help: 'Shown at /privacy-policy and linked in the footer and under every form.' },
+      { name: 'privacyUpdated', type: 'text', label: 'Last updated (date shown on the page)' },
+      {
+        name: 'privacyContent',
+        type: 'markdown',
+        label: 'Policy text',
+        help: 'You can write {{siteName}}, {{address}}, {{phone}} and {{email}}; they are filled in from the Contact settings. Have it checked by a lawyer before going live.',
+      },
       { name: '_hShared', type: 'heading', label: 'Shared blocks', help: 'Used on product, service, category and capabilities pages.' },
       {
         name: 'orderSteps',

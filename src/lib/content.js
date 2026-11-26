@@ -62,6 +62,66 @@ export const PAGE_DEFAULTS = {
   quoteFormTitle: 'Tell us about your job',
   quoteFormIntro: 'Fields marked * are required. Everything else helps us price it right the first time.',
 
+  // Privacy policy. {{siteName}}, {{address}}, {{phone}}, {{email}} are filled in from Settings.
+  privacyUpdated: '27 November 2026',
+  privacyContent: `This Privacy Policy explains how **{{siteName}}** ("we", "us") collects and uses personal information when you visit this website or send us an enquiry.
+
+## Information we collect
+
+When you fill in a quote or contact form, we collect:
+
+- your **name** and **phone / WhatsApp number**
+- your **email** and **company name**, if you give them
+- details of your requirement (service, material, quantity, message)
+- any **drawing or file** you attach
+
+We do not ask for payment details, ID documents or passwords through this website.
+
+## How we use it
+
+We use this information only to:
+
+1. reply to your enquiry and send you a quotation,
+2. discuss the job (drawings, sizes, delivery) with you, and
+3. keep a record of enquiries and orders for our business.
+
+We do not sell, rent or trade your personal information.
+
+## Your drawings
+
+Drawings and files you upload are treated as **confidential**. They are stored privately, can only be opened by our team through the admin panel, and are used only to quote or make your part.
+
+## Where it is stored
+
+Enquiries are stored in a secure cloud database, and attached files with a cloud file-storage provider. These providers process the data for us and do not use it for their own purposes. Access to our admin panel is protected by a password.
+
+## How long we keep it
+
+We keep enquiries for as long as needed to respond to you and for normal business records (for example, past quotations and orders). You can ask us to delete your enquiry at any time.
+
+## Cookies
+
+This website does **not** use advertising or tracking cookies. A login cookie is used only for our staff when they sign in to the admin panel. If a Google Map is shown on the site, Google may set its own cookies when the map loads.
+
+## Links to other services
+
+Buttons such as **WhatsApp** or **Google Maps** open those services. Their own privacy policies apply when you use them.
+
+## Your rights
+
+You can ask us to see, correct or delete the personal information we hold about you, in line with India's Digital Personal Data Protection Act, 2023. To do this, or if you have a complaint, contact us using the details below.
+
+## Contact
+
+{{siteName}}
+{{address}}
+Phone: {{phone}}
+{{email}}
+
+## Changes to this policy
+
+We may update this policy from time to time. The date at the top of this page shows when it was last changed.`,
+
   // Shared blocks (product, service, category and capabilities pages)
   orderSteps: [
     { title: 'Send drawing', text: 'Form, WhatsApp or email' },

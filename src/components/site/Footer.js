@@ -87,9 +87,14 @@ export default function Footer({ settings, services }) {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-4 py-5 text-xs">
-          © <Year /> {settings.siteName}. All rights reserved.
-        </p>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs">
+          <p>
+            © <Year /> {settings.siteName}. All rights reserved.
+          </p>
+          <Link href="/privacy-policy" className="hover:text-gold-light">
+            Privacy Policy
+          </Link>
+        </div>
       </div>
     </footer>
   );

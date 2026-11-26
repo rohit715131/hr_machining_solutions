@@ -23,6 +23,16 @@ export default function Dashboard() {
   return (
     <div>
       <h1 className="mb-5 text-xl font-semibold">Dashboard</h1>
+      {!s.hasRecoveryCode && (
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm">
+          <span>
+            <strong>Set up a recovery code.</strong> Without it you can&apos;t reset the admin password yourself if you forget it.
+          </span>
+          <Link href="/admin/settings?tab=password" className="rounded-md bg-amber-500 px-3 py-1.5 font-semibold text-black hover:bg-amber-400">
+            Set it up
+          </Link>
+        </div>
+      )}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
         {cards.map((c) => (
           <Link key={c.label} href={c.href} className={`rounded-lg border p-4 hover:shadow-sm ${c.accent ? 'border-amber-300 bg-amber-50' : 'bg-white'}`}>

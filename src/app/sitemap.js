@@ -4,7 +4,7 @@ import { siteUrl } from '@/components/site/ui';
 export default async function sitemap() {
   'use cache';
   const url = siteUrl();
-  const staticPages = ['', '/products', '/services', '/machines', '/gallery', '/blog', '/about', '/contact', '/get-quote'].map((p) => ({
+  const staticPages = ['', '/products', '/services', '/machines', '/gallery', '/blog', '/about', '/contact', '/get-quote', '/privacy-policy'].map((p) => ({
     url: `${url}${p}`,
     changeFrequency: 'weekly',
     priority: p === '' ? 1 : 0.8,

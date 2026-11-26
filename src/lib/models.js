@@ -94,6 +94,11 @@ export const User = () =>
           email: { type: String, unique: true, lowercase: true, trim: true },
           passwordHash: String,
           name: String,
+          // One-time recovery code (bcrypt hash) for "Forgot password".
+          recoveryHash: String,
+          recoveryCreatedAt: Date,
+          recoveryFails: { type: Number, default: 0 },
+          recoveryLockedUntil: Date,
         },
         { timestamps: true },
       ),

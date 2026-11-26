@@ -3,7 +3,7 @@ import { SESSION_COOKIE, verifySessionToken } from './lib/session';
 
 export async function proxy(request) {
   const { pathname } = request.nextUrl;
-  if (pathname === '/admin/login') return NextResponse.next();
+  if (pathname === '/admin/login' || pathname === '/admin/forgot-password') return NextResponse.next();
 
   const session = await verifySessionToken(request.cookies.get(SESSION_COOKIE)?.value);
   if (session) return NextResponse.next();

@@ -82,6 +82,13 @@ export default function QuoteForm({ services = [], page = '/get-quote', defaultS
       </div>
       <div className="sm:col-span-2">
         <button className="w-full rounded-md bg-gold px-6 py-3 font-semibold text-on-gold transition hover:bg-gold-light sm:w-auto">Send enquiry →</button>
+        <p className={`mt-3 text-xs ${dark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+          We use your details only to reply to this enquiry. See our{' '}
+          <a href="/privacy-policy" className={`underline ${dark ? 'hover:text-white' : 'hover:text-zinc-800'}`}>
+            Privacy Policy
+          </a>
+          .
+        </p>
       </div>
     </form>
   );

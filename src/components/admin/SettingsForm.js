@@ -15,6 +15,12 @@ export default function SettingsForm() {
     api('/api/admin/settings')
       .then((d) => setDoc(d.item))
       .catch((e) => setMsg({ type: 'error', text: e.message }));
+    // Deep link: /admin/settings?tab=password (or any tab title)
+    const want = new URLSearchParams(window.location.search).get('tab')?.toLowerCase();
+    if (want) {
+      const i = settingsSections.findIndex((s) => s.title.toLowerCase() === want);
+      setTab(want === 'password' ? settingsSections.length : i >= 0 ? i : 0);
+    }
   }, []);
 
   if (!doc) return <p className="text-sm text-zinc-500">{msg?.text || 'Loading…'}</p>;
@@ -76,6 +82,103 @@ export default function SettingsForm() {
 }
 
 function PasswordForm() {
+  return (
+    <div className="space-y-6">
+      <ChangePasswordForm />
+      <RecoveryCodeBox />
+    </div>
+  );
+}
+
+/** One-time recovery code for "Forgot password". Shown once, only a hash is stored. */
+function RecoveryCodeBox() {
+  const [status, setStatus] = useState(null);
+  const [current, setCurrent] = useState('');
+  const [code, setCode] = useState('');
+  const [msg, setMsg] = useState(null);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    api('/api/admin/recovery-code').then(setStatus).catch(() => setStatus({ hasCode: false }));
+  }, []);
+
+  async function create(e) {
+    e.preventDefault();
+    setMsg(null);
+    try {
+      const r = await api('/api/admin/recovery-code', { method: 'POST', body: { currentPassword: current } });
+      setCode(r.code);
+      setCurrent('');
+      setStatus({ hasCode: true, createdAt: r.createdAt });
+    } catch (err) {
+      setMsg(err.message);
+    }
+  }
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <div className="space-y-4 rounded-lg border bg-white p-5">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 className="font-semibold">Recovery code</h2>
+          <p className="mt-1 max-w-xl text-sm text-zinc-600">
+            If you ever forget your password, use this code on the login page (“Forgot password?”) to set a new one. Each code works once.
+          </p>
+        </div>
+        {status && (
+          <span className={`rounded-full px-3 py-1 text-xs font-semibold ${status.hasCode ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}`}>
+            {status.hasCode ? `Active · created ${new Date(status.createdAt).toLocaleDateString('en-IN')}` : 'Not set up'}
+          </span>
+        )}
+      </div>
+
+      {code ? (
+        <div className="rounded-lg border-2 border-dashed border-amber-400 bg-amber-50 p-5">
+          <p className="text-sm font-semibold text-amber-900">Save this code now. It will not be shown again.</p>
+          <p className="mt-3 select-all font-mono text-2xl font-bold tracking-[0.2em] text-zinc-900">{code}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button type="button" onClick={copy} className="rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-sm hover:bg-zinc-50">
+              {copied ? 'Copied ✓' : 'Copy code'}
+            </button>
+            <button type="button" onClick={() => window.print()} className="rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-sm hover:bg-zinc-50">
+              Print
+            </button>
+            <button type="button" onClick={() => setCode('')} className="rounded-md bg-zinc-900 px-3 py-1.5 text-sm text-white">
+              I have saved it
+            </button>
+          </div>
+          <p className="mt-3 text-xs text-amber-900">Keep it somewhere safe and offline, e.g. a diary or your phone notes. Anyone with this code and your email can reset the password.</p>
+        </div>
+      ) : (
+        <form onSubmit={create} className="flex flex-wrap items-center gap-2">
+          <input
+            type="password"
+            className={`${inputCls.replace('w-full', 'w-64')}`}
+            placeholder="Current password"
+            value={current}
+            onChange={(e) => setCurrent(e.target.value)}
+            required
+          />
+          <button className="rounded-md bg-amber-500 px-4 py-2 text-sm font-semibold text-black hover:bg-amber-400">
+            {status?.hasCode ? 'Create a new code' : 'Create recovery code'}
+          </button>
+          {status?.hasCode && <span className="text-xs text-zinc-500">A new code replaces the old one.</span>}
+        </form>
+      )}
+      {msg && <p className="text-sm text-red-600">{msg}</p>}
+    </div>
+  );
+}
+
+function ChangePasswordForm() {
   const [current, setCurrent] = useState('');
   const [next, setNext] = useState('');
   const [msg, setMsg] = useState(null);
