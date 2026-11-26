@@ -1,6 +1,7 @@
 import { getFaqs, getServices, getSettings } from '@/lib/data';
 import { Breadcrumbs, siteUrl, telLink, waLink } from '@/components/site/ui';
 import QuoteForm from '@/components/site/QuoteForm';
+import { ATTACHMENT_MAX_MB } from '@/lib/limits';
 import { FaqBlock, HowToOrder, MaterialsCard } from '@/components/site/DetailInfo';
 
 export async function generateMetadata() {
@@ -186,7 +187,7 @@ export default async function QuotePage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-sm text-zinc-500">Up to 10 MB. No drawing? A clear photo of the sample with a scale or sizes works too.</p>
+            <p className="mt-4 text-sm text-zinc-500">Up to {ATTACHMENT_MAX_MB} MB (bigger files on WhatsApp). No drawing? A clear photo of the sample with a scale or sizes works too.</p>
           </div>
         </aside>
       </section>

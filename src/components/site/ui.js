@@ -174,6 +174,11 @@ export function telLink(settings) {
   return `tel:${String(settings.phone || '').replace(/[^\d+]/g, '')}`;
 }
 
+/** Absolute URL for an image/link: Cloudinary URLs are already absolute, local ones get the site origin. */
+export function absUrl(u = '') {
+  return /^https?:\/\//i.test(u) ? u : `${siteUrl()}${u}`;
+}
+
 export function siteUrl() {
   return (process.env.SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
 }

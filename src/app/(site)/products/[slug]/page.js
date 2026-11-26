@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getFaqs, getMachines, getProduct, getProducts, getServices, getSettings, getSlugs } from '@/lib/data';
-import { Breadcrumbs, Img, JsonLd, ProductCard, Prose, siteUrl, telLink, waLink } from '@/components/site/ui';
+import { Breadcrumbs, Img, JsonLd, ProductCard, Prose, absUrl, siteUrl, telLink, waLink } from '@/components/site/ui';
 import QuoteForm from '@/components/site/QuoteForm';
 import { ChecklistAndMaterials, ContactCard, FaqBlock, HowToOrder, ProcessLinks, WhyUs } from '@/components/site/DetailInfo';
 
@@ -148,7 +148,7 @@ async function ProductDetail({ params }) {
           name: p.name,
           description: p.seo?.description || p.shortDescription || p.name,
           url: `${url}/products/${p.slug}`,
-          ...(p.images?.length ? { image: p.images.map((i) => `${url}${i.url}`) } : {}),
+          ...(p.images?.length ? { image: p.images.map((i) => absUrl(i.url)) } : {}),
           ...(p.category ? { category: p.category.name } : {}),
           brand: { '@type': 'Brand', name: s.siteName },
           manufacturer: { '@id': `${url}/#business` },

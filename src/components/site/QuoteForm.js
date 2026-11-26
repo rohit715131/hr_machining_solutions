@@ -1,4 +1,5 @@
 import FormError from './FormError';
+import { ATTACHMENT_MAX_MB } from '@/lib/limits';
 
 const input =
   'w-full rounded-md border border-zinc-300 bg-white px-3 py-2.5 text-sm text-zinc-900 outline-none focus:border-gold focus:ring-2 focus:ring-gold/25';
@@ -77,7 +78,7 @@ export default function QuoteForm({ services = [], page = '/get-quote', defaultS
           accept=".pdf,.jpg,.jpeg,.png,.webp,.dxf,.dwg,.step,.stp,.igs,.iges,.zip"
           className={`block w-full text-sm ${dark ? 'text-zinc-300' : 'text-zinc-600'} file:mr-3 file:rounded-md file:border-0 file:bg-zinc-200 file:px-3 file:py-2 file:text-sm file:font-medium file:text-zinc-900`}
         />
-        <p className={`mt-1 text-xs ${dark ? 'text-zinc-400' : 'text-zinc-500'}`}>PDF, image, DXF, DWG, STEP or ZIP · max 10 MB</p>
+        <p className={`mt-1 text-xs ${dark ? 'text-zinc-400' : 'text-zinc-500'}`}>PDF, image, DXF, DWG, STEP or ZIP · max {ATTACHMENT_MAX_MB} MB</p>
       </div>
       <div className="sm:col-span-2">
         <button className="w-full rounded-md bg-gold px-6 py-3 font-semibold text-on-gold transition hover:bg-gold-light sm:w-auto">Send enquiry →</button>

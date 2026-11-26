@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPost, getPosts, getServices, getSettings, getSlugs } from '@/lib/data';
-import { Breadcrumbs, Img, JsonLd, Prose, getToc, readingMinutes, siteUrl, telLink, waLink } from '@/components/site/ui';
+import { Breadcrumbs, Img, JsonLd, Prose, absUrl, getToc, readingMinutes, siteUrl, telLink, waLink } from '@/components/site/ui';
 import ShareButtons from '@/components/site/ShareButtons';
 
 export async function generateStaticParams() {
@@ -252,7 +252,7 @@ async function PostContent({ params }) {
           wordCount: p.content ? p.content.split(/\s+/).filter(Boolean).length : undefined,
           timeRequired: `PT${minutes}M`,
           mainEntityOfPage: pageUrl,
-          ...(p.coverImage?.url ? { image: `${url}${p.coverImage.url}` } : {}),
+          ...(p.coverImage?.url ? { image: absUrl(p.coverImage.url) } : {}),
           author: { '@type': 'Organization', name: s.siteName },
           publisher: { '@id': `${url}/#business` },
         }}

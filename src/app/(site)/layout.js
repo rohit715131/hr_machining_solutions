@@ -1,6 +1,6 @@
 import Header from '@/components/site/Header';
 import Footer from '@/components/site/Footer';
-import { JsonLd, siteUrl, telLink, waLink } from '@/components/site/ui';
+import { JsonLd, absUrl, siteUrl, telLink, waLink } from '@/components/site/ui';
 import { getServices, getSettings } from '@/lib/data';
 import { themeCss } from '@/lib/theme';
 
@@ -68,8 +68,8 @@ export default async function SiteLayout({ children }) {
           url,
           telephone: settings.phone,
           ...(settings.email ? { email: settings.email } : {}),
-          logo: `${url}${settings.logo?.url || '/brand/hr-logo.webp'}`,
-          image: `${url}${settings.logo?.url || '/brand/hr-logo.webp'}`,
+          logo: absUrl(settings.logo?.url || '/brand/hr-logo.webp'),
+          image: absUrl(settings.logo?.url || '/brand/hr-logo.webp'),
           address: {
             '@type': 'PostalAddress',
             streetAddress: settings.address,
