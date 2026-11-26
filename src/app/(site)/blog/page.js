@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { pageHeading, pageMeta } from '@/lib/seo';
 import { getPosts, getServices, getSettings } from '@/lib/data';
 import { Img, PageHero, siteUrl, waLink } from '@/components/site/ui';
 import BlogBrowser from '@/components/site/BlogBrowser';
@@ -6,11 +7,11 @@ import BlogBrowser from '@/components/site/BlogBrowser';
 export async function generateMetadata() {
   'use cache';
   const s = await getSettings();
-  return {
+  return pageMeta(s, 'seoBlog', {
     title: 'Blog – Machining Tips & Updates',
     description: `Machining guides, tips for getting a quick quote, and updates from ${s.siteName}, ${s.city}.`,
-    alternates: { canonical: '/blog' },
-  };
+    path: '/blog',
+  });
 }
 
 const fmt = (d) => (d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
@@ -21,7 +22,7 @@ export default async function BlogPage() {
 
   return (
     <>
-      <PageHero title="Blog" intro={s.blogIntro} crumbs={[{ name: 'Blog' }]} siteUrl={siteUrl()} />
+      <PageHero title={pageHeading(s, 'seoBlog', 'Blog')} intro={s.blogIntro} crumbs={[{ name: 'Blog' }]} siteUrl={siteUrl()} />
 
       {posts.length === 0 ? (
         <p className="py-24 text-center text-zinc-500">Articles coming soon.</p>

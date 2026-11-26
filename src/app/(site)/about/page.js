@@ -1,15 +1,16 @@
 import Link from 'next/link';
+import { pageMeta } from '@/lib/seo';
 import { getIndustries, getMachines, getServices, getSettings } from '@/lib/data';
 import { Breadcrumbs, Img, Prose, siteUrl, telLink, waLink } from '@/components/site/ui';
 
 export async function generateMetadata() {
   'use cache';
   const s = await getSettings();
-  return {
+  return pageMeta(s, 'seoAbout', {
     title: 'About Us',
     description: s.aboutIntro || s.aboutShort,
-    alternates: { canonical: '/about' },
-  };
+    path: '/about',
+  });
 }
 
 const VALUE_ICONS = [

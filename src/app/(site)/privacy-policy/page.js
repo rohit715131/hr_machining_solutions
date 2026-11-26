@@ -1,15 +1,16 @@
 import Link from 'next/link';
+import { pageHeading, pageMeta } from '@/lib/seo';
 import { getSettings } from '@/lib/data';
 import { PageHero, Prose, siteUrl, telLink } from '@/components/site/ui';
 
 export async function generateMetadata() {
   'use cache';
   const s = await getSettings();
-  return {
+  return pageMeta(s, 'seoPrivacy', {
     title: 'Privacy Policy',
     description: `How ${s.siteName} collects, uses and protects the information you share through this website.`,
-    alternates: { canonical: '/privacy-policy' },
-  };
+    path: '/privacy-policy',
+  });
 }
 
 /** Replace {{tokens}} in the policy with values from Settings. */
@@ -38,7 +39,7 @@ export default async function PrivacyPage() {
   const s = await getSettings();
   return (
     <>
-      <PageHero title="Privacy Policy" intro={s.privacyUpdated ? `Last updated: ${s.privacyUpdated}` : undefined} crumbs={[{ name: 'Privacy Policy' }]} siteUrl={siteUrl()} />
+      <PageHero title={pageHeading(s, 'seoPrivacy', 'Privacy Policy')} intro={s.privacyUpdated ? `Last updated: ${s.privacyUpdated}` : undefined} crumbs={[{ name: 'Privacy Policy' }]} siteUrl={siteUrl()} />
       <section className="mx-auto grid max-w-6xl gap-12 px-4 py-12 md:py-16 lg:grid-cols-[1fr_300px]">
         <article className="min-w-0 max-w-3xl">
           <Prose md={fill(s.privacyContent || '', s)} className="prose-article text-[16px]" />

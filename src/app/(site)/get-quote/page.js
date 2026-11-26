@@ -1,4 +1,5 @@
 import { getFaqs, getServices, getSettings } from '@/lib/data';
+import { pageMeta } from '@/lib/seo';
 import { Breadcrumbs, siteUrl, telLink, waLink } from '@/components/site/ui';
 import QuoteForm from '@/components/site/QuoteForm';
 import { ATTACHMENT_MAX_MB } from '@/lib/limits';
@@ -7,11 +8,11 @@ import { FaqBlock, HowToOrder, MaterialsCard } from '@/components/site/DetailInf
 export async function generateMetadata() {
   'use cache';
   const s = await getSettings();
-  return {
+  return pageMeta(s, 'seoQuote', {
     title: 'Get a Quote – Send Your Drawing',
     description: `Upload your drawing and get a quote for machining job work from ${s.siteName}, ${s.city}.`,
-    alternates: { canonical: '/get-quote' },
-  };
+    path: '/get-quote',
+  });
 }
 
 const FORMATS = ['PDF', 'DXF', 'DWG', 'STEP', 'IGES', 'JPG / PNG', 'ZIP'];

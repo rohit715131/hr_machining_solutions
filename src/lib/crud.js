@@ -73,6 +73,14 @@ export function sanitize(fields, body) {
       case 'slug':
         out[f.name] = slugify(v);
         break;
+      case 'pageSeo':
+        out[f.name] = {
+          title: str(v?.title).slice(0, 120),
+          description: str(v?.description).slice(0, 320),
+          heading: f.withHeading ? str(v?.heading).slice(0, 120) : '',
+          image: cleanImage(v?.image),
+        };
+        break;
       case 'items':
         out[f.name] = Array.isArray(v)
           ? v

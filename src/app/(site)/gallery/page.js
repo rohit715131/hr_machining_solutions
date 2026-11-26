@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { pageHeading, pageMeta } from '@/lib/seo';
 import { getGallery, getSettings } from '@/lib/data';
 import { PageHero, siteUrl, waLink } from '@/components/site/ui';
 import GalleryGrid from '@/components/site/GalleryGrid';
@@ -6,11 +7,11 @@ import GalleryGrid from '@/components/site/GalleryGrid';
 export async function generateMetadata() {
   'use cache';
   const s = await getSettings();
-  return {
+  return pageMeta(s, 'seoGallery', {
     title: 'Work Gallery',
     description: `Photos of machined components, job work and our workshop at ${s.siteName}, ${s.city}.`,
-    alternates: { canonical: '/gallery' },
-  };
+    path: '/gallery',
+  });
 }
 
 export default async function GalleryPage() {
@@ -19,7 +20,7 @@ export default async function GalleryPage() {
 
   return (
     <>
-      <PageHero title="Work Gallery" intro={s.galleryIntro} crumbs={[{ name: 'Gallery' }]} siteUrl={siteUrl()} />
+      <PageHero title={pageHeading(s, 'seoGallery', 'Work Gallery')} intro={s.galleryIntro} crumbs={[{ name: 'Gallery' }]} siteUrl={siteUrl()} />
 
       {items.length > 0 && (
         <div className="border-b border-zinc-200 bg-white">
@@ -44,8 +45,8 @@ export default async function GalleryPage() {
       <section className="mx-auto mb-16 max-w-6xl px-4">
         <div className="bg-machined flex flex-col items-start justify-between gap-6 rounded-2xl px-6 py-10 text-white md:flex-row md:items-center md:px-10">
           <div>
-            <p className="text-2xl font-extrabold">Need a part like these?</p>
-            <p className="mt-1 text-zinc-400">Send the drawing or a photo of your sample and we&apos;ll quote it.</p>
+            <p className="text-2xl font-extrabold">{s.galleryCtaTitle}</p>
+            <p className="mt-1 text-zinc-400">{s.galleryCtaText}</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/get-quote" className="rounded-md bg-gold px-6 py-3 font-semibold text-on-gold transition hover:bg-gold-light">

@@ -1,15 +1,16 @@
 import { getFaqs, getServices, getSettings } from '@/lib/data';
+import { pageMeta } from '@/lib/seo';
 import { Breadcrumbs, JsonLd, siteUrl, telLink, waLink } from '@/components/site/ui';
 import QuoteForm from '@/components/site/QuoteForm';
 
 export async function generateMetadata() {
   'use cache';
   const s = await getSettings();
-  return {
+  return pageMeta(s, 'seoContact', {
     title: 'Contact Us',
     description: `Contact ${s.siteName}, ${s.address}, ${s.city}. Call ${s.phone} or send your drawing for a quote.`,
-    alternates: { canonical: '/contact' },
-  };
+    path: '/contact',
+  });
 }
 
 const I = {

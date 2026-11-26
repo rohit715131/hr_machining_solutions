@@ -482,6 +482,62 @@ export function ItemsField({ field, value, onChange }) {
   );
 }
 
+/** SEO card for one fixed page: optional H1, meta title, description, share image + Google preview. */
+export function PageSeoField({ field, value, onChange, doc }) {
+  const v = value || {};
+  const set = (patch) => onChange({ ...v, ...patch });
+  const brand = doc?.siteName || 'HR Machining Solutions';
+  const shownTitle = `${v.title || field.defaultTitle} | ${brand}`;
+  const shownDesc = v.description || field.defaultDescription;
+  const titleLen = (v.title || '').length;
+  const descLen = (v.description || '').length;
+  return (
+    <fieldset className="rounded-lg border border-zinc-200 p-4">
+      <legend className="px-1 text-sm font-semibold text-zinc-800">
+        {field.label} <span className="font-mono text-xs font-normal text-zinc-400">{field.path}</span>
+      </legend>
+      <div className="grid gap-4 lg:grid-cols-[1fr_280px]">
+        <div className="space-y-3">
+          {field.withHeading && (
+            <div>
+              <label className="mb-1 block text-xs text-zinc-600">Page heading (H1, big title on the page)</label>
+              <input className={inputCls} value={v.heading || ''} placeholder={field.defaultHeading} onChange={(e) => set({ heading: e.target.value })} />
+            </div>
+          )}
+          <div>
+            <label className="mb-1 flex justify-between text-xs text-zinc-600">
+              <span>Meta title (blue link on Google)</span>
+              <span className={titleLen > 60 ? 'text-red-600' : ''}>{titleLen}/60</span>
+            </label>
+            <input className={inputCls} value={v.title || ''} placeholder={field.defaultTitle} onChange={(e) => set({ title: e.target.value })} />
+          </div>
+          <div>
+            <label className="mb-1 flex justify-between text-xs text-zinc-600">
+              <span>Meta description (2 lines under the link)</span>
+              <span className={descLen > 160 ? 'text-red-600' : ''}>{descLen}/160</span>
+            </label>
+            <textarea rows={2} className={inputCls} value={v.description || ''} placeholder={field.defaultDescription} onChange={(e) => set({ description: e.target.value })} />
+          </div>
+          <div className="rounded-md bg-zinc-50 p-3">
+            <p className="text-[11px] text-zinc-500">Google preview</p>
+            <p className="truncate text-xs text-emerald-800">
+              {typeof window !== 'undefined' ? window.location.host : ''}
+              {field.path}
+            </p>
+            <p className="truncate text-[15px] text-blue-800">{shownTitle}</p>
+            <p className="line-clamp-2 text-xs text-zinc-600">{shownDesc}</p>
+          </div>
+        </div>
+        <ImageField
+          field={{ name: `${field.name}-image`, label: 'Share image (optional)', help: 'Shown when the link is shared on WhatsApp / Facebook. 1200×630 works best.' }}
+          value={v.image}
+          onChange={(img) => set({ image: img })}
+        />
+      </div>
+    </fieldset>
+  );
+}
+
 /** Renders the right input for a field definition. */
 export function Field({ field, value, onChange, doc }) {
   const id = `f-${field.name}`;
@@ -496,6 +552,8 @@ export function Field({ field, value, onChange, doc }) {
       );
     case 'items':
       return <ItemsField field={field} value={value} onChange={onChange} />;
+    case 'pageSeo':
+      return <PageSeoField field={field} value={value} onChange={onChange} doc={doc} />;
     case 'color':
       return <ColorField field={field} value={value} onChange={onChange} doc={doc} />
     case 'image':

@@ -1,22 +1,23 @@
 import Link from 'next/link';
+import { pageHeading, pageMeta } from '@/lib/seo';
 import { getCategories, getProducts, getSettings } from '@/lib/data';
 import { PageHero, ProductCard, siteUrl } from '@/components/site/ui';
 
 export async function generateMetadata() {
   'use cache';
   const s = await getSettings();
-  return {
+  return pageMeta(s, 'seoProducts', {
     title: 'Products – CNC & Machined Components',
     description: `Machined components, shafts, bushes and custom engineering parts manufactured by ${s.siteName} in ${s.city}.`,
-    alternates: { canonical: '/products' },
-  };
+    path: '/products',
+  });
 }
 
 export default async function ProductsPage() {
   const [products, categories, s] = await Promise.all([getProducts(), getCategories(), getSettings()]);
   return (
     <>
-      <PageHero title="Our Products" intro={s.productsIntro} crumbs={[{ name: 'Products' }]} siteUrl={siteUrl()} />
+      <PageHero title={pageHeading(s, 'seoProducts', 'Our Products')} intro={s.productsIntro} crumbs={[{ name: 'Products' }]} siteUrl={siteUrl()} />
       <section className="mx-auto max-w-6xl px-4 py-12">
         {categories.length > 0 && (
           <nav aria-label="Categories" className="mb-8 flex flex-wrap gap-2">

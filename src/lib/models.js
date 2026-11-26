@@ -36,6 +36,8 @@ function fieldToSchema(field) {
       return { type: [String], default: [] };
     case 'items':
       return { type: [Schema.Types.Mixed], default: undefined };
+    case 'pageSeo':
+      return { type: Schema.Types.Mixed };
     case 'ref':
       return { type: Schema.Types.ObjectId, ref: MODEL_NAMES[field.ref] };
     case 'seo':

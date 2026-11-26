@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { pageHeading, pageMeta } from '@/lib/seo';
 import { getIndustries, getMachines, getServices, getSettings } from '@/lib/data';
 import { Img, PageHero, SectionHeading, siteUrl, waLink } from '@/components/site/ui';
 import ServicesExplorer from '@/components/site/ServicesExplorer';
@@ -6,11 +7,11 @@ import ServicesExplorer from '@/components/site/ServicesExplorer';
 export async function generateMetadata() {
   'use cache';
   const s = await getSettings();
-  return {
+  return pageMeta(s, 'seoCapabilities', {
     title: 'Machines & Capabilities',
     description: `In-house lathe, milling and grinding machines at ${s.siteName}, ${s.city}. See our machining capacity, materials and the industries we serve.`,
-    alternates: { canonical: '/machines' },
-  };
+    path: '/machines',
+  });
 }
 
 
@@ -26,7 +27,7 @@ export default async function MachinesPage() {
 
   return (
     <>
-      <PageHero title="Machines & Capabilities" intro={s.capabilitiesIntro} crumbs={[{ name: 'Capabilities' }]} siteUrl={siteUrl()} />
+      <PageHero title={pageHeading(s, 'seoCapabilities', 'Machines & Capabilities')} intro={s.capabilitiesIntro} crumbs={[{ name: 'Capabilities' }]} siteUrl={siteUrl()} />
 
       {/* At a glance */}
       {glance.length > 0 && (
@@ -46,7 +47,7 @@ export default async function MachinesPage() {
       {services.length > 0 && (
         <section className="bg-zinc-50 py-14 md:py-20">
           <div className="mx-auto max-w-6xl px-4">
-            <SectionHeading title="Explore by process" intro="Pick a process to see what it covers." />
+            <SectionHeading title={s.capExploreTitle} intro={s.capExploreIntro} />
             <ServicesExplorer services={services} />
           </div>
         </section>
@@ -55,8 +56,8 @@ export default async function MachinesPage() {
       {/* Machines */}
       <section className="mx-auto max-w-6xl px-4 py-14 md:py-20">
         <SectionHeading
-          title="Machines in our shop"
-          intro={`Everything is machined in-house.${machines.some((m) => m.specs?.length) ? " Open a machine's specs to see its capacity." : ""}`}
+          title={s.capMachinesTitle}
+          intro={`${s.capMachinesIntro}${machines.some((m) => m.specs?.length) ? " Open a machine's specs to see its capacity." : ""}`}
         />
         {machines.length === 0 ? (
           <p className="py-10 text-center text-zinc-500">Machine list coming soon.</p>
@@ -117,8 +118,8 @@ export default async function MachinesPage() {
       {/* Materials */}
       <section className="bg-machined py-14 text-white md:py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <h2 className="text-2xl font-extrabold md:text-3xl">Materials we work with</h2>
-          <p className="mt-2 text-zinc-400">Not sure about your material? Send the drawing and we&apos;ll tell you.</p>
+          <h2 className="text-2xl font-extrabold md:text-3xl">{s.capMaterialsTitle}</h2>
+          <p className="mt-2 text-zinc-400">{s.capMaterialsIntro}</p>
           <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {(s.materials || []).map((mat) => (
               <li key={mat.name} className="group rounded-xl border border-white/10 bg-white/[0.03] p-4 transition hover:-translate-y-0.5 hover:border-gold/60 hover:bg-white/[0.06]">
@@ -134,7 +135,7 @@ export default async function MachinesPage() {
       {/* Industries */}
       {industries.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 py-14 md:py-20">
-          <SectionHeading title="Industries we serve" />
+          <SectionHeading title={s.capIndustriesTitle} />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {industries.map((ind, i) => (
               <div key={ind._id} className="group relative overflow-hidden rounded-xl border border-zinc-200 bg-white p-5 transition hover:border-gold/60 hover:shadow-lg">
@@ -151,8 +152,8 @@ export default async function MachinesPage() {
       <section className="mx-auto mb-16 max-w-6xl px-4">
         <div className="flex flex-col items-center justify-between gap-4 rounded-2xl bg-ink px-6 py-8 text-white md:flex-row md:px-10">
           <div>
-            <p className="text-xl font-bold">Have a part that needs machining?</p>
-            <p className="mt-1 text-sm text-zinc-400">Send the drawing, we&apos;ll tell you which machine and how long.</p>
+            <p className="text-xl font-bold">{s.capCtaTitle}</p>
+            <p className="mt-1 text-sm text-zinc-400">{s.capCtaText}</p>
           </div>
           <Link href="/get-quote" className="rounded-md bg-gold px-6 py-3 font-semibold text-on-gold transition hover:bg-gold-light">
             Discuss your requirement
