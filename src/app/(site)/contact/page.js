@@ -156,7 +156,7 @@ export default async function ContactPage() {
             </div>
             <div className="divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-white">
               {faqs.slice(0, 6).map((f) => (
-                <details key={f._id} className="group px-5 py-4">
+                <details key={f._id} name="faq" className="group px-5 py-4">
                   <summary className="flex cursor-pointer items-center justify-between gap-4 font-semibold">
                     {f.question}
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-gold-dark transition group-open:rotate-45 group-open:bg-gold group-open:text-on-gold">

@@ -207,7 +207,7 @@ export default async function HomePage() {
             <SectionHeading title={s.homeFaqTitle} />
             <div className="divide-y divide-zinc-200 rounded-xl border border-zinc-200 bg-white">
               {faqs.map((f) => (
-                <details key={f._id} className="group px-5 py-4">
+                <details key={f._id} name="faq" className="group px-5 py-4">
                   <summary className="flex cursor-pointer items-center justify-between gap-4 font-semibold">
                     {f.question}
                     <span className="text-gold transition group-open:rotate-45">+</span>

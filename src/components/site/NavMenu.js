@@ -21,7 +21,7 @@ export function DesktopNav({ items }) {
 export function DesktopLinks({ items, pathname = '' }) {
   return (
     <nav aria-label="Main" className="ml-auto hidden items-center gap-6 text-sm text-zinc-300 lg:flex">
-      {items.map((n) => {
+      {[{ href: '/', label: 'Home' }, ...items].map((n) => {
         const active = isActive(pathname, n.href);
         return (
           <Link
