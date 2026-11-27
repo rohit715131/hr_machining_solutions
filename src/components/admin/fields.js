@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { marked } from 'marked';
 import { api, uploadImages } from './api';
 import { STATUS_OPTIONS, getResource } from '@/lib/resources';
-import { THEME_DEFAULTS, THEME_PRESETS } from '@/lib/theme';
+import { ACCENT_PRESETS, DARK_PRESETS, THEME_DEFAULTS, contrastWithWhite } from '@/lib/theme';
 
 export const inputCls =
   'w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 disabled:bg-zinc-50 disabled:text-zinc-600';
@@ -391,34 +391,76 @@ export function ColorField({ field, value, onChange, doc }) {
         )}
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        {THEME_PRESETS.map((p) => {
-          const preset = isAccent ? p.accent : p.dark;
-          return (
-            <button
-              key={p.name}
-              type="button"
-              title={p.name}
-              onClick={() => onChange(preset)}
-              className={`flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs ${current.toLowerCase() === preset ? 'border-zinc-900' : 'border-zinc-200 hover:border-zinc-400'}`}
-            >
-              <span className="h-4 w-4 rounded-full border border-black/10" style={{ background: preset }} />
-              {p.name}
-            </button>
-          );
-        })}
+        {(isAccent ? ACCENT_PRESETS : DARK_PRESETS).map((p) => (
+          <button
+            key={p.name}
+            type="button"
+            title={`${p.name} ${p.value}`}
+            onClick={() => onChange(p.value)}
+            className={`flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs ${current.toLowerCase() === p.value ? 'border-zinc-900 bg-zinc-50' : 'border-zinc-200 hover:border-zinc-400'}`}
+          >
+            <span className="h-4 w-4 rounded-full border border-black/10" style={{ background: p.value }} />
+            {p.name}
+          </button>
+        ))}
       </div>
-      {isAccent && (
-        <div className="mt-4 flex items-center gap-3 rounded-md p-4" style={{ background: doc?.themeDark || THEME_DEFAULTS.themeDark }}>
-          <span className="rounded-md px-4 py-2 text-sm font-semibold" style={{ background: current, color: onColor(current) }}>
-            Get a Quote
-          </span>
-          <span className="text-sm font-semibold" style={{ color: current }}>
-            Link colour
-          </span>
-          <span className="text-xs text-zinc-400">Preview</span>
-        </div>
+      {!isAccent && contrastWithWhite(current) < 7 && (
+        <p className="mt-2 rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-800">
+          This colour is quite light. White text on the header, footer and banners may be hard to read. Pick a darker shade.
+        </p>
       )}
       <Help text={field.help} />
+      {!isAccent && <SitePreview accent={/^#[0-9a-f]{6}$/i.test(doc?.themeAccent || '') ? doc.themeAccent : THEME_DEFAULTS.themeAccent} dark={current} />}
+    </div>
+  );
+}
+
+/** Small mock of the website so theme changes are visible before saving. */
+function SitePreview({ accent, dark }) {
+  const on = onColor(accent);
+  return (
+    <div className="mt-5">
+      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">Live preview (before saving)</p>
+      <div className="overflow-hidden rounded-lg border border-zinc-200 shadow-sm">
+        {/* header */}
+        <div className="flex items-center gap-3 px-4 py-2.5" style={{ background: dark }}>
+          <span className="text-sm font-black text-white">
+            H<span style={{ color: accent }}>|</span>R
+          </span>
+          <span className="ml-auto hidden gap-3 text-[11px] text-zinc-300 sm:flex">
+            <span style={{ color: accent }}>Products</span>
+            <span>Services</span>
+            <span>Gallery</span>
+            <span>Contact</span>
+          </span>
+          <span className="rounded px-2 py-1 text-[11px] font-semibold" style={{ background: accent, color: on }}>
+            Get a Quote
+          </span>
+        </div>
+        {/* banner */}
+        <div className="px-4 py-5" style={{ background: dark, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+          <p className="text-[11px] text-zinc-400">Machine shop · Ghaziabad</p>
+          <p className="mt-1 text-lg font-extrabold leading-tight text-white">Lathe &amp; milling job work</p>
+          <span className="mt-3 inline-block rounded px-3 py-1.5 text-[11px] font-semibold" style={{ background: accent, color: on }}>
+            Send us your drawing
+          </span>
+        </div>
+        {/* light content */}
+        <div className="flex gap-2 bg-white px-4 py-4">
+          {['Lathe', 'Milling', 'Grinding'].map((t) => (
+            <div key={t} className="flex-1 rounded border border-zinc-200 p-2">
+              <div className="h-1 w-6 rounded" style={{ background: accent }} />
+              <p className="mt-1.5 text-[11px] font-semibold text-zinc-800">{t}</p>
+            </div>
+          ))}
+        </div>
+        {/* footer */}
+        <div className="flex items-center justify-between px-4 py-3 text-[11px] text-zinc-400" style={{ background: dark }}>
+          <span>© HR Machining Solutions</span>
+          <span style={{ color: accent }}>Privacy Policy</span>
+        </div>
+      </div>
+      <p className="mt-2 text-xs text-zinc-500">Dark colour is used for the header, footer, page banners and dark cards. Click “Save settings” to apply it to the website.</p>
     </div>
   );
 }

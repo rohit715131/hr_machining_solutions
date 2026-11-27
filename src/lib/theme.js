@@ -4,13 +4,29 @@
 
 export const THEME_DEFAULTS = { themeAccent: '#c9a23a', themeDark: '#0e0f11' };
 
-export const THEME_PRESETS = [
-  { name: 'Gold (logo)', accent: '#c9a23a', dark: '#0e0f11' },
-  { name: 'Steel blue', accent: '#3b82c4', dark: '#0d1117' },
-  { name: 'Industrial orange', accent: '#e8772e', dark: '#121212' },
-  { name: 'Signal red', accent: '#d64541', dark: '#111111' },
-  { name: 'Machine green', accent: '#2f9e6b', dark: '#0d1310' },
+// Accent = buttons, links, highlights.
+export const ACCENT_PRESETS = [
+  { name: 'Gold (logo)', value: '#c9a23a' },
+  { name: 'Steel blue', value: '#3b82c4' },
+  { name: 'Industrial orange', value: '#e8772e' },
+  { name: 'Signal red', value: '#d64541' },
+  { name: 'Machine green', value: '#2f9e6b' },
 ];
+
+// Dark = header, footer, banners. All dark enough for white text, but visibly different.
+export const DARK_PRESETS = [
+  { name: 'Charcoal (default)', value: '#0e0f11' },
+  { name: 'Navy', value: '#0f1e33' },
+  { name: 'Gunmetal', value: '#1f2933' },
+  { name: 'Forest green', value: '#0f2a1f' },
+  { name: 'Maroon', value: '#2b0f14' },
+];
+
+/** WCAG contrast ratio of a colour against white (4.5+ is comfortable for text). */
+export function contrastWithWhite(hex) {
+  if (!isHex(hex)) return 21;
+  return 1.05 / (luminance(hex) + 0.05);
+}
 
 const HEX = /^#[0-9a-f]{6}$/i;
 export const isHex = (v) => typeof v === 'string' && HEX.test(v);
