@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { marked } from 'marked';
 import { api, uploadImages } from './api';
+import { toast } from '@/components/Toaster';
 import { STATUS_OPTIONS, getResource } from '@/lib/resources';
 import { ACCENT_PRESETS, DARK_PRESETS, THEME_DEFAULTS, contrastWithWhite } from '@/lib/theme';
 
@@ -75,8 +76,10 @@ export function ImageField({ field, value, onChange }) {
     try {
       const [img] = await uploadImages(files.slice(0, 1));
       onChange({ ...img, alt: value?.alt || '' });
+      toast.success('Image uploaded. Click Save / Update to keep it.');
     } catch (e) {
       setErr(e.message);
+      toast.error(`Upload failed: ${e.message}`);
     } finally {
       setBusy(false);
     }
@@ -125,8 +128,10 @@ export function ImagesField({ field, value, onChange }) {
     try {
       const uploaded = await uploadImages(files);
       onChange([...images, ...uploaded]);
+      toast.success(`${uploaded.length} image${uploaded.length === 1 ? '' : 's'} uploaded. Click Save / Update to keep ${uploaded.length === 1 ? 'it' : 'them'}.`);
     } catch (e) {
       setErr(e.message);
+      toast.error(`Upload failed: ${e.message}`);
     } finally {
       setBusy(false);
     }

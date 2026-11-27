@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { toast } from '@/components/Toaster';
 
 const field = 'w-full rounded-md border border-white/10 bg-white/5 px-3 py-2.5 text-white outline-none focus:border-amber-400';
 
@@ -15,20 +16,29 @@ export default function RecoverForm() {
     const f = new FormData(e.currentTarget);
     if (f.get('password') !== f.get('confirm')) {
       setError('The two new passwords do not match');
+      toast.warning('The two new passwords do not match');
       return;
     }
     setBusy(true);
-    const res = await fetch('/api/auth/recover', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: f.get('email'), code: f.get('code'), password: f.get('password') }),
-    });
-    const data = await res.json().catch(() => ({}));
+    let res, data;
+    try {
+      res = await fetch('/api/auth/recover', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: f.get('email'), code: f.get('code'), password: f.get('password') }),
+      });
+      data = await res.json().catch(() => ({}));
+    } catch {
+      res = { ok: false };
+      data = { error: 'Could not reach the server. Check your internet and try again.' };
+    }
     setBusy(false);
     if (!res.ok) {
       setError(data.error || 'Something went wrong');
+      toast.error(data.error || 'Something went wrong');
       return;
     }
+    toast.success('Password changed. You can sign in now.');
     setDone(true);
   }
 

@@ -4,7 +4,17 @@ import { saveAttachment } from '@/lib/upload';
 
 const field = (form, name, max = 300) => String(form.get(name) || '').trim().slice(0, max);
 
+// The site's form sends "x-enquiry: fetch" and gets JSON back (to show toasts).
+// Without JavaScript it is a normal form post and gets redirects.
+const wantsJson = (request) => request.headers.get('x-enquiry') === 'fetch';
+
+function done(request) {
+  if (wantsJson(request)) return Response.json({ ok: true });
+  return Response.redirect(new URL('/thank-you', request.url), 303);
+}
+
 function back(request, page, error) {
+  if (wantsJson(request)) return Response.json({ ok: false, error }, { status: 400 });
   const target = new URL(page && page.startsWith('/') ? page : '/get-quote', request.url);
   if (error) {
     target.searchParams.set('error', error);
@@ -24,7 +34,7 @@ export async function POST(request) {
   const page = field(form, 'page', 200);
 
   // Honeypot: bots fill hidden fields, humans don't.
-  if (field(form, 'website')) return Response.redirect(new URL('/thank-you', request.url), 303);
+  if (field(form, 'website')) return done(request);
 
   const name = field(form, 'name', 100);
   const phone = field(form, 'phone', 20);
@@ -51,5 +61,5 @@ export async function POST(request) {
     attachment,
     leadStatus: 'new',
   });
-  return Response.redirect(new URL('/thank-you', request.url), 303);
+  return done(request);
 }

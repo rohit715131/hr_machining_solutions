@@ -27,6 +27,21 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Toast notifications (components/Toaster.js) */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(1.5rem) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-timer {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+.toast-in { animation: toast-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.toast-timer { animation-name: toast-timer; animation-timing-function: linear; animation-fill-mode: forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .toast-in, .toast-timer { animation: none; }
+}
+
 /* Brushed-steel heading look, echoing the logo */
 .steel-text {
   background: linear-gradient(180deg, #f4f4f5 0%, #c9ccd1 45%, #8d9199 100%);

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { getResource, LEAD_STATUS_OPTIONS, STATUS_OPTIONS } from '@/lib/resources';
 import { api, formatDate } from './api';
+import { toast } from '@/components/Toaster';
 
 const BADGE = {
   published: 'bg-green-100 text-green-800',
@@ -43,7 +44,10 @@ export default function ResourceList() {
     if (status) sp.set('status', status);
     api(`/api/admin/${resource}?${sp}`)
       .then(setData)
-      .catch((e) => setError(e.message));
+      .catch((e) => {
+        setError(e.message);
+        toast.error(e.message);
+      });
   }, [resource, q, status, page]);
 
   useEffect(() => {
@@ -61,13 +65,23 @@ export default function ResourceList() {
 
   async function quickToggle(item) {
     const next = item.status === 'published' ? 'draft' : 'published';
-    await api(`/api/admin/${resource}/${item._id}`, { method: 'PUT', body: { status: next } });
+    try {
+      await api(`/api/admin/${resource}/${item._id}`, { method: 'PUT', body: { status: next } });
+      toast.success(next === 'published' ? `"${item[config.titleField]}" is now live on the website.` : `"${item[config.titleField]}" is hidden from the website now.`);
+    } catch (e) {
+      toast.error(e.message || 'Could not update. Please try again.');
+    }
     load();
   }
 
   async function remove(item) {
     if (!confirm(`Delete "${item[config.titleField]}"? This cannot be undone.`)) return;
-    await api(`/api/admin/${resource}/${item._id}`, { method: 'DELETE' });
+    try {
+      await api(`/api/admin/${resource}/${item._id}`, { method: 'DELETE' });
+      toast.success(`"${item[config.titleField] || config.singular}" deleted.`);
+    } catch (e) {
+      toast.error(e.message || 'Could not delete. Please try again.');
+    }
     load();
   }
 

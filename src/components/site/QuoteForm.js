@@ -1,17 +1,18 @@
 import FormError from './FormError';
+import EnquiryForm from './EnquiryForm';
 import { ATTACHMENT_MAX_MB } from '@/lib/limits';
 
 const input =
   'w-full rounded-md border border-zinc-300 bg-white px-3 py-2.5 text-sm text-zinc-900 outline-none focus:border-gold focus:ring-2 focus:ring-gold/25';
 
 /**
- * Plain HTML form → POST /api/leads. Works without JavaScript, so it adds
- * nothing to the page weight.
+ * Enquiry form → POST /api/leads. Shows toasts when JavaScript is on and
+ * still works as a plain HTML form without it.
  */
 export default function QuoteForm({ services = [], page = '/get-quote', defaultService = '', dark = false }) {
   const label = `mb-1 block text-sm font-medium ${dark ? 'text-zinc-200' : 'text-zinc-800'}`;
   return (
-    <form id="quote" action="/api/leads" method="post" encType="multipart/form-data" className="grid gap-4 sm:grid-cols-2">
+    <EnquiryForm className="grid gap-4 sm:grid-cols-2">
       <input type="hidden" name="page" value={page} />
       <div className="hidden" aria-hidden="true">
         <label>
@@ -90,6 +91,6 @@ export default function QuoteForm({ services = [], page = '/get-quote', defaultS
           .
         </p>
       </div>
-    </form>
+    </EnquiryForm>
   );
 }

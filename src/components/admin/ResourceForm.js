@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { getResource, slugify } from '@/lib/resources';
 import { api } from './api';
+import { toast } from '@/components/Toaster';
 import { Field } from './fields';
 
 const SIDE_TYPES = ['status', 'ref', 'boolean', 'number', 'date', 'select'];
@@ -29,7 +30,10 @@ export default function ResourceForm() {
     }
     api(`/api/admin/${resource}/${id}`)
       .then((d) => setDoc(d.item))
-      .catch((e) => setMsg({ type: 'error', text: e.message }));
+      .catch((e) => {
+        setMsg({ type: 'error', text: e.message });
+        toast.error(e.message);
+      });
   }, [resource, id, isNew, config]);
 
   useEffect(() => {
@@ -54,7 +58,6 @@ export default function ResourceForm() {
 
   async function save(statusOverride) {
     setSaving(true);
-    setMsg(null);
     const body = { ...doc };
     if (statusOverride) body.status = statusOverride;
     for (const f of config.fields) {
@@ -69,10 +72,18 @@ export default function ResourceForm() {
         const { item } = await api(`/api/admin/${resource}/${id}`, { method: 'PUT', body });
         setDoc(item);
         setDirty(false);
-        setMsg({ type: 'ok', text: item.status === 'published' ? 'Saved & live on the website.' : 'Saved.' });
+        toast.success(
+          item.status === 'published'
+            ? statusOverride === 'published' && doc.status !== 'published'
+              ? 'Published. It is now live on the website.'
+              : 'Saved & live on the website.'
+            : statusOverride === 'draft' && doc.status === 'published'
+              ? 'Unpublished. It is hidden from the website now.'
+              : 'Saved as draft.',
+        );
       }
     } catch (e) {
-      setMsg({ type: 'error', text: e.message });
+      toast.error(e.message || 'Could not save. Please try again.');
     } finally {
       setSaving(false);
     }
@@ -80,8 +91,14 @@ export default function ResourceForm() {
 
   async function remove() {
     if (!confirm(`Delete this ${config.singular.toLowerCase()}? This cannot be undone.`)) return;
-    await api(`/api/admin/${resource}/${id}`, { method: 'DELETE' });
+    try {
+      await api(`/api/admin/${resource}/${id}`, { method: 'DELETE' });
+    } catch (e) {
+      toast.error(e.message || 'Could not delete. Please try again.');
+      return;
+    }
     setDirty(false);
+    toast.success(`${config.singular} deleted.`);
     router.push(`/admin/${resource}`);
   }
 
@@ -122,10 +139,7 @@ export default function ResourceForm() {
         )}
       </div>
 
-      {msg && (
-        <div className={`mb-4 rounded-md px-4 py-2 text-sm ${msg.type === 'error' ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'}`}>{msg.text}</div>
-      )}
-      <SavedNotice />
+      <SavedNotice published={doc.status === 'published'} />
 
       <div className="grid gap-5 lg:grid-cols-[1fr_300px]">
         <div className="space-y-5 rounded-lg border bg-white p-5">
@@ -171,13 +185,13 @@ export default function ResourceForm() {
   );
 }
 
-function SavedNotice() {
-  const [show, setShow] = useState(false);
+/** After "create", the page reloads on the new item's URL with ?saved=1. */
+function SavedNotice({ published }) {
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get('saved')) {
-      setShow(true);
+      toast.success(published ? 'Created and published. It is now live on the website.' : 'Created and saved as draft.');
       window.history.replaceState(null, '', window.location.pathname);
     }
-  }, []);
-  return show ? <div className="mb-4 rounded-md bg-green-50 px-4 py-2 text-sm text-green-700">Created successfully.</div> : null;
+  }, [published]);
+  return null;
 }

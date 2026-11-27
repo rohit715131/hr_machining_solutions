@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { toast } from '@/components/Toaster';
 
 export default function LoginForm() {
   const [error, setError] = useState('');
@@ -11,17 +12,25 @@ export default function LoginForm() {
     setBusy(true);
     setError('');
     const form = new FormData(e.currentTarget);
-    const res = await fetch('/api/auth/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: form.get('email'), password: form.get('password') }),
-    });
-    const data = await res.json().catch(() => ({}));
+    let res, data;
+    try {
+      res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: form.get('email'), password: form.get('password') }),
+      });
+      data = await res.json().catch(() => ({}));
+    } catch {
+      res = { ok: false };
+      data = { error: 'Could not reach the server. Check your internet and try again.' };
+    }
     if (!res.ok) {
       setError(data.error || 'Login failed');
+      toast.error(data.error || 'Login failed');
       setBusy(false);
       return;
     }
+    toast.flash('success', 'Signed in. Welcome back!');
     const next = new URLSearchParams(window.location.search).get('next');
     window.location.href = next && next.startsWith('/admin') ? next : '/admin';
   }

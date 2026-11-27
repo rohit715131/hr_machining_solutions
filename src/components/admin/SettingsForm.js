@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { settingsSections } from '@/lib/resources';
 import { api } from './api';
+import { toast } from '@/components/Toaster';
 import { Field, inputCls } from './fields';
 
 export default function SettingsForm() {
@@ -14,7 +15,10 @@ export default function SettingsForm() {
   useEffect(() => {
     api('/api/admin/settings')
       .then((d) => setDoc(d.item))
-      .catch((e) => setMsg({ type: 'error', text: e.message }));
+      .catch((e) => {
+        setMsg({ type: 'error', text: e.message });
+        toast.error(e.message);
+      });
     // Deep link: /admin/settings?tab=password (or any tab title)
     const want = new URLSearchParams(window.location.search).get('tab')?.toLowerCase();
     if (want) {
@@ -28,13 +32,12 @@ export default function SettingsForm() {
   async function save(e) {
     e.preventDefault();
     setSaving(true);
-    setMsg(null);
     try {
       const { item } = await api('/api/admin/settings', { method: 'PUT', body: doc });
       setDoc(item);
-      setMsg({ type: 'ok', text: 'Settings saved & live on the website.' });
+      toast.success('Settings saved & live on the website.');
     } catch (err) {
-      setMsg({ type: 'error', text: err.message });
+      toast.error(err.message || 'Could not save settings. Please try again.');
     } finally {
       setSaving(false);
     }
@@ -53,9 +56,6 @@ export default function SettingsForm() {
           </button>
         )}
       </div>
-      {msg && !isPasswordTab && (
-        <div className={`mb-4 rounded-md px-4 py-2 text-sm ${msg.type === 'error' ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'}`}>{msg.text}</div>
-      )}
       <div className="mb-4 flex flex-wrap gap-1 border-b">
         {tabs.map((title, i) => (
           <button
@@ -95,7 +95,6 @@ function RecoveryCodeBox() {
   const [status, setStatus] = useState(null);
   const [current, setCurrent] = useState('');
   const [code, setCode] = useState('');
-  const [msg, setMsg] = useState(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -104,14 +103,14 @@ function RecoveryCodeBox() {
 
   async function create(e) {
     e.preventDefault();
-    setMsg(null);
     try {
       const r = await api('/api/admin/recovery-code', { method: 'POST', body: { currentPassword: current } });
       setCode(r.code);
       setCurrent('');
       setStatus({ hasCode: true, createdAt: r.createdAt });
+      toast.warning('Recovery code created. Save it now, it will not be shown again.', 8000);
     } catch (err) {
-      setMsg(err.message);
+      toast.error(err.message);
     }
   }
 
@@ -119,8 +118,10 @@ function RecoveryCodeBox() {
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
+      toast.success('Recovery code copied.');
     } catch {
       setCopied(false);
+      toast.warning('Could not copy automatically. Please select the code and copy it.');
     }
   }
 
@@ -173,7 +174,6 @@ function RecoveryCodeBox() {
           {status?.hasCode && <span className="text-xs text-zinc-500">A new code replaces the old one.</span>}
         </form>
       )}
-      {msg && <p className="text-sm text-red-600">{msg}</p>}
     </div>
   );
 }
@@ -181,17 +181,15 @@ function RecoveryCodeBox() {
 function ChangePasswordForm() {
   const [current, setCurrent] = useState('');
   const [next, setNext] = useState('');
-  const [msg, setMsg] = useState(null);
   async function submit(e) {
     e.preventDefault();
-    setMsg(null);
     try {
       await api('/api/admin/password', { method: 'POST', body: { current, next } });
       setCurrent('');
       setNext('');
-      setMsg({ type: 'ok', text: 'Password changed.' });
+      toast.success('Password changed.');
     } catch (err) {
-      setMsg({ type: 'error', text: err.message });
+      toast.error(err.message);
     }
   }
   return (
@@ -199,7 +197,6 @@ function ChangePasswordForm() {
       <h2 className="font-semibold">Change admin password</h2>
       <input type="password" className={inputCls} placeholder="Current password" value={current} onChange={(e) => setCurrent(e.target.value)} required />
       <input type="password" className={inputCls} placeholder="New password (min 8 characters)" value={next} onChange={(e) => setNext(e.target.value)} required minLength={8} />
-      {msg && <p className={`text-sm ${msg.type === 'error' ? 'text-red-600' : 'text-green-700'}`}>{msg.text}</p>}
       <button className="rounded-md border px-4 py-2 text-sm hover:bg-zinc-50">Update password</button>
     </form>
   );
