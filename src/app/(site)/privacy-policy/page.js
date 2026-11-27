@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { pageHeading, pageMeta } from '@/lib/seo';
 import { getSettings } from '@/lib/data';
-import { PageHero, Prose, siteUrl, telLink } from '@/components/site/ui';
+import { PageHero, Prose, SecondaryPhone, phoneNumbers, siteUrl, telLink } from '@/components/site/ui';
 
 export async function generateMetadata() {
   'use cache';
@@ -19,7 +19,7 @@ function fill(md, s) {
   const values = {
     siteName: s.siteName,
     address,
-    phone: s.phone,
+    phone: phoneNumbers(s).join(' / '),
     email: s.email ? `Email: ${s.email}` : '',
   };
   const lines = md
@@ -51,6 +51,7 @@ export default async function PrivacyPage() {
             <a href={telLink(s)} className="mt-3 block font-semibold text-gold-dark hover:underline">
               {s.phone}
             </a>
+            <SecondaryPhone settings={s} className="mt-1 block font-semibold text-gold-dark hover:underline" />
             {s.email && (
               <a href={`mailto:${s.email}`} className="mt-1 block break-words text-gold-dark hover:underline">
                 {s.email}

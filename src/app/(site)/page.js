@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { getFaqs, getIndustries, getMachines, getProducts, getServices, getSettings, getTestimonials } from '@/lib/data';
-import { Img, JsonLd, ProductCard, SectionHeading, ServiceCard, telLink, waLink } from '@/components/site/ui';
+import { Img, JsonLd, ProductCard, SecondaryPhone, SectionHeading, ServiceCard, telLink, waLink } from '@/components/site/ui';
 import QuoteForm from '@/components/site/QuoteForm';
 import HeroProcess from '@/components/site/HeroProcess';
 import ProcessSteps from '@/components/site/ProcessSteps';
@@ -244,6 +244,7 @@ export default async function HomePage() {
                   <a href={telLink(s)} className="text-white hover:text-gold-light">
                     {s.phone}
                   </a>
+                  <SecondaryPhone settings={s} className="block text-white hover:text-gold-light" />
                 </dd>
               </div>
               <div>

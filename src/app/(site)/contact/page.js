@@ -39,6 +39,7 @@ export default async function ContactPage() {
 
   const cards = [
     { icon: I.phone, label: 'Call us', value: s.phone, href: telLink(s), note: s.hours },
+    s.phone2 && { icon: I.phone, label: 'Call (alternate)', value: s.phone2, href: telLink(s, s.phone2), note: 'If the main line is busy' },
     { icon: I.chat, label: 'WhatsApp', value: 'Send a message or photo', href: waLink(s, 'Hi, I have a machining enquiry.'), external: true, note: 'Quickest way to share a drawing', green: true },
     s.email && { icon: I.mail, label: 'Email', value: s.email, href: `mailto:${s.email}`, note: 'For drawings and documents' },
     { icon: I.pin, label: 'Visit the workshop', value: `${s.city}, ${s.state}`, href: directions, external: true, note: 'Get directions' },

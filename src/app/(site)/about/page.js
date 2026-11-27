@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { pageMeta } from '@/lib/seo';
 import { getIndustries, getMachines, getServices, getSettings } from '@/lib/data';
-import { Breadcrumbs, Img, Prose, siteUrl, telLink, waLink } from '@/components/site/ui';
+import { Breadcrumbs, Img, Prose, SecondaryPhone, siteUrl, telLink, waLink } from '@/components/site/ui';
 
 export async function generateMetadata() {
   'use cache';
@@ -131,6 +131,7 @@ export default async function AboutPage() {
             <a href={telLink(s)} className="mt-1 block text-2xl font-bold hover:text-gold-light">
               {s.phone}
             </a>
+            <SecondaryPhone settings={s} prefix="Also: " className="mt-1 block text-sm font-semibold text-zinc-300 hover:text-gold-light" />
             <a href={waLink(s)} target="_blank" rel="noopener" className="mt-4 block rounded-md bg-[#1fa855] py-2.5 text-center text-sm font-semibold">
               Chat on WhatsApp
             </a>
@@ -239,6 +240,7 @@ export default async function AboutPage() {
                 <a href={telLink(s)} className="font-semibold hover:text-gold-dark">
                   {s.phone}
                 </a>
+                <SecondaryPhone settings={s} className="block font-semibold hover:text-gold-dark" />
               </p>
             </address>
             {s.mapLink && (

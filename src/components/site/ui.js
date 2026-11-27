@@ -170,8 +170,25 @@ export function waLink(settings, text = '') {
   return `https://wa.me/${num}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 }
 
-export function telLink(settings) {
-  return `tel:${String(settings.phone || '').replace(/[^\d+]/g, '')}`;
+export function telLink(settings, number) {
+  return `tel:${String(number ?? settings.phone ?? '').replace(/[^\d+]/g, '')}`;
+}
+
+/** Main + secondary phone numbers that are filled in. */
+export function phoneNumbers(settings) {
+  return [settings.phone, settings.phone2].map((p) => String(p || '').trim()).filter(Boolean);
+}
+
+/** Secondary phone as a call link (renders nothing when it isn't set). */
+export function SecondaryPhone({ settings, className = '', prefix = '' }) {
+  const n = String(settings.phone2 || '').trim();
+  if (!n) return null;
+  return (
+    <a href={telLink(settings, n)} className={className}>
+      {prefix}
+      {n}
+    </a>
+  );
 }
 
 /** Absolute URL for an image/link: Cloudinary URLs are already absolute, local ones get the site origin. */

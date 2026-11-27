@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { cacheLife } from 'next/cache';
 import Logo from './Logo';
 import { NAV } from './Header';
-import { telLink, waLink } from './ui';
+import { SecondaryPhone, telLink, waLink } from './ui';
 
 export default function Footer({ settings, services }) {
   const social = [
@@ -63,6 +63,7 @@ export default function Footer({ settings, services }) {
               <a href={telLink(settings)} className="text-white hover:text-gold-light">
                 {settings.phone}
               </a>
+              <SecondaryPhone settings={settings} className="block text-white hover:text-gold-light" />
             </p>
             {settings.email && (
               <p>

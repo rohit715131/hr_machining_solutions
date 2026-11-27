@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getFaqs, getMachines, getService, getServices, getSettings, getSlugs } from '@/lib/data';
-import { Img, JsonLd, PageHero, Prose, siteUrl, telLink, waLink } from '@/components/site/ui';
+import { Img, JsonLd, PageHero, Prose, SecondaryPhone, siteUrl, telLink, waLink } from '@/components/site/ui';
 import QuoteForm from '@/components/site/QuoteForm';
 import { ChecklistAndMaterials, FaqBlock, HowToOrder, WhyUs } from '@/components/site/DetailInfo';
 
@@ -73,6 +73,7 @@ async function ServiceContent({ params }) {
             <a href={telLink(s)} className="mt-1 block text-2xl font-bold hover:text-gold-light">
               {s.phone}
             </a>
+            <SecondaryPhone settings={s} prefix="Also: " className="mt-1 block text-sm font-semibold text-zinc-300 hover:text-gold-light" />
             <p className="mt-1 text-xs text-zinc-400">{s.hours}</p>
             <a href={waLink(s, `Hi, I need ${sv.title}.`)} target="_blank" rel="noopener" className="mt-4 block rounded-md bg-[#1fa855] py-2.5 text-center font-semibold">
               Chat on WhatsApp

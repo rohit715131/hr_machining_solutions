@@ -203,6 +203,7 @@ export const settingsSections = [
     title: 'Contact',
     fields: [
       { name: 'phone', type: 'text', label: 'Phone' },
+      { name: 'phone2', type: 'text', label: 'Secondary phone (optional)', help: 'Shown under the main number in the footer, Contact page and contact cards. Leave empty to hide.' },
       { name: 'whatsapp', type: 'text', label: 'WhatsApp number', help: 'With country code, digits only, e.g. 919654378704' },
       { name: 'email', type: 'text', label: 'Email' },
       { name: 'address', type: 'textarea', label: 'Address' },

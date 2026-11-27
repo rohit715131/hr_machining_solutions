@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { telLink, waLink } from './ui';
+import { SecondaryPhone, telLink, waLink } from './ui';
 
 // Information blocks shown on product, service and category pages.
 // Everything here is either fixed process info or comes from the CMS,
@@ -206,6 +206,7 @@ export function ContactCard({ settings, message }) {
       <a href={telLink(settings)} className="mt-1 block text-xl font-bold hover:text-gold-light">
         {settings.phone}
       </a>
+      <SecondaryPhone settings={settings} prefix="Also: " className="mt-1 block text-sm font-semibold text-zinc-300 hover:text-gold-light" />
       <p className="mt-1 text-xs text-zinc-400">{settings.hours}</p>
       <a href={waLink(settings, message)} target="_blank" rel="noopener" className="mt-4 block rounded-md bg-[#1fa855] py-2.5 text-center text-sm font-semibold">
         Chat on WhatsApp

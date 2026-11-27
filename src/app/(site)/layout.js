@@ -1,6 +1,6 @@
 import Header from '@/components/site/Header';
 import Footer from '@/components/site/Footer';
-import { JsonLd, absUrl, siteUrl, telLink, waLink } from '@/components/site/ui';
+import { JsonLd, absUrl, phoneNumbers, siteUrl, telLink, waLink } from '@/components/site/ui';
 import { getServices, getSettings } from '@/lib/data';
 import { themeCss } from '@/lib/theme';
 
@@ -67,6 +67,7 @@ export default async function SiteLayout({ children }) {
           description: settings.seoDescription,
           url,
           telephone: settings.phone,
+          ...(settings.phone2 ? { contactPoint: phoneNumbers(settings).map((t) => ({ '@type': 'ContactPoint', telephone: t, contactType: 'sales', areaServed: 'IN' })) } : {}),
           ...(settings.email ? { email: settings.email } : {}),
           logo: absUrl(settings.logo?.url || '/brand/hr-logo.webp'),
           image: absUrl(settings.logo?.url || '/brand/hr-logo.webp'),
