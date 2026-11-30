@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 
 /** Is `href` the current section? Category pages count as Products. */
 export function isActive(pathname, href) {
@@ -12,13 +11,40 @@ export function isActive(pathname, href) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function DesktopNav({ items }) {
-  const pathname = usePathname();
-  return <DesktopLinks items={items} pathname={pathname} />;
+/**
+ * Current path read from the browser, so the desktop menu needs no Suspense
+ * boundary (usePathname inside Suspense left the menu stuck on its fallback on
+ * first load). Updates on client navigations (pushState/replaceState) and back/forward.
+ */
+let historyPatched = false;
+function useBrowserPathname() {
+  const [pathname, setPathname] = useState('');
+  useEffect(() => {
+    const update = () => setPathname(window.location.pathname);
+    update();
+    if (!historyPatched) {
+      historyPatched = true;
+      for (const m of ['pushState', 'replaceState']) {
+        const orig = history[m];
+        history[m] = function (...args) {
+          const r = orig.apply(this, args);
+          window.dispatchEvent(new Event('hr:locationchange'));
+          return r;
+        };
+      }
+    }
+    window.addEventListener('hr:locationchange', update);
+    window.addEventListener('popstate', update);
+    return () => {
+      window.removeEventListener('hr:locationchange', update);
+      window.removeEventListener('popstate', update);
+    };
+  }, []);
+  return pathname;
 }
 
-/** Also used as the static fallback (no active state) while the URL is unknown. */
-export function DesktopLinks({ items, pathname = '' }) {
+export function DesktopNav({ items }) {
+  const pathname = useBrowserPathname();
   return (
     <nav aria-label="Main" className="ml-auto hidden items-center gap-6 text-sm text-zinc-300 lg:flex">
       {[{ href: '/', label: 'Home' }, ...items].map((n) => {
@@ -43,7 +69,7 @@ export function DesktopLinks({ items, pathname = '' }) {
 }
 
 export function MobileMenu({ items }) {
-  const pathname = usePathname();
+  const pathname = useBrowserPathname();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 
@@ -109,10 +135,3 @@ export function MobileMenu({ items }) {
   );
 }
 
-export function MobileMenuFallback() {
-  return (
-    <div className="ml-auto sm:ml-0 lg:hidden">
-      <span className="flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-lg">☰</span>
-    </div>
-  );
-}

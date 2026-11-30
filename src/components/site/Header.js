@@ -1,7 +1,6 @@
-import { Suspense } from 'react';
 import Link from 'next/link';
 import Logo from './Logo';
-import { DesktopLinks, DesktopNav, MobileMenu, MobileMenuFallback } from './NavMenu';
+import { DesktopNav, MobileMenu } from './NavMenu';
 
 export const NAV = [
   { href: '/products', label: 'Products' },
@@ -20,15 +19,11 @@ export default function Header({ settings }) {
         <Link href="/" aria-label={`${settings.siteName} – Home`} className="shrink-0">
           <Logo settings={settings} />
         </Link>
-        <Suspense fallback={<DesktopLinks items={NAV} />}>
-          <DesktopNav items={NAV} />
-        </Suspense>
+        <DesktopNav items={NAV} />
         <Link href="/get-quote" className="ml-auto hidden rounded-md bg-gold px-4 py-2 text-sm font-semibold text-on-gold transition hover:bg-gold-light sm:block lg:ml-0">
           Get a Quote
         </Link>
-        <Suspense fallback={<MobileMenuFallback />}>
-          <MobileMenu items={NAV} />
-        </Suspense>
+        <MobileMenu items={NAV} />
       </div>
     </header>
   );
