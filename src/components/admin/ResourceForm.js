@@ -7,6 +7,7 @@ import { getResource, slugify } from '@/lib/resources';
 import { api } from './api';
 import { toast } from '@/components/Toaster';
 import { Field } from './fields';
+import { Icon, StatusPill, btnPrimary, btnSecondary, card } from './ui';
 
 const SIDE_TYPES = ['status', 'ref', 'boolean', 'number', 'date', 'select'];
 
@@ -44,7 +45,7 @@ export default function ResourceForm() {
   }, [dirty]);
 
   if (!config) return <p>Unknown section.</p>;
-  if (!doc) return <p className="text-sm text-zinc-500">{msg?.text || 'Loading…'}</p>;
+  if (!doc) return <p className="text-sm text-slate-600">{msg?.text || 'Loading…'}</p>;
 
   const set = (name, value) => {
     setDoc((d) => ({ ...d, [name]: value }));
@@ -110,73 +111,122 @@ export default function ResourceForm() {
         e.preventDefault();
         save();
       }}
+      className="space-y-5"
     >
-      <div className="mb-5 flex flex-wrap items-center gap-3">
-        <div className="min-w-0 flex-1">
-          <Link href={`/admin/${resource}`} className="text-xs text-zinc-500 hover:text-zinc-800">
-            ← {config.label}
+      {/* Sticky header */}
+      <div className="sticky top-14 z-10 -mx-4 border-b border-blue-100/70 bg-[#f3f7ff]/85 px-4 py-3 backdrop-blur-xl md:-mx-8 md:px-8 lg:top-0">
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href={`/admin/${resource}`} aria-label={`Back to ${config.label}`} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-white text-slate-600 shadow-sm transition hover:text-blue-700">
+            <Icon name="back" />
           </Link>
-          <h1 className="truncate text-xl font-semibold">{isNew ? `New ${config.singular.toLowerCase()}` : title || config.singular}</h1>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-medium text-slate-500">
+              <Link href={`/admin/${resource}`} className="hover:text-blue-700">
+                {config.label}
+              </Link>{' '}
+              / {isNew ? 'New' : 'Edit'}
+            </p>
+            <h1 className="flex items-center gap-2.5 truncate text-xl font-bold tracking-tight text-slate-900">
+              <span className="truncate">{isNew ? `New ${config.singular.toLowerCase()}` : title || config.singular}</span>
+              {hasStatus && !isNew && <StatusPill value={doc.status} />}
+              {dirty && <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700 ring-1 ring-inset ring-amber-200">Unsaved</span>}
+            </h1>
+          </div>
+          {liveUrl && (
+            <a href={liveUrl} target="_blank" className={btnSecondary}>
+              <Icon name="open" /> <span className="hidden sm:inline">View on website</span>
+            </a>
+          )}
+          {hasStatus ? (
+            <>
+              <button type="button" disabled={saving} onClick={() => save('draft')} className={btnSecondary}>
+                {doc.status === 'published' && !isNew ? 'Unpublish' : 'Save draft'}
+              </button>
+              <button type="button" disabled={saving} onClick={() => save('published')} className={btnPrimary}>
+                {saving ? 'Saving…' : doc.status === 'published' && !isNew ? 'Update' : 'Publish'}
+              </button>
+            </>
+          ) : (
+            <button type="submit" disabled={saving} className={btnPrimary}>
+              {saving ? 'Saving…' : 'Save'}
+            </button>
+          )}
         </div>
-        {liveUrl && (
-          <a href={liveUrl} target="_blank" className="rounded-md border px-3 py-2 text-sm hover:bg-zinc-50">
-            View on website ↗
-          </a>
-        )}
-        {hasStatus ? (
-          <>
-            <button type="button" disabled={saving} onClick={() => save('draft')} className="rounded-md border bg-white px-4 py-2 text-sm font-medium hover:bg-zinc-50 disabled:opacity-50">
-              {doc.status === 'published' && !isNew ? 'Unpublish' : 'Save draft'}
-            </button>
-            <button type="button" disabled={saving} onClick={() => save('published')} className="rounded-md bg-amber-500 px-4 py-2 text-sm font-semibold text-black hover:bg-amber-400 disabled:opacity-50">
-              {saving ? 'Saving…' : doc.status === 'published' && !isNew ? 'Update' : 'Publish'}
-            </button>
-          </>
-        ) : (
-          <button type="submit" disabled={saving} className="rounded-md bg-amber-500 px-4 py-2 text-sm font-semibold text-black hover:bg-amber-400 disabled:opacity-50">
-            {saving ? 'Saving…' : 'Save'}
-          </button>
-        )}
       </div>
 
       <SavedNotice published={doc.status === 'published'} />
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_300px]">
-        <div className="space-y-5 rounded-lg border bg-white p-5">
-          {main.map((f) =>
-            f.type === 'slug' ? (
-              <div key={f.name}>
-                <label className="mb-1 block text-sm font-medium text-zinc-800">{f.label}</label>
-                <div className="flex items-center rounded-md border border-zinc-300 bg-zinc-50 text-sm focus-within:border-amber-500">
-                  <span className="pl-3 text-zinc-500">{config.publicPath ? config.publicPath({ slug: '' }) : '/'}</span>
-                  <input
-                    className="flex-1 bg-transparent py-2 pr-3 outline-none"
-                    value={doc.slug || ''}
-                    placeholder={slugify(doc[f.from] || '') || 'auto-generated'}
-                    onChange={(e) => set('slug', e.target.value)}
-                    onBlur={(e) => set('slug', slugify(e.target.value))}
-                  />
+      <div className={`grid gap-5 ${side.length ? 'lg:grid-cols-[1fr_320px]' : ''}`}>
+        <section className={`${card} min-w-0`}>
+          <header className="flex items-center gap-3 border-b border-blue-100/70 px-6 py-4">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-indigo-100 text-blue-600">
+              <Icon name="doc" />
+            </span>
+            <div>
+              <h2 className="font-semibold text-slate-900">{config.singular} details</h2>
+              <p className="text-xs text-slate-600">Fields marked * are required.</p>
+            </div>
+          </header>
+          <div className="space-y-6 p-6">
+            {main.map((f) =>
+              f.type === 'slug' ? (
+                <div key={f.name}>
+                  <label className="mb-1.5 block text-sm font-semibold text-slate-700">{f.label}</label>
+                  <div className="flex items-center overflow-hidden rounded-xl border border-slate-200 bg-white text-sm transition focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-500/10">
+                    <span className="flex items-center gap-1.5 self-stretch border-r border-slate-200 bg-slate-50 px-3 text-slate-600">
+                      <Icon name="link" className="h-3.5 w-3.5" />
+                      {config.publicPath ? config.publicPath({ slug: '' }) : '/'}
+                    </span>
+                    <input
+                      className="flex-1 bg-transparent px-3 py-2.5 text-slate-900 outline-none placeholder:text-slate-400"
+                      value={doc.slug || ''}
+                      placeholder={slugify(doc[f.from] || '') || 'auto-generated'}
+                      onChange={(e) => set('slug', e.target.value)}
+                      onBlur={(e) => set('slug', slugify(e.target.value))}
+                    />
+                  </div>
+                  <p className="mt-1.5 text-xs text-slate-600">{f.help || 'Leave blank to create it from the name automatically.'}</p>
                 </div>
-                <p className="mt-1 text-xs text-zinc-500">{f.help || 'Leave blank to create it from the name automatically.'}</p>
-              </div>
-            ) : (
-              <Field key={f.name} field={f} value={doc[f.name]} doc={doc} onChange={(v) => set(f.name, v)} />
-            ),
-          )}
-        </div>
+              ) : (
+                <Field key={f.name} field={f} value={doc[f.name]} doc={doc} onChange={(v) => set(f.name, v)} />
+              ),
+            )}
+          </div>
+        </section>
+
         {side.length > 0 && (
-          <aside className="space-y-5 self-start rounded-lg border bg-white p-5">
-            {side.map((f) => (
-              <Field key={f.name} field={f} value={doc[f.name]} doc={doc} onChange={(v) => set(f.name, v)} />
-            ))}
-            {!isNew && (
-              <div className="border-t pt-4 text-xs text-zinc-500">
-                <p>Created: {new Date(doc.createdAt).toLocaleString('en-IN')}</p>
-                <p>Updated: {new Date(doc.updatedAt).toLocaleString('en-IN')}</p>
-                <button type="button" onClick={remove} className="mt-3 text-red-600 hover:underline">
-                  Delete {config.singular.toLowerCase()}
-                </button>
+          <aside className="space-y-5 self-start lg:sticky lg:top-24">
+            <section className={card}>
+              <header className="flex items-center gap-3 border-b border-blue-100/70 px-5 py-4">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-indigo-100 text-blue-600">
+                  <Icon name="settings" />
+                </span>
+                <h2 className="font-semibold text-slate-900">{hasStatus ? 'Publishing' : 'Options'}</h2>
+              </header>
+              <div className="space-y-5 p-5">
+                {side.map((f) => (
+                  <Field key={f.name} field={f} value={doc[f.name]} doc={doc} onChange={(v) => set(f.name, v)} />
+                ))}
               </div>
+            </section>
+            {!isNew && (
+              <section className={`${card} space-y-3 p-5 text-xs text-slate-600`}>
+                <p className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5">
+                    <Icon name="clock" className="h-3.5 w-3.5" /> Created
+                  </span>
+                  <span className="font-medium text-slate-700">{new Date(doc.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</span>
+                </p>
+                <p className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-1.5">
+                    <Icon name="edit" className="h-3.5 w-3.5" /> Last updated
+                  </span>
+                  <span className="font-medium text-slate-700">{new Date(doc.updatedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</span>
+                </p>
+                <button type="button" onClick={remove} className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50/60 px-3 py-2.5 text-sm font-medium text-rose-600 transition hover:bg-rose-100">
+                  <Icon name="trash" /> Delete {config.singular.toLowerCase()}
+                </button>
+              </section>
             )}
           </aside>
         )}

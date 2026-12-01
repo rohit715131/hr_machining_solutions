@@ -38,22 +38,22 @@ export default function LoginForm() {
   return (
     <form onSubmit={submit} className="space-y-4">
       <div>
-        <label className="mb-1 block text-sm text-zinc-300" htmlFor="email">
+        <label className="mb-1 block text-sm font-medium text-slate-700" htmlFor="email">
           Email
         </label>
-        <input id="email" name="email" type="email" required autoComplete="username" className="w-full rounded-md border border-white/10 bg-white/5 px-3 py-2.5 text-white outline-none focus:border-amber-400" />
+        <input id="email" name="email" type="email" required autoComplete="username" className="w-full rounded-xl border border-blue-100 bg-white px-3 py-2.5 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10" />
       </div>
       <div>
-        <label className="mb-1 block text-sm text-zinc-300" htmlFor="password">
+        <label className="mb-1 block text-sm font-medium text-slate-700" htmlFor="password">
           Password
         </label>
-        <input id="password" name="password" type="password" required autoComplete="current-password" className="w-full rounded-md border border-white/10 bg-white/5 px-3 py-2.5 text-white outline-none focus:border-amber-400" />
+        <input id="password" name="password" type="password" required autoComplete="current-password" className="w-full rounded-xl border border-blue-100 bg-white px-3 py-2.5 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10" />
       </div>
-      {error && <p className="text-sm text-red-400">{error}</p>}
-      <button disabled={busy} className="w-full rounded-md bg-amber-500 py-2.5 font-semibold text-black hover:bg-amber-400 disabled:opacity-60">
+      {error && <p className="text-sm text-red-600">{error}</p>}
+      <button disabled={busy} className="w-full rounded-xl py-2.5 font-semibold bg-gradient-to-r from-blue-600 to-indigo-500 text-white shadow-sm shadow-blue-600/20 hover:brightness-110 disabled:opacity-60">
         {busy ? 'Signing in…' : 'Sign in'}
       </button>
-      <a href="/admin/forgot-password" className="block text-center text-sm text-zinc-400 hover:text-amber-400">
+      <a href="/admin/forgot-password" className="block text-center text-sm text-slate-600 hover:text-blue-700">
         Forgot password?
       </a>
     </form>

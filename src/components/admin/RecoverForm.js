@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { toast } from '@/components/Toaster';
 
-const field = 'w-full rounded-md border border-white/10 bg-white/5 px-3 py-2.5 text-white outline-none focus:border-amber-400';
+const field = 'w-full rounded-xl border border-blue-100 bg-white px-3 py-2.5 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10';
 
 export default function RecoverForm() {
   const [error, setError] = useState('');
@@ -46,9 +46,9 @@ export default function RecoverForm() {
     return (
       <div className="space-y-4 text-center">
         <p className="text-4xl">✓</p>
-        <p className="font-semibold text-white">Password changed.</p>
-        <p className="text-sm text-zinc-400">Your recovery code has now been used up. After you sign in, create a new one in Settings → Password.</p>
-        <a href="/admin/login" className="block w-full rounded-md bg-amber-500 py-2.5 font-semibold text-black hover:bg-amber-400">
+        <p className="font-semibold text-slate-900">Password changed.</p>
+        <p className="text-sm text-slate-600">Your recovery code has now been used up. After you sign in, create a new one in Settings → Password.</p>
+        <a href="/admin/login" className="block w-full rounded-xl py-2.5 font-semibold bg-gradient-to-r from-blue-600 to-indigo-500 text-white shadow-sm shadow-blue-600/20 hover:brightness-110">
           Go to sign in
         </a>
       </div>
@@ -58,34 +58,34 @@ export default function RecoverForm() {
   return (
     <form onSubmit={submit} className="space-y-4">
       <div>
-        <label className="mb-1 block text-sm text-zinc-300" htmlFor="email">
+        <label className="mb-1 block text-sm font-medium text-slate-700" htmlFor="email">
           Admin email
         </label>
         <input id="email" name="email" type="email" required autoComplete="username" className={field} />
       </div>
       <div>
-        <label className="mb-1 block text-sm text-zinc-300" htmlFor="code">
+        <label className="mb-1 block text-sm font-medium text-slate-700" htmlFor="code">
           Recovery code
         </label>
         <input id="code" name="code" required autoComplete="off" placeholder="XXXX-XXXX-XXXX" className={`${field} font-mono uppercase tracking-widest`} />
       </div>
       <div>
-        <label className="mb-1 block text-sm text-zinc-300" htmlFor="password">
+        <label className="mb-1 block text-sm font-medium text-slate-700" htmlFor="password">
           New password
         </label>
         <input id="password" name="password" type="password" required minLength={8} autoComplete="new-password" className={field} />
       </div>
       <div>
-        <label className="mb-1 block text-sm text-zinc-300" htmlFor="confirm">
+        <label className="mb-1 block text-sm font-medium text-slate-700" htmlFor="confirm">
           Repeat new password
         </label>
         <input id="confirm" name="confirm" type="password" required minLength={8} autoComplete="new-password" className={field} />
       </div>
-      {error && <p className="text-sm text-red-400">{error}</p>}
-      <button disabled={busy} className="w-full rounded-md bg-amber-500 py-2.5 font-semibold text-black hover:bg-amber-400 disabled:opacity-60">
+      {error && <p className="text-sm text-red-600">{error}</p>}
+      <button disabled={busy} className="w-full rounded-xl py-2.5 font-semibold bg-gradient-to-r from-blue-600 to-indigo-500 text-white shadow-sm shadow-blue-600/20 hover:brightness-110 disabled:opacity-60">
         {busy ? 'Checking…' : 'Reset password'}
       </button>
-      <p className="text-center text-xs text-zinc-500">
+      <p className="text-center text-xs text-slate-600">
         No recovery code? Ask your website developer to reset the password.
       </p>
     </form>

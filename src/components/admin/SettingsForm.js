@@ -5,6 +5,7 @@ import { settingsSections } from '@/lib/resources';
 import { api } from './api';
 import { toast } from '@/components/Toaster';
 import { Field, inputCls } from './fields';
+import { Icon, btnPrimary, btnSecondary, card } from './ui';
 
 export default function SettingsForm() {
   const [doc, setDoc] = useState(null);
@@ -27,7 +28,7 @@ export default function SettingsForm() {
     }
   }, []);
 
-  if (!doc) return <p className="text-sm text-zinc-500">{msg?.text || 'Loading…'}</p>;
+  if (!doc) return <p className="text-sm text-slate-600">{msg?.text || 'Loading…'}</p>;
 
   async function save(e) {
     e.preventDefault();
@@ -46,40 +47,87 @@ export default function SettingsForm() {
   const tabs = [...settingsSections.map((s) => s.title), 'Password'];
   const isPasswordTab = tab === settingsSections.length;
   const section = settingsSections[tab];
+  const meta = TAB_META[tabs[tab]] || { icon: 'settings', text: '' };
+
+  function pick(i) {
+    setTab(i);
+    const url = new URL(window.location.href);
+    url.searchParams.set('tab', tabs[i].toLowerCase());
+    window.history.replaceState(null, '', url);
+  }
+
   return (
-    <div>
-      <div className="mb-5 flex items-center gap-3">
-        <h1 className="flex-1 text-xl font-semibold">Site settings</h1>
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Site settings</h1>
+          <p className="mt-1 text-sm text-slate-600">Business details, page text, colours and SEO. Changes go live when you save.</p>
+        </div>
         {!isPasswordTab && (
-          <button form="settings-form" disabled={saving} className="rounded-md bg-amber-500 px-4 py-2 text-sm font-semibold text-black hover:bg-amber-400 disabled:opacity-50">
+          <button form="settings-form" disabled={saving} className={btnPrimary}>
             {saving ? 'Saving…' : 'Save settings'}
           </button>
         )}
       </div>
-      <div className="mb-4 flex flex-wrap gap-1 border-b">
-        {tabs.map((title, i) => (
-          <button
-            type="button"
-            key={title}
-            onClick={() => setTab(i)}
-            className={`-mb-px border-b-2 px-4 py-2 text-sm ${i === tab ? 'border-amber-500 font-semibold' : 'border-transparent text-zinc-500 hover:text-zinc-800'}`}
-          >
-            {title}
-          </button>
-        ))}
+
+      {/* Pill tabs */}
+      <div role="tablist" aria-label="Settings sections" className="admin-scroll -mx-1 flex gap-1.5 overflow-x-auto rounded-2xl border border-blue-100 bg-white/80 p-1.5 shadow-sm backdrop-blur">
+        {tabs.map((title, i) => {
+          const on = i === tab;
+          const m = TAB_META[title] || { icon: 'settings' };
+          return (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={on}
+              key={title}
+              onClick={() => pick(i)}
+              className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-medium transition ${
+                on ? 'bg-gradient-to-r from-blue-600 to-indigo-500 text-white shadow-md shadow-blue-600/25' : 'text-slate-600 hover:bg-blue-50 hover:text-blue-700'
+              }`}
+            >
+              <Icon name={m.icon} className={`h-4 w-4 ${on ? 'text-white' : 'text-slate-500'}`} />
+              {title}
+            </button>
+          );
+        })}
       </div>
+
       {isPasswordTab ? (
         <PasswordForm />
       ) : (
-        <form id="settings-form" onSubmit={save} className="space-y-5 rounded-lg border bg-white p-5">
-          {section.fields.map((f) => (
-            <Field key={f.name} field={f} value={doc[f.name]} doc={doc} onChange={(v) => setDoc((d) => ({ ...d, [f.name]: v }))} />
-          ))}
-        </form>
+        <section className={card}>
+          <header className="flex items-center gap-3 border-b border-blue-100/70 px-6 py-4">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-indigo-100 text-blue-600">
+              <Icon name={meta.icon} className="h-5 w-5" />
+            </span>
+            <div>
+              <h2 className="font-semibold text-slate-900">{section.title}</h2>
+              {meta.text && <p className="text-xs text-slate-600">{meta.text}</p>}
+            </div>
+          </header>
+          <form id="settings-form" onSubmit={save} className="space-y-6 p-6">
+            {section.fields.map((f) => (
+              <Field key={f.name} field={f} value={doc[f.name]} doc={doc} onChange={(v) => setDoc((d) => ({ ...d, [f.name]: v }))} />
+            ))}
+          </form>
+        </section>
       )}
     </div>
   );
 }
+
+const TAB_META = {
+  Brand: { icon: 'brand', text: 'Business name, tagline and logo.' },
+  Theme: { icon: 'palette', text: 'Website colours. Preview before saving.' },
+  Contact: { icon: 'phone', text: 'Phone numbers, address, email, maps and social links.' },
+  Homepage: { icon: 'home', text: 'Text and sections on the homepage.' },
+  'About page': { icon: 'info', text: 'Story, numbers and text on the About page.' },
+  'Other pages': { icon: 'pages', text: 'Contact, quote, gallery, capabilities and privacy pages.' },
+  'Page SEO': { icon: 'seo', text: 'Google title and description for each page.' },
+  'SEO & social': { icon: 'share', text: 'Default SEO, share image and Google verification.' },
+  Password: { icon: 'lock', text: 'Change password and recovery code.' },
+};
 
 function PasswordForm() {
   return (
@@ -126,11 +174,11 @@ function RecoveryCodeBox() {
   }
 
   return (
-    <div className="space-y-4 rounded-lg border bg-white p-5">
+    <div className={`${card} space-y-4 p-6`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-semibold">Recovery code</h2>
-          <p className="mt-1 max-w-xl text-sm text-zinc-600">
+          <p className="mt-1 max-w-xl text-sm text-slate-600">
             If you ever forget your password, use this code on the login page (“Forgot password?”) to set a new one. Each code works once.
           </p>
         </div>
@@ -144,15 +192,15 @@ function RecoveryCodeBox() {
       {code ? (
         <div className="rounded-lg border-2 border-dashed border-amber-400 bg-amber-50 p-5">
           <p className="text-sm font-semibold text-amber-900">Save this code now. It will not be shown again.</p>
-          <p className="mt-3 select-all font-mono text-2xl font-bold tracking-[0.2em] text-zinc-900">{code}</p>
+          <p className="mt-3 select-all font-mono text-2xl font-bold tracking-[0.2em] text-slate-900">{code}</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" onClick={copy} className="rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-sm hover:bg-zinc-50">
+            <button type="button" onClick={copy} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700 hover:border-blue-200 hover:text-blue-700">
               {copied ? 'Copied ✓' : 'Copy code'}
             </button>
-            <button type="button" onClick={() => window.print()} className="rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-sm hover:bg-zinc-50">
+            <button type="button" onClick={() => window.print()} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-700 hover:border-blue-200 hover:text-blue-700">
               Print
             </button>
-            <button type="button" onClick={() => setCode('')} className="rounded-md bg-zinc-900 px-3 py-1.5 text-sm text-white">
+            <button type="button" onClick={() => setCode('')} className="rounded-md bg-slate-900 px-3 py-1.5 text-sm text-white">
               I have saved it
             </button>
           </div>
@@ -168,10 +216,10 @@ function RecoveryCodeBox() {
             onChange={(e) => setCurrent(e.target.value)}
             required
           />
-          <button className="rounded-md bg-amber-500 px-4 py-2 text-sm font-semibold text-black hover:bg-amber-400">
+          <button className={btnPrimary}>
             {status?.hasCode ? 'Create a new code' : 'Create recovery code'}
           </button>
-          {status?.hasCode && <span className="text-xs text-zinc-500">A new code replaces the old one.</span>}
+          {status?.hasCode && <span className="text-xs text-slate-600">A new code replaces the old one.</span>}
         </form>
       )}
     </div>
@@ -193,11 +241,11 @@ function ChangePasswordForm() {
     }
   }
   return (
-    <form onSubmit={submit} className="space-y-3 rounded-lg border bg-white p-5 [&>input]:max-w-md">
+    <form onSubmit={submit} className={`${card} space-y-3 p-6 [&>input]:max-w-md`}>
       <h2 className="font-semibold">Change admin password</h2>
       <input type="password" className={inputCls} placeholder="Current password" value={current} onChange={(e) => setCurrent(e.target.value)} required />
       <input type="password" className={inputCls} placeholder="New password (min 8 characters)" value={next} onChange={(e) => setNext(e.target.value)} required minLength={8} />
-      <button className="rounded-md border px-4 py-2 text-sm hover:bg-zinc-50">Update password</button>
+      <button className={btnSecondary}>Update password</button>
     </form>
   );
 }
