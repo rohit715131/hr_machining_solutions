@@ -78,7 +78,7 @@ export default async function BlogPage() {
               <div className="rounded-xl bg-ink p-6 text-white">
                 <p className="text-lg font-bold">Have a drawing?</p>
                 <p className="mt-1 text-sm text-zinc-400">Skip the reading, get a price for your part.</p>
-                <Link href="/get-quote" className="mt-4 block rounded-md bg-gold py-2.5 text-center font-semibold text-on-gold transition hover:bg-gold-light">
+                <Link href="/get-quote" className="mt-4 block rounded-md bg-btn py-2.5 text-center font-semibold text-on-btn transition hover:bg-btn-hover">
                   Send your drawing
                 </Link>
                 <a href={waLink(s, 'Hi, I have a question about machining.')} target="_blank" rel="noopener" className="mt-2 block rounded-md border border-white/20 py-2.5 text-center text-sm font-semibold transition hover:border-[#3fd17a]">

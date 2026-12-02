@@ -163,7 +163,7 @@ async function PostContent({ params }) {
             <div className="rounded-xl bg-ink p-5 text-white">
               <p className="font-bold">Have a drawing ready?</p>
               <p className="mt-1 text-sm text-zinc-400">Send it now and get a price for your part.</p>
-              <Link href="/get-quote" className="mt-4 block rounded-md bg-gold py-2.5 text-center text-sm font-semibold text-on-gold transition hover:bg-gold-light">
+              <Link href="/get-quote" className="mt-4 block rounded-md bg-btn py-2.5 text-center text-sm font-semibold text-on-btn transition hover:bg-btn-hover">
                 Send your drawing
               </Link>
               <a href={telLink(s)} className="mt-2 block rounded-md border border-white/20 py-2.5 text-center text-sm font-semibold transition hover:border-gold">
@@ -231,7 +231,7 @@ async function PostContent({ params }) {
             )}
           </div>
           <div className="flex flex-wrap gap-3 md:justify-end">
-            <Link href="/get-quote" className="rounded-md bg-gold px-6 py-3 font-semibold text-on-gold transition hover:bg-gold-light">
+            <Link href="/get-quote" className="rounded-md bg-btn px-6 py-3 font-semibold text-on-btn transition hover:bg-btn-hover">
               Send your drawing
             </Link>
             <a href={waLink(s, `Hi, I read "${p.title}" and have a question.`)} target="_blank" rel="noopener" className="rounded-md border border-white/20 px-6 py-3 font-semibold transition hover:border-[#3fd17a] hover:text-[#3fd17a]">

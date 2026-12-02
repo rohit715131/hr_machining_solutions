@@ -21,6 +21,7 @@ const pairShape = [{ _id: false, label: String, value: String }];
 function fieldToSchema(field) {
   switch (field.type) {
     case 'number':
+    case 'angle':
       return { type: Number };
     case 'boolean':
       return { type: Boolean, default: false };

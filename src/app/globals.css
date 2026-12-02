@@ -7,6 +7,9 @@
   --color-gold-light: #e2c063;
   --color-gold-dark: #9c7a1f;
   --color-on-gold: #000000;
+  --color-btn: #c9a23a;
+  --color-btn-hover: #e2c063;
+  --color-on-btn: #000000;
   --color-banner: #0e0f11;
   --color-heading: #18181b;
   --color-body: #52525b;
@@ -90,6 +93,10 @@ body {
 /* Page banners: own colour from Admin → Settings → Theme (falls back to the dark colour) */
 .bg-machined.bg-banner {
   background-color: var(--color-banner);
+  background-image:
+    radial-gradient(ellipse at 70% -10%, color-mix(in srgb, var(--color-gold) 18%, transparent), transparent 55%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px),
+    var(--banner-gradient, none);
 }
 
 /* Typography for content written in the admin editor */

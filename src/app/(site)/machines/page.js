@@ -155,7 +155,7 @@ export default async function MachinesPage() {
             <p className="text-xl font-bold">{s.capCtaTitle}</p>
             <p className="mt-1 text-sm text-zinc-400">{s.capCtaText}</p>
           </div>
-          <Link href="/get-quote" className="rounded-md bg-gold px-6 py-3 font-semibold text-on-gold transition hover:bg-gold-light">
+          <Link href="/get-quote" className="rounded-md bg-btn px-6 py-3 font-semibold text-on-btn transition hover:bg-btn-hover">
             Discuss your requirement
           </Link>
         </div>

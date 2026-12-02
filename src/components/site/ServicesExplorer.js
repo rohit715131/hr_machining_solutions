@@ -56,7 +56,7 @@ export default function ServicesExplorer({ services }) {
               </ul>
             )}
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={`/services/${sv.slug}`} className="rounded-md bg-gold px-5 py-2.5 text-sm font-semibold text-on-gold transition hover:bg-gold-light">
+              <Link href={`/services/${sv.slug}`} className="rounded-md bg-btn px-5 py-2.5 text-sm font-semibold text-on-btn transition hover:bg-btn-hover">
                 More about {sv.title.toLowerCase()}
               </Link>
               <Link href="/get-quote" className="rounded-md border border-zinc-300 px-5 py-2.5 text-sm font-semibold transition hover:border-gold">

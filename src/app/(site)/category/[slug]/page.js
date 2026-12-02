@@ -83,7 +83,7 @@ async function CategoryContent({ params }) {
             <div className="rounded-xl border border-zinc-200 bg-white p-5">
               <p className="font-bold">Need {c.name.toLowerCase()} made to size?</p>
               <p className="mt-1 text-sm text-body">Send the drawing or a sample photo and get a price.</p>
-              <Link href="/get-quote" className="mt-4 block rounded-md bg-gold py-2.5 text-center text-sm font-semibold text-on-gold transition hover:bg-gold-light">
+              <Link href="/get-quote" className="mt-4 block rounded-md bg-btn py-2.5 text-center text-sm font-semibold text-on-btn transition hover:bg-btn-hover">
                 Get a quote
               </Link>
             </div>

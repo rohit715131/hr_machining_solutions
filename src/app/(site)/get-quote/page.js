@@ -56,7 +56,7 @@ export default async function QuotePage() {
               </ul>
             )}
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="#quote-form" className="rounded-md bg-gold px-6 py-3 font-semibold text-on-gold shadow-[0_0_30px_-8px] shadow-gold transition hover:bg-gold-light">
+              <a href="#quote-form" className="rounded-md bg-btn px-6 py-3 font-semibold text-on-btn shadow-[0_0_30px_-8px] shadow-gold transition hover:bg-btn-hover">
                 Fill the form ↓
               </a>
               <a

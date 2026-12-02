@@ -1,3 +1,4 @@
+import { GRADIENT_OPTIONS } from './theme';
 // Shared content-type definitions. Used by the admin UI (forms, lists),
 // the API (field whitelisting) and the Mongoose models. Plain JS only —
 // this file is imported by client components.
@@ -195,12 +196,22 @@ export const settingsSections = [
   {
     title: 'Theme',
     fields: [
-      { name: 'themeAccent', type: 'color', label: 'Accent colour', default: '#c9a23a', help: 'Buttons, links, highlights and the banner animation. Default is the logo gold.' },
+      { name: 'hTheme1', type: 'heading', label: 'Main colours' },
+      { name: 'themeAccent', type: 'color', label: 'Accent colour', default: '#c9a23a', help: 'Links, highlights, badges and the banner animation. Default is the logo gold.' },
       { name: 'themeDark', type: 'color', label: 'Dark colour', default: '#0e0f11', help: 'Header, footer and dark sections. Keep it very dark so white text stays readable.' },
-      { name: 'themeBanner', type: 'color', label: 'Banner background colour', default: '', help: 'The big banner at the top of every page. Leave empty to use the dark colour. A slightly lighter shade makes the banner icons easier to see.' },
+      { name: 'hTheme2', type: 'heading', label: 'Buttons' },
+      { name: 'themeButton', type: 'color', label: 'Button background colour', default: '', help: 'Main buttons like “Send us your drawing” and “Get a Quote”. Leave empty to use the accent colour.' },
+      { name: 'themeButtonText', type: 'color', label: 'Button text colour', default: '', help: 'Text on those buttons. Leave empty to pick black or white automatically.' },
+      { name: 'hTheme3', type: 'heading', label: 'Page banner', help: 'The big banner at the top of the homepage and every other page.' },
+      { name: 'themeBanner', type: 'color', label: 'Banner background colour', default: '', help: 'Leave empty to use the dark colour. A slightly lighter shade makes the banner icons easier to see.' },
+      { name: 'themeBannerGradient', type: 'select', label: 'Banner gradient', options: GRADIENT_OPTIONS, help: 'Blend the banner colour into a second colour.' },
+      { name: 'themeBanner2', type: 'color', label: 'Gradient second colour', default: '', help: 'Leave empty for a lighter shade of the banner colour.', showIf: (d) => Boolean(d?.themeBannerGradient) },
+      { name: 'themeBannerAngle', type: 'angle', label: 'Gradient angle', default: 135, help: '0° = bottom to top, 90° = left to right, 180° = top to bottom.', showIf: (d) => d?.themeBannerGradient === 'custom' },
+      { name: 'themeBannerHeading', type: 'color', label: 'Banner heading colour', default: '', help: 'The big title on the banner. Leave empty for the default steel-grey look.' },
+      { name: 'themeBannerText', type: 'color', label: 'Banner text colour', default: '', help: 'The smaller text on the banner. Leave empty for the default light grey.' },
+      { name: 'hTheme4', type: 'heading', label: 'Page text' },
       { name: 'themeHeading', type: 'color', label: 'Heading colour', default: '#18181b', help: 'Headings (H1–H4) and dark text on white sections.' },
       { name: 'themeText', type: 'color', label: 'Paragraph text colour', default: '#52525b', help: 'Normal paragraph text on white sections.' },
-      { name: 'themeButtonText', type: 'color', label: 'Button text colour', default: '', help: 'Text on accent-coloured buttons. Leave empty to pick black or white automatically.' },
     ],
   },
   {

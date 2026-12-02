@@ -126,7 +126,7 @@ export function MobileMenu({ items }) {
               </Link>
             );
           })}
-          <Link href="/get-quote" onClick={() => setOpen(false)} className="mt-2 block rounded bg-gold px-3 py-2.5 text-center font-semibold text-on-gold">
+          <Link href="/get-quote" onClick={() => setOpen(false)} className="mt-2 block rounded bg-btn px-3 py-2.5 text-center font-semibold text-on-btn">
             Get a Quote
           </Link>
         </nav>

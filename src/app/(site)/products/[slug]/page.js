@@ -92,7 +92,7 @@ async function ProductDetail({ params }) {
               </table>
             )}
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#quote" className="rounded-md bg-gold px-6 py-3 font-semibold text-on-gold hover:bg-gold-light">
+              <a href="#quote" className="rounded-md bg-btn px-6 py-3 font-semibold text-on-btn hover:bg-btn-hover">
                 Get a quote
               </a>
               <a href={waLink(s, `Hi, I'm interested in: ${p.name}`)} target="_blank" rel="noopener" className="rounded-md border border-white/20 px-6 py-3 font-semibold hover:border-[#3fd17a]">

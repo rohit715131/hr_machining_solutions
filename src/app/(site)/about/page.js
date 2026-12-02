@@ -51,7 +51,7 @@ export default async function AboutPage() {
             <h1 className="steel-text mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">{s.aboutHeading}</h1>
             <p className="mt-5 max-w-xl text-lg text-zinc-300">{s.aboutIntro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/get-quote" className="rounded-md bg-gold px-6 py-3 font-semibold text-on-gold transition hover:bg-gold-light">
+              <Link href="/get-quote" className="rounded-md bg-btn px-6 py-3 font-semibold text-on-btn transition hover:bg-btn-hover">
                 Work with us
               </Link>
               <Link href="/machines" className="rounded-md border border-white/20 px-6 py-3 font-semibold transition hover:border-gold hover:text-gold-light">
@@ -265,7 +265,7 @@ export default async function AboutPage() {
                 href={s.mapLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s.siteName}, ${s.address}, ${s.city}`)}`}
                 target="_blank"
                 rel="noopener"
-                className="mt-5 rounded-md bg-gold px-5 py-2.5 text-sm font-semibold text-on-gold transition hover:bg-gold-light"
+                className="mt-5 rounded-md bg-btn px-5 py-2.5 text-sm font-semibold text-on-btn transition hover:bg-btn-hover"
               >
                 Get directions
               </a>
@@ -282,7 +282,7 @@ export default async function AboutPage() {
             <p className="mt-3 text-zinc-300">{s.aboutCtaText}</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/get-quote" className="rounded-md bg-gold px-6 py-3 font-semibold text-on-gold transition hover:bg-gold-light">
+            <Link href="/get-quote" className="rounded-md bg-btn px-6 py-3 font-semibold text-on-btn transition hover:bg-btn-hover">
               Send your drawing
             </Link>
             <a href={waLink(s, 'Hi, I would like to discuss a machining job.')} target="_blank" rel="noopener" className="rounded-md border border-white/20 px-6 py-3 font-semibold transition hover:border-[#3fd17a] hover:text-[#3fd17a]">

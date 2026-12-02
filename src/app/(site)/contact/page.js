@@ -185,7 +185,7 @@ export default async function ContactPage() {
                 <p className="mt-1 max-w-xl text-sm text-zinc-400">{s.address}</p>
               </div>
             </div>
-            <a href={directions} target="_blank" rel="noopener" className="rounded-md bg-gold px-6 py-3 font-semibold text-on-gold transition hover:bg-gold-light">
+            <a href={directions} target="_blank" rel="noopener" className="rounded-md bg-btn px-6 py-3 font-semibold text-on-btn transition hover:bg-btn-hover">
               Open in Google Maps
             </a>
           </div>

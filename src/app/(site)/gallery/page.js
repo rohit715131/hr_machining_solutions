@@ -49,7 +49,7 @@ export default async function GalleryPage() {
             <p className="mt-1 text-zinc-400">{s.galleryCtaText}</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/get-quote" className="rounded-md bg-gold px-6 py-3 font-semibold text-on-gold transition hover:bg-gold-light">
+            <Link href="/get-quote" className="rounded-md bg-btn px-6 py-3 font-semibold text-on-btn transition hover:bg-btn-hover">
               Get a quote
             </Link>
             <a href={waLink(s, 'Hi, I saw your gallery and need a similar part.')} target="_blank" rel="noopener" className="rounded-md border border-white/20 px-6 py-3 font-semibold transition hover:border-[#3fd17a] hover:text-[#3fd17a]">

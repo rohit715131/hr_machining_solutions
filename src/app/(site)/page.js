@@ -66,7 +66,7 @@ export default async function HomePage() {
             <div className="hx-rise hx-rise-3 grid grid-cols-2 items-center gap-3 sm:flex sm:flex-wrap lg:mt-8">
               <Link
                 href="/get-quote"
-                className="rounded-md bg-gold px-3 py-3 text-center text-[15px] font-semibold text-on-gold transition hover:bg-gold-light sm:px-6 sm:text-base"
+                className="rounded-md bg-btn px-3 py-3 text-center text-[15px] font-semibold text-on-btn transition hover:bg-btn-hover sm:px-6 sm:text-base"
               >
                 Send us your drawing
               </Link>
@@ -105,7 +105,7 @@ export default async function HomePage() {
             ))}
           </div>
           <div className="mt-8 text-center">
-            <Link href="/services" className="inline-flex items-center gap-2 rounded-md bg-gold px-6 py-3 text-sm font-semibold text-on-gold transition hover:bg-gold-light">
+            <Link href="/services" className="inline-flex items-center gap-2 rounded-md bg-btn px-6 py-3 text-sm font-semibold text-on-btn transition hover:bg-btn-hover">
               See all services →
             </Link>
           </div>
@@ -123,7 +123,7 @@ export default async function HomePage() {
               ))}
             </div>
             <div className="mt-8 text-center">
-              <Link href="/products" className="inline-flex items-center gap-2 rounded-md bg-gold px-6 py-3 text-sm font-semibold text-on-gold transition hover:bg-gold-light">
+              <Link href="/products" className="inline-flex items-center gap-2 rounded-md bg-btn px-6 py-3 text-sm font-semibold text-on-btn transition hover:bg-btn-hover">
                 See all products →
               </Link>
             </div>

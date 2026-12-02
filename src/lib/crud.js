@@ -38,6 +38,7 @@ export function sanitize(fields, body) {
     const v = body[f.name];
     switch (f.type) {
       case 'number':
+      case 'angle':
         out[f.name] = v === '' || v == null ? null : Number(v);
         break;
       case 'boolean':

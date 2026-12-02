@@ -8,8 +8,23 @@ export const THEME_DEFAULTS = {
   themeBanner: '', // empty = same as the dark colour
   themeHeading: '#18181b',
   themeText: '#52525b',
-  themeButtonText: '', // empty = automatic (black or white, whichever reads better on the accent)
+  themeButton: '', // empty = same as the accent colour
+  themeButtonText: '', // empty = automatic (black or white, whichever reads better on the button)
+  themeBannerGradient: '', // '' = solid, or to-bottom / to-right / diagonal / custom
+  themeBanner2: '', // second gradient colour; empty = a lighter shade of the banner colour
+  themeBannerAngle: 135, // used when the gradient is "custom"
+  themeBannerHeading: '', // empty = the default steel-grey heading
+  themeBannerText: '', // empty = the default light grey text
 };
+
+export const GRADIENT_OPTIONS = [
+  { value: '', label: 'No gradient (solid colour)' },
+  { value: 'to-bottom', label: 'Top to bottom ↓' },
+  { value: 'to-right', label: 'Left to right →' },
+  { value: 'diagonal', label: 'Diagonal ↘' },
+  { value: 'custom', label: 'Custom angle' },
+];
+const GRADIENT_ANGLE = { 'to-bottom': 180, 'to-right': 90, diagonal: 135 };
 
 // Accent = buttons, links, highlights.
 export const ACCENT_PRESETS = [
@@ -54,6 +69,31 @@ export const TEXT_PRESETS = [
   { name: 'Near black', value: '#27272a' },
 ];
 
+export const BUTTON_PRESETS = [
+  { name: 'Gold', value: '#c9a23a' },
+  { name: 'Steel blue', value: '#3b82c4' },
+  { name: 'Orange', value: '#e8772e' },
+  { name: 'Red', value: '#d64541' },
+  { name: 'Green', value: '#2f9e6b' },
+  { name: 'Charcoal', value: '#1f2933' },
+];
+
+export const BANNER2_PRESETS = [
+  { name: 'Black', value: '#050506' },
+  { name: 'Navy', value: '#0f1e33' },
+  { name: 'Royal blue', value: '#1e3a8a' },
+  { name: 'Teal', value: '#0f766e' },
+  { name: 'Bronze', value: '#5b4515' },
+  { name: 'Maroon', value: '#4a1520' },
+];
+
+export const BANNER_TEXT_PRESETS = [
+  { name: 'White', value: '#ffffff' },
+  { name: 'Light grey', value: '#d4d4d8' },
+  { name: 'Gold', value: '#e2c063' },
+  { name: 'Sky blue', value: '#bae6fd' },
+];
+
 export const BUTTON_TEXT_PRESETS = [
   { name: 'Black', value: '#000000' },
   { name: 'White', value: '#ffffff' },
@@ -67,7 +107,11 @@ export const THEME_PRESETS = {
   themeBanner: BANNER_PRESETS,
   themeHeading: HEADING_PRESETS,
   themeText: TEXT_PRESETS,
+  themeButton: BUTTON_PRESETS,
   themeButtonText: BUTTON_TEXT_PRESETS,
+  themeBanner2: BANNER2_PRESETS,
+  themeBannerHeading: BANNER_TEXT_PRESETS,
+  themeBannerText: BANNER_TEXT_PRESETS,
 };
 
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -109,26 +153,47 @@ export function resolveTheme(settings = {}) {
   const pick = (key) => (isHex(settings[key]) ? settings[key].toLowerCase() : THEME_DEFAULTS[key]);
   const accent = pick('themeAccent');
   const dark = pick('themeDark');
+  const banner = pick('themeBanner') || dark;
+  const button = pick('themeButton') || accent;
+  const mode = GRADIENT_OPTIONS.some((o) => o.value === settings.themeBannerGradient) ? settings.themeBannerGradient || '' : '';
+  const n = Number(settings.themeBannerAngle);
+  const angle = mode === 'custom' ? (Number.isFinite(n) && settings.themeBannerAngle !== '' && settings.themeBannerAngle != null ? ((Math.round(n) % 360) + 360) % 360 : 135) : GRADIENT_ANGLE[mode];
+  const banner2 = pick('themeBanner2') || mix(banner, '#ffffff', 0.18);
   return {
     accent,
     dark,
-    banner: pick('themeBanner') || dark,
+    banner,
+    banner2,
+    bannerGradient: mode ? `linear-gradient(${angle}deg, ${banner}, ${banner2})` : '',
+    bannerHeading: pick('themeBannerHeading'),
+    bannerText: pick('themeBannerText'),
     heading: pick('themeHeading'),
     text: pick('themeText'),
-    buttonText: pick('themeButtonText') || autoTextOn(accent),
+    button,
+    buttonText: pick('themeButtonText') || autoTextOn(button),
   };
 }
 
-/** Returns a CSS string for :root, or '' when the defaults are in use. */
+/** Returns the CSS for the chosen theme, or '' when the defaults are in use. */
 export function themeCss(settings = {}) {
   const t = resolveTheme(settings);
   const d = resolveTheme({});
   if (Object.keys(t).every((k) => t[k] === d[k])) return '';
-  return `:root{--color-gold:${t.accent};--color-gold-light:${mix(t.accent, '#ffffff', 0.3)};--color-gold-dark:${mix(
+  let css = `:root{--color-gold:${t.accent};--color-gold-light:${mix(t.accent, '#ffffff', 0.3)};--color-gold-dark:${mix(
     t.accent,
     '#000000',
     0.25,
-  )};--color-on-gold:${t.buttonText};--color-ink:${t.dark};--color-ink-2:${mix(t.dark, '#ffffff', 0.05)};--color-banner:${
-    t.banner
+  )};--color-on-gold:${autoTextOn(t.accent)};--color-btn:${t.button};--color-btn-hover:${mix(t.button, '#ffffff', 0.2)};--color-on-btn:${
+    t.buttonText
+  };--color-ink:${t.dark};--color-ink-2:${mix(t.dark, '#ffffff', 0.05)};--color-banner:${t.banner};--banner-gradient:${
+    t.bannerGradient || 'none'
   };--color-heading:${t.heading};--color-body:${t.text};--color-body-strong:${mix(t.text, '#000000', 0.2)}}`;
+  // Page banner text (only when chosen; otherwise the steel-grey heading and grey text stay).
+  if (t.bannerHeading) {
+    css += `.bg-banner :is(h1,h2,.steel-text):not(.hx *){background:none;color:${t.bannerHeading};-webkit-text-fill-color:${t.bannerHeading}}`;
+  }
+  if (t.bannerText) {
+    css += `.bg-banner :is(.text-zinc-300,.text-zinc-200):not(.hx *){color:${t.bannerText}}.bg-banner :is(.text-zinc-400,.text-zinc-500):not(.hx *){color:color-mix(in srgb,${t.bannerText} 75%,transparent)}`;
+  }
+  return css;
 }

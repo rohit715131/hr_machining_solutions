@@ -20,7 +20,7 @@ export default function Header({ settings }) {
           <Logo settings={settings} />
         </Link>
         <DesktopNav items={NAV} />
-        <Link href="/get-quote" className="ml-auto hidden rounded-md bg-gold px-4 py-2 text-sm font-semibold text-on-gold transition hover:bg-gold-light sm:block lg:ml-0">
+        <Link href="/get-quote" className="ml-auto hidden rounded-md bg-btn px-4 py-2 text-sm font-semibold text-on-btn transition hover:bg-btn-hover sm:block lg:ml-0">
           Get a Quote
         </Link>
         <MobileMenu items={NAV} />

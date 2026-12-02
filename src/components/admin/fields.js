@@ -377,14 +377,25 @@ export function FileView({ field, value }) {
 
 const AUTO_LABEL = {
   themeBanner: 'Same as dark colour',
+  themeButton: 'Same as accent',
   themeButtonText: 'Automatic',
+  themeBanner2: 'Lighter banner shade',
+  themeBannerHeading: 'Steel grey (default)',
+  themeBannerText: 'Light grey (default)',
 };
 
 export function ColorField({ field, value, onChange, doc }) {
   const theme = resolveTheme({ ...doc, [field.name]: value });
   const valid = /^#[0-9a-f]{6}$/i.test(value || '');
   // Optional colours (empty default) show what is used right now when left blank.
-  const shown = { themeBanner: theme.banner, themeButtonText: theme.buttonText }[field.name];
+  const shown = {
+    themeBanner: theme.banner,
+    themeButton: theme.button,
+    themeButtonText: theme.buttonText,
+    themeBanner2: theme.banner2,
+    themeBannerHeading: '#e4e4e7',
+    themeBannerText: '#d4d4d8',
+  }[field.name];
   const current = valid ? value.toLowerCase() : shown || field.default;
   const presets = THEME_PRESETS[field.name] || [];
   const optional = !field.default;
@@ -394,8 +405,10 @@ export function ColorField({ field, value, onChange, doc }) {
     warning = 'This colour is quite light. White text on it may be hard to read. Pick a darker shade.';
   } else if ((field.name === 'themeHeading' || field.name === 'themeText') && contrastWithWhite(current) < 4.5) {
     warning = 'This colour is too light to read on a white background. Pick a darker shade.';
-  } else if (field.name === 'themeButtonText' && contrast(current, theme.accent) < 3) {
-    warning = 'This text colour is hard to read on the accent colour. Try black or white.';
+  } else if (field.name === 'themeButtonText' && contrast(current, theme.button) < 3) {
+    warning = 'This text colour is hard to read on the button colour. Try black or white.';
+  } else if ((field.name === 'themeBannerHeading' || field.name === 'themeBannerText') && contrast(current, theme.banner) < 3) {
+    warning = 'This colour is hard to read on the banner background. Pick a lighter shade.';
   }
 
   return (
@@ -443,14 +456,44 @@ export function ColorField({ field, value, onChange, doc }) {
       )}
       {warning && <p className="mt-2 rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-800">{warning}</p>}
       <Help text={field.help} />
-      {field.name === 'themeButtonText' && <SitePreview theme={theme} />}
+      {field.name === 'themeText' && <SitePreview theme={theme} />}
+    </div>
+  );
+}
+
+/** Gradient angle: a slider, a number box and a little swatch showing the direction. */
+function AngleField({ field, value, onChange, doc, id }) {
+  const n = Number(value);
+  const angle = value === '' || value == null || !Number.isFinite(n) ? field.default : n;
+  const t = resolveTheme({ ...doc, themeBannerAngle: angle });
+  return (
+    <div>
+      <Label field={field} htmlFor={id} />
+      <div className="flex flex-wrap items-center gap-4">
+        <span aria-hidden className="h-11 w-20 shrink-0 rounded-xl ring-1 ring-slate-200" style={{ background: `linear-gradient(${angle}deg, ${t.banner}, ${t.banner2})` }} />
+        <input
+          type="range"
+          min={0}
+          max={360}
+          step={5}
+          value={angle}
+          onChange={(e) => onChange(Number(e.target.value))}
+          className="h-2 w-48 cursor-pointer accent-blue-600"
+          aria-label={`${field.label} slider`}
+        />
+        <div className="flex items-center gap-1.5">
+          <input id={id} type="number" min={0} max={360} value={angle} onChange={(e) => onChange(e.target.value === '' ? '' : Number(e.target.value))} className={`${inputCls.replace('w-full', 'w-24')}`} />
+          <span className="text-sm text-slate-600">°</span>
+        </div>
+      </div>
+      <Help text={field.help} />
     </div>
   );
 }
 
 /** Small mock of the website so theme changes are visible before saving. */
 function SitePreview({ theme }) {
-  const { accent, dark, banner, heading, text, buttonText } = theme;
+  const { accent, dark, banner, bannerGradient, bannerHeading, bannerText, heading, text, button, buttonText } = theme;
   return (
     <div className="mt-5">
       <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-600">Live preview (before saving)</p>
@@ -466,18 +509,19 @@ function SitePreview({ theme }) {
             <span>Gallery</span>
             <span>Contact</span>
           </span>
-          <span className="rounded px-2 py-1 text-[11px] font-semibold" style={{ background: accent, color: buttonText }}>
+          <span className="rounded px-2 py-1 text-[11px] font-semibold" style={{ background: button, color: buttonText }}>
             Get a Quote
           </span>
         </div>
         {/* banner */}
-        <div className="relative overflow-hidden px-4 py-5" style={{ background: banner, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+        <div className="relative overflow-hidden px-4 py-5" style={{ background: bannerGradient || banner, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
           <svg aria-hidden viewBox="0 0 24 24" className="absolute -right-3 -top-3 h-20 w-20 opacity-20" fill="none" stroke={accent} strokeWidth="1.5">
             <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" />
           </svg>
-          <p className="text-[11px] text-slate-400">Machine shop · Ghaziabad</p>
-          <p className="mt-1 text-lg font-extrabold leading-tight text-white">Lathe &amp; milling job work</p>
-          <span className="mt-3 inline-block rounded px-3 py-1.5 text-[11px] font-semibold" style={{ background: accent, color: buttonText }}>
+          <p className="text-[11px]" style={{ color: bannerText || '#a1a1aa' }}>Machine shop · Ghaziabad</p>
+          <p className="mt-1 text-lg font-extrabold leading-tight" style={{ color: bannerHeading || '#e4e4e7' }}>Lathe &amp; milling job work</p>
+          <p className="mt-1 text-[11px]" style={{ color: bannerText || '#d4d4d8' }}>Send us a drawing and we&apos;ll tell you the price.</p>
+          <span className="mt-3 inline-block rounded px-3 py-1.5 text-[11px] font-semibold" style={{ background: button, color: buttonText }}>
             Send us your drawing
           </span>
         </div>
@@ -618,7 +662,11 @@ export function PageSeoField({ field, value, onChange, doc }) {
 export function Field({ field, value, onChange, doc }) {
   const id = `f-${field.name}`;
   const common = { id, disabled: field.readOnly, className: inputCls };
+  // Fields that only matter for another field's choice (e.g. gradient angle → "Custom angle").
+  if (field.showIf && !field.showIf(doc || {})) return null;
   switch (field.type) {
+    case 'angle':
+      return <AngleField field={field} value={value} onChange={onChange} doc={doc} id={id} />;
     case 'heading':
       return (
         <div className="flex items-start gap-3 border-b border-blue-100 pb-2 pt-5 first:pt-0">

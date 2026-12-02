@@ -86,7 +86,7 @@ export default function ProcessSteps({ settings }) {
         <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-2xl bg-ink px-6 py-6 text-white sm:flex-row md:px-8">
           <p className="text-center text-lg font-semibold sm:text-left">{settings.processCta}</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/get-quote" className="rounded-md bg-gold px-5 py-2.5 font-semibold text-on-gold transition hover:bg-gold-light">
+            <Link href="/get-quote" className="rounded-md bg-btn px-5 py-2.5 font-semibold text-on-btn transition hover:bg-btn-hover">
               Send your drawing
             </Link>
             <a
