@@ -47,7 +47,7 @@ export default async function PrivacyPage() {
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-xl border border-zinc-200 p-5 text-sm">
             <p className="font-bold">Questions about your data?</p>
-            <p className="mt-1 text-zinc-600">Ask us to see, correct or delete what we hold about you.</p>
+            <p className="mt-1 text-body">Ask us to see, correct or delete what we hold about you.</p>
             <a href={telLink(s)} className="mt-3 block font-semibold text-gold-dark hover:underline">
               {s.phone}
             </a>

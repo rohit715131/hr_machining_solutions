@@ -7,14 +7,15 @@ import ProcessSteps from '@/components/site/ProcessSteps';
 
 export const metadata = { alternates: { canonical: '/' } };
 
-const HOME_SERVICES = 6;
+const HOME_SERVICES = 6; // "What we do" cards on the homepage
+const HOME_PRODUCTS = 4; // "Some parts we make" cards on the homepage
 
 export default async function HomePage() {
   const [s, services, featured, latest, machines, industries, testimonials, faqs] = await Promise.all([
     getSettings(),
     getServices(),
-    getProducts({ featured: true, limit: 8 }),
-    getProducts({ limit: 8 }),
+    getProducts({ featured: true, limit: 4 }),
+    getProducts({ limit: 4 }),
     getMachines(),
     getIndustries(),
     getTestimonials(),
@@ -26,7 +27,7 @@ export default async function HomePage() {
   return (
     <>
       {/* HERO */}
-      <section className="bg-machined relative isolate overflow-hidden text-white">
+      <section className="bg-machined bg-banner relative isolate overflow-hidden text-white">
         {/* background layers */}
         {s.heroImage?.url && (
           <Img img={s.heroImage} priority alt="" sizes="100vw" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-[0.12]" />
@@ -97,26 +98,17 @@ export default async function HomePage() {
       {/* SERVICES */}
       {services.length > 0 && (
         <section className="mx-auto max-w-6xl px-4 py-16 md:py-20">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionHeading title={s.homeServicesTitle} intro={s.homeServicesIntro} />
-            {services.length > HOME_SERVICES && (
-              <Link href="/services" className="mb-10 text-sm font-semibold text-gold-dark hover:underline">
-                See all services
-              </Link>
-            )}
-          </div>
+          <SectionHeading title={s.homeServicesTitle} intro={s.homeServicesIntro} />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.slice(0, HOME_SERVICES).map((sv) => (
               <ServiceCard key={sv._id} service={sv} />
             ))}
           </div>
-          {services.length > HOME_SERVICES && (
-            <div className="mt-8 text-center">
-              <Link href="/services" className="inline-block rounded-md border border-zinc-300 px-6 py-3 text-sm font-semibold transition hover:border-gold hover:text-gold-dark">
-                View all {services.length} services
-              </Link>
-            </div>
-          )}
+          <div className="mt-8 text-center">
+            <Link href="/services" className="inline-flex items-center gap-2 rounded-md bg-gold px-6 py-3 text-sm font-semibold text-on-gold transition hover:bg-gold-light">
+              See all services →
+            </Link>
+          </div>
         </section>
       )}
 
@@ -124,16 +116,16 @@ export default async function HomePage() {
       {products.length > 0 && (
         <section className="bg-zinc-50 py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-4">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <SectionHeading title={s.homeProductsTitle} />
-              <Link href="/products" className="mb-10 text-sm font-semibold text-gold-dark hover:underline">
-                See all products
-              </Link>
-            </div>
+            <SectionHeading title={s.homeProductsTitle} />
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {products.map((p) => (
+              {products.slice(0, HOME_PRODUCTS).map((p) => (
                 <ProductCard key={p._id} product={p} />
               ))}
+            </div>
+            <div className="mt-8 text-center">
+              <Link href="/products" className="inline-flex items-center gap-2 rounded-md bg-gold px-6 py-3 text-sm font-semibold text-on-gold transition hover:bg-gold-light">
+                See all products →
+              </Link>
             </div>
           </div>
         </section>
@@ -189,7 +181,7 @@ export default async function HomePage() {
                 <p className="text-gold" aria-label={`${t.rating || 5} out of 5 stars`}>
                   {'★'.repeat(Math.min(5, Math.max(1, t.rating || 5)))}
                 </p>
-                <blockquote className="mt-3 text-zinc-700">“{t.text}”</blockquote>
+                <blockquote className="mt-3 text-body-strong">“{t.text}”</blockquote>
                 <figcaption className="mt-4 text-sm font-semibold">
                   {t.name}
                   {t.company && <span className="font-normal text-zinc-500"> · {t.company}</span>}
@@ -212,7 +204,7 @@ export default async function HomePage() {
                     {f.question}
                     <span className="text-gold transition group-open:rotate-45">+</span>
                   </summary>
-                  <p className="mt-3 text-zinc-600">{f.answer}</p>
+                  <p className="mt-3 text-body">{f.answer}</p>
                 </details>
               ))}
             </div>

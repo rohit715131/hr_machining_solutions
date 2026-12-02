@@ -22,11 +22,11 @@ export default function ServicesExplorer({ services }) {
             aria-controls="process-panel"
             onClick={() => setActive(i)}
             className={`flex shrink-0 items-center justify-between gap-3 rounded-lg border px-4 py-3 text-left text-sm font-semibold transition lg:w-full ${
-              i === active ? 'border-gold bg-ink text-white shadow-lg' : 'border-zinc-200 bg-white text-zinc-700 hover:border-gold/60 hover:text-zinc-900'
+              i === active ? 'border-gold bg-ink text-white shadow-lg' : 'border-zinc-200 bg-white text-body-strong hover:border-gold/60 hover:text-heading'
             }`}
           >
             <span className="flex items-center gap-3">
-              <span className={`flex h-7 w-7 items-center justify-center rounded-full text-xs ${i === active ? 'bg-gold text-on-gold' : 'bg-zinc-100 text-zinc-600'}`}>
+              <span className={`flex h-7 w-7 items-center justify-center rounded-full text-xs ${i === active ? 'bg-gold text-on-gold' : 'bg-zinc-100 text-body'}`}>
                 {String(i + 1).padStart(2, '0')}
               </span>
               <span className="whitespace-nowrap lg:whitespace-normal">{s.title}</span>
@@ -42,11 +42,11 @@ export default function ServicesExplorer({ services }) {
         <div className="grid md:grid-cols-[1.1fr_1fr]">
           <div className="p-6 md:p-8">
             <h3 className="text-2xl font-extrabold">{sv.title}</h3>
-            {sv.shortDescription && <p className="mt-3 text-zinc-600">{sv.shortDescription}</p>}
+            {sv.shortDescription && <p className="mt-3 text-body">{sv.shortDescription}</p>}
             {sv.highlights?.length > 0 && (
               <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
                 {sv.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-2 text-sm text-zinc-700">
+                  <li key={h} className="flex items-start gap-2 text-sm text-body-strong">
                     <svg viewBox="0 0 20 20" className="mt-0.5 h-4 w-4 shrink-0 text-gold" fill="currentColor" aria-hidden>
                       <path d="M8 13.2 4.8 10l-1.1 1.1L8 15.4l8.3-8.3-1.1-1.1z" />
                     </svg>

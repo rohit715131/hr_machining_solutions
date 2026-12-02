@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
 
 export default function CategoryPage({ params }) {
   return (
-    <Suspense fallback={<div className="bg-machined h-64" />}>
+    <Suspense fallback={<div className="bg-machined bg-banner h-64" />}>
       <CategoryContent params={params} />
     </Suspense>
   );
@@ -82,7 +82,7 @@ async function CategoryContent({ params }) {
           <aside className="space-y-5 self-start lg:sticky lg:top-24">
             <div className="rounded-xl border border-zinc-200 bg-white p-5">
               <p className="font-bold">Need {c.name.toLowerCase()} made to size?</p>
-              <p className="mt-1 text-sm text-zinc-600">Send the drawing or a sample photo and get a price.</p>
+              <p className="mt-1 text-sm text-body">Send the drawing or a sample photo and get a price.</p>
               <Link href="/get-quote" className="mt-4 block rounded-md bg-gold py-2.5 text-center text-sm font-semibold text-on-gold transition hover:bg-gold-light">
                 Get a quote
               </Link>

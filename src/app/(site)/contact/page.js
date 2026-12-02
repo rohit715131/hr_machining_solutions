@@ -47,7 +47,7 @@ export default async function ContactPage() {
   return (
     <>
       {/* HERO */}
-      <section className="bg-machined relative overflow-hidden text-white">
+      <section className="bg-machined bg-banner relative overflow-hidden text-white">
         <div aria-hidden className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
         <div className="relative mx-auto max-w-6xl px-4 pb-28 pt-10 md:pb-32">
           <Breadcrumbs items={[{ name: 'Contact' }]} siteUrl={url} />
@@ -75,7 +75,7 @@ export default async function ContactPage() {
               </span>
               <span className="block min-w-0">
                 <span className="block text-xs font-semibold uppercase tracking-wider text-zinc-500 sm:mt-4">{c.label}</span>
-                <span className="mt-1 block break-words font-bold text-zinc-900 group-hover:text-gold-dark">{c.value}</span>
+                <span className="mt-1 block break-words font-bold text-heading group-hover:text-gold-dark">{c.value}</span>
                 <span className="mt-1 flex items-center gap-1 text-sm text-zinc-500">
                   {c.note} <span className="transition group-hover:translate-x-0.5">→</span>
                 </span>
@@ -89,7 +89,7 @@ export default async function ContactPage() {
       <section className="mx-auto grid max-w-6xl gap-8 px-4 py-14 lg:grid-cols-[1.45fr_1fr] md:py-20">
         <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm md:p-8">
           <h2 className="text-2xl font-extrabold tracking-tight">{s.contactFormTitle}</h2>
-          <p className="mb-6 mt-1 text-zinc-600">{s.contactFormIntro}</p>
+          <p className="mb-6 mt-1 text-body">{s.contactFormIntro}</p>
           <QuoteForm services={services} page="/contact" />
         </div>
 
@@ -128,8 +128,8 @@ export default async function ContactPage() {
               </span>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Workshop</p>
-                <address className="mt-1 text-sm not-italic leading-relaxed text-zinc-700">
-                  <span className="font-semibold text-zinc-900">{s.siteName}</span>
+                <address className="mt-1 text-sm not-italic leading-relaxed text-body-strong">
+                  <span className="font-semibold text-heading">{s.siteName}</span>
                   <br />
                   {s.address}
                   <br />
@@ -151,7 +151,7 @@ export default async function ContactPage() {
           <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-[1fr_1.6fr]">
             <div>
               <h2 className="text-2xl font-extrabold tracking-tight md:text-3xl">{s.homeFaqTitle}</h2>
-              <p className="mt-3 text-zinc-600">Can&apos;t find your answer? Call or WhatsApp us, we&apos;re happy to help.</p>
+              <p className="mt-3 text-body">Can&apos;t find your answer? Call or WhatsApp us, we&apos;re happy to help.</p>
             </div>
             <div className="divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-white">
               {faqs.slice(0, 6).map((f) => (
@@ -162,7 +162,7 @@ export default async function ContactPage() {
                       +
                     </span>
                   </summary>
-                  <p className="mt-3 text-zinc-600">{f.answer}</p>
+                  <p className="mt-3 text-body">{f.answer}</p>
                 </details>
               ))}
             </div>

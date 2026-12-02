@@ -26,11 +26,11 @@ export default async function GalleryPage() {
         <div className="border-b border-zinc-200 bg-white">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-4 py-4 text-sm text-zinc-500">
             <span>
-              <strong className="text-zinc-900">{items.length}</strong> photos
+              <strong className="text-heading">{items.length}</strong> photos
             </span>
             {categories.size > 0 && (
               <span>
-                <strong className="text-zinc-900">{categories.size}</strong> categories
+                <strong className="text-heading">{categories.size}</strong> categories
               </span>
             )}
             <span className="hidden md:inline">Click any photo to see it full size. Use ← → keys to browse.</span>

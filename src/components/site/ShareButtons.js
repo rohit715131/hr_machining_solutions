@@ -49,7 +49,7 @@ export default function ShareButtons({ url, title, compact = false }) {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      {!compact && <span className="mr-1 text-sm font-semibold text-zinc-700">Share</span>}
+      {!compact && <span className="mr-1 text-sm font-semibold text-body-strong">Share</span>}
       {links.map((l) => (
         <a
           key={l.name}
@@ -58,7 +58,7 @@ export default function ShareButtons({ url, title, compact = false }) {
           rel="noopener"
           aria-label={`Share on ${l.name}`}
           title={`Share on ${l.name}`}
-          className={`flex h-9 w-9 items-center justify-center rounded-full border border-zinc-300 text-zinc-600 transition hover:text-white ${l.color}`}
+          className={`flex h-9 w-9 items-center justify-center rounded-full border border-zinc-300 text-body transition hover:text-white ${l.color}`}
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill={l.name === 'WhatsApp' ? 'none' : 'currentColor'} stroke={l.name === 'WhatsApp' ? 'currentColor' : 'none'} strokeWidth="1.8" aria-hidden>
             <path d={l.icon} />
@@ -68,7 +68,7 @@ export default function ShareButtons({ url, title, compact = false }) {
       <button
         type="button"
         onClick={copy}
-        className="flex h-9 items-center gap-1.5 rounded-full border border-zinc-300 px-3 text-xs font-semibold text-zinc-600 transition hover:border-zinc-900 hover:text-zinc-900"
+        className="flex h-9 items-center gap-1.5 rounded-full border border-zinc-300 px-3 text-xs font-semibold text-body transition hover:border-zinc-900 hover:text-heading"
       >
         <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
           <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />

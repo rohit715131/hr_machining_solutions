@@ -7,7 +7,7 @@ export const metadata = { title: 'Thank you', robots: { index: false } };
 export default async function ThankYouPage() {
   const s = await getSettings();
   return (
-    <section className="bg-machined text-white">
+    <section className="bg-machined bg-banner text-white">
       <div className="mx-auto max-w-2xl px-4 py-24 text-center">
         <p className="text-5xl text-gold">✓</p>
         <h1 className="steel-text mt-4 text-4xl font-extrabold">Thank you!</h1>

@@ -32,7 +32,7 @@ export async function generateMetadata({ params }) {
 
 export default function PostPage({ params }) {
   return (
-    <Suspense fallback={<div className="bg-machined h-80" />}>
+    <Suspense fallback={<div className="bg-machined bg-banner h-80" />}>
       <PostContent params={params} />
     </Suspense>
   );
@@ -62,7 +62,7 @@ async function PostContent({ params }) {
       <div aria-hidden className="read-progress fixed inset-x-0 top-0 z-50 h-1 origin-left bg-gold" />
 
       {/* HERO */}
-      <header className="bg-machined relative overflow-hidden text-white">
+      <header className="bg-machined bg-banner relative overflow-hidden text-white">
         <div aria-hidden className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
         <div className={`relative mx-auto max-w-4xl px-4 pt-10 ${p.coverImage?.url ? 'pb-40 md:pb-52' : 'pb-14 md:pb-16'}`}>
           <Breadcrumbs items={[{ name: 'Blog', href: '/blog' }, { name: p.title }]} siteUrl={url} />
@@ -123,7 +123,7 @@ async function PostContent({ params }) {
             <div className="flex-1">
               <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Written by</p>
               <p className="text-lg font-bold">The team at {s.siteName}</p>
-              <p className="mt-1 text-sm text-zinc-600">{s.aboutShort}</p>
+              <p className="mt-1 text-sm text-body">{s.aboutShort}</p>
             </div>
             <Link href="/about" className="shrink-0 text-sm font-semibold text-gold-dark hover:underline">
               About us
@@ -266,7 +266,7 @@ function TocList({ toc }) {
     <ol className="space-y-1 px-5 pb-4 text-sm lg:px-0 lg:pb-0">
       {toc.map((t) => (
         <li key={t.id} className={t.depth === 3 ? 'pl-4' : ''}>
-          <a href={`#${t.id}`} className="block border-l-2 border-zinc-200 py-1 pl-3 text-zinc-600 transition hover:border-gold hover:text-zinc-900">
+          <a href={`#${t.id}`} className="block border-l-2 border-zinc-200 py-1 pl-3 text-body transition hover:border-gold hover:text-heading">
             {t.text}
           </a>
         </li>

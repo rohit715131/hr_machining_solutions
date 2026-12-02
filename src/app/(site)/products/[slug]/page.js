@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
 
 export default function ProductPage({ params }) {
   return (
-    <Suspense fallback={<div className="bg-machined h-64" />}>
+    <Suspense fallback={<div className="bg-machined bg-banner h-64" />}>
       <ProductDetail params={params} />
     </Suspense>
   );
@@ -46,7 +46,7 @@ async function ProductDetail({ params }) {
 
   return (
     <>
-      <section className="bg-machined text-white">
+      <section className="bg-machined bg-banner text-white">
         <div className="mx-auto max-w-6xl px-4 pt-8">
           <Breadcrumbs items={crumbs} siteUrl={url} />
         </div>
@@ -57,7 +57,7 @@ async function ProductDetail({ params }) {
                 <Img img={main} alt={main.alt || p.name} priority sizes="(max-width: 768px) 100vw, 50vw" className="aspect-[4/3] w-full rounded-xl bg-white object-contain" />
               </a>
             ) : (
-              <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-white/5 text-6xl text-zinc-600">⚙</div>
+              <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-white/5 text-6xl text-body">⚙</div>
             )}
             {rest.length > 0 && (
               <div className="mt-3 grid grid-cols-4 gap-3">
@@ -110,7 +110,7 @@ async function ProductDetail({ params }) {
         <div className="min-w-0 space-y-12">
           <section>
             <h2 className="mb-4 text-xl font-extrabold tracking-tight md:text-2xl">About this product</h2>
-            {p.description ? <Prose md={p.description} /> : <p className="text-zinc-700">{p.shortDescription}</p>}
+            {p.description ? <Prose md={p.description} /> : <p className="text-body-strong">{p.shortDescription}</p>}
           </section>
           <WhyUs settings={s} machines={machines} what="this part" />
           <HowToOrder settings={s} />
@@ -121,7 +121,7 @@ async function ProductDetail({ params }) {
         <aside className="space-y-5 self-start lg:sticky lg:top-24">
           <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-6">
             <h2 className="text-lg font-bold">Enquire about this product</h2>
-            <p className="mb-4 mt-1 text-sm text-zinc-600">Share quantity and drawing, we&apos;ll send a quote.</p>
+            <p className="mb-4 mt-1 text-sm text-body">Share quantity and drawing, we&apos;ll send a quote.</p>
             <QuoteForm page={`/products/${p.slug}`} defaultService={p.name} />
           </div>
           <ContactCard settings={s} message={`Hi, I'm interested in: ${p.name}`} />

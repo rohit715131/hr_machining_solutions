@@ -47,10 +47,10 @@ export default function ProcessSteps({ settings }) {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-xl">
             <h2 className="text-2xl font-extrabold tracking-tight md:text-4xl">{settings.processTitle}</h2>
-            <p className="mt-3 text-zinc-600">{settings.processIntro}</p>
+            <p className="mt-3 text-body">{settings.processIntro}</p>
           </div>
           <p className="text-sm text-zinc-500">
-            {steps.length} steps · <span className="font-semibold text-zinc-800">one point of contact</span>
+            {steps.length} steps · <span className="font-semibold text-heading">one point of contact</span>
           </p>
         </div>
 
@@ -71,10 +71,10 @@ export default function ProcessSteps({ settings }) {
                 </span>
               </div>
               <div className="flex-1 rounded-xl border border-zinc-200 bg-white p-5 transition duration-300 group-hover:-translate-y-1 group-hover:border-gold/60 group-hover:shadow-xl md:mt-6 md:w-full">
-                <h3 className="font-bold text-zinc-900">{st.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-600">{st.text}</p>
+                <h3 className="font-bold text-heading">{st.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-body">{st.text}</p>
                 {st.tag && (
-                  <p className="mt-4 inline-block rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-700 transition group-hover:bg-gold/15 group-hover:text-gold-dark">
+                  <p className="mt-4 inline-block rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-body-strong transition group-hover:bg-gold/15 group-hover:text-gold-dark">
                     {st.tag}
                   </p>
                 )}

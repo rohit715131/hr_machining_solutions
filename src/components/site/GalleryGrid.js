@@ -81,7 +81,7 @@ export default function GalleryGrid({ items }) {
               aria-selected={filter === name}
               onClick={() => setFilter(name)}
               className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition ${
-                filter === name ? 'bg-ink text-white shadow' : 'border border-zinc-300 text-zinc-700 hover:border-gold hover:text-zinc-900'
+                filter === name ? 'bg-ink text-white shadow' : 'border border-zinc-300 text-body-strong hover:border-gold hover:text-heading'
               }`}
             >
               {name} <span className={filter === name ? 'text-gold-light' : 'text-zinc-400'}>{count}</span>

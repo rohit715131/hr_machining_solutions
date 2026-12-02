@@ -33,7 +33,7 @@ export function SpecsCard({ specs, title = 'Specifications' }) {
                 <th scope="row" className="w-2/5 px-4 py-3 text-left font-medium text-zinc-500">
                   {sp.label}
                 </th>
-                <td className="px-4 py-3 font-semibold text-zinc-900">{sp.value}</td>
+                <td className="px-4 py-3 font-semibold text-heading">{sp.value}</td>
               </tr>
             ))}
           </tbody>
@@ -77,7 +77,7 @@ export function WhyUs({ settings, machines = [], what = 'this part' }) {
             </span>
             <span>
               <span className="block font-bold">{it.title}</span>
-              <span className="mt-1 block text-sm text-zinc-600">{it.text}</span>
+              <span className="mt-1 block text-sm text-body">{it.text}</span>
             </span>
           </div>
         ))}
@@ -121,7 +121,7 @@ export function QuoteChecklist({ settings }) {
           <li key={c.title} className="flex gap-3 text-sm">
             <Check />
             <span>
-              <span className="font-semibold text-zinc-900">{c.title}.</span> <span className="text-zinc-600">{c.text}</span>
+              <span className="font-semibold text-heading">{c.title}.</span> <span className="text-body">{c.text}</span>
             </span>
           </li>
         ))}
@@ -191,7 +191,7 @@ export function FaqBlock({ faqs, limit = 4 }) {
               {f.question}
               <span className="text-gold transition group-open:rotate-45">+</span>
             </summary>
-            <p className="mt-2 text-sm text-zinc-600">{f.answer}</p>
+            <p className="mt-2 text-sm text-body">{f.answer}</p>
           </details>
         ))}
       </div>

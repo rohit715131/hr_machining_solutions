@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
 
 export default function ServicePage({ params }) {
   return (
-    <Suspense fallback={<div className="bg-machined h-64" />}>
+    <Suspense fallback={<div className="bg-machined bg-banner h-64" />}>
       <ServiceContent params={params} />
     </Suspense>
   );
@@ -63,7 +63,7 @@ async function ServiceContent({ params }) {
           </div>
           <div id="quote-box" className="mt-12 rounded-xl bg-zinc-50 p-6">
             <h2 className="text-xl font-bold">Request a quote for {sv.title.toLowerCase()}</h2>
-            <p className="mb-5 mt-1 text-sm text-zinc-600">Upload your drawing and we&apos;ll get back to you quickly.</p>
+            <p className="mb-5 mt-1 text-sm text-body">Upload your drawing and we&apos;ll get back to you quickly.</p>
             <QuoteForm page={`/services/${sv.slug}`} defaultService={sv.title} />
           </div>
         </article>
@@ -87,7 +87,7 @@ async function ServiceContent({ params }) {
                   .filter((x) => x.slug !== sv.slug)
                   .map((x) => (
                     <li key={x._id}>
-                      <Link href={`/services/${x.slug}`} className="text-zinc-700 hover:text-gold-dark">
+                      <Link href={`/services/${x.slug}`} className="text-body-strong hover:text-gold-dark">
                         → {x.title}
                       </Link>
                     </li>

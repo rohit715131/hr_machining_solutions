@@ -107,7 +107,7 @@ export function Breadcrumbs({ items, siteUrl }) {
 
 export function PageHero({ title, intro, crumbs, siteUrl }) {
   return (
-    <section className="bg-machined text-white">
+    <section className="bg-machined bg-banner text-white">
       <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
         <Breadcrumbs items={crumbs} siteUrl={siteUrl} />
         <h1 className="steel-text mt-4 text-3xl font-extrabold tracking-tight md:text-5xl">{title}</h1>
@@ -122,8 +122,8 @@ export function SectionHeading({ eyebrow, title, intro, center }) {
   return (
     <div className={`mb-10 ${center ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}`}>
       {eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-dark">{eyebrow}</p>}
-      <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-zinc-900 md:text-4xl">{title}</h2>
-      {intro && <p className="mt-3 text-zinc-600">{intro}</p>}
+      <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-heading md:text-4xl">{title}</h2>
+      {intro && <p className="mt-3 text-body">{intro}</p>}
     </div>
   );
 }
@@ -141,9 +141,9 @@ export function ProductCard({ product }) {
       </div>
       <div className="flex flex-1 flex-col p-4">
         {product.category?.name && <p className="text-xs font-medium uppercase tracking-wider text-gold-dark">{product.category.name}</p>}
-        <h3 className="mt-1 font-bold text-zinc-900 group-hover:text-gold-dark">{product.name}</h3>
-        {product.shortDescription && <p className="mt-1 line-clamp-2 text-sm text-zinc-600">{product.shortDescription}</p>}
-        <span className="mt-auto pt-3 text-sm font-semibold text-zinc-900">View details</span>
+        <h3 className="mt-1 font-bold text-heading group-hover:text-gold-dark">{product.name}</h3>
+        {product.shortDescription && <p className="mt-1 line-clamp-2 text-sm text-body">{product.shortDescription}</p>}
+        <span className="mt-auto pt-3 text-sm font-semibold text-heading">View details</span>
       </div>
     </Link>
   );
@@ -158,8 +158,8 @@ export function ServiceCard({ service }) {
       ) : (
         <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-ink text-xl text-gold-light">⚙</span>
       )}
-      <h3 className="text-lg font-bold text-zinc-900">{service.title}</h3>
-      {service.shortDescription && <p className="mt-2 text-sm text-zinc-600">{service.shortDescription}</p>}
+      <h3 className="text-lg font-bold text-heading">{service.title}</h3>
+      {service.shortDescription && <p className="mt-2 text-sm text-body">{service.shortDescription}</p>}
       <span className="mt-4 inline-block text-sm font-semibold text-gold-dark">Read more</span>
     </Link>
   );

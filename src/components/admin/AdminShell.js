@@ -80,25 +80,25 @@ export default function AdminShell({ children }) {
   return (
     <div className="admin-bg min-h-screen text-slate-800">
       <aside
-        className={`fixed inset-y-0 left-0 z-30 flex w-64 transform flex-col overflow-hidden border-r border-blue-300/50 bg-gradient-to-b from-[#d3e1ff] via-[#dadcff] to-[#cfe8f6] text-slate-800 shadow-[4px_0_24px_-12px_rgba(37,99,235,0.2)] transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-30 flex w-64 transform flex-col overflow-hidden admin-sidebar border-r border-white/5 bg-gradient-to-b from-[#141c38] via-[#1b4a8a] to-[#0f8584] text-slate-100 shadow-[4px_0_30px_-10px_rgba(15,23,42,0.45)] transition-transform duration-300 lg:translate-x-0 ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <span aria-hidden className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-blue-500/25 blur-3xl" />
-        <span aria-hidden className="pointer-events-none absolute -bottom-20 -right-16 h-64 w-64 rounded-full bg-indigo-500/20 blur-3xl" />
-        <div className="relative flex h-20 shrink-0 items-center gap-3 border-b border-blue-300/50 px-5">
+        <span aria-hidden className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-indigo-500/30 blur-3xl" />
+        <span aria-hidden className="pointer-events-none absolute -bottom-20 -right-16 h-64 w-64 rounded-full bg-teal-300/20 blur-3xl" />
+        <div className="relative flex h-20 shrink-0 items-center gap-3 border-b border-white/10 px-5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/hr-mark.webp" alt="" className="h-10 w-10 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 object-contain p-1 shadow-md shadow-blue-900/10" />
+          <img src="/brand/hr-mark.webp" alt="" className="h-10 w-10 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 object-contain p-1 ring-1 ring-white/15 shadow-lg shadow-black/20" />
           <div className="leading-tight">
-            <p className="text-sm font-semibold text-slate-900">HR Machining</p>
-            <p className="bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-[11px] font-semibold uppercase tracking-[0.18em] text-transparent">Admin panel</p>
+            <p className="text-sm font-semibold text-white">HR Machining</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-200">Admin panel</p>
           </div>
         </div>
 
         <nav onScroll={showScrollbar} className="admin-scroll relative flex-1 overflow-y-auto px-3 pb-4 text-sm">
           {NAV.map((n, i) =>
             n.group ? (
-              <p key={i} className="mb-1.5 mt-5 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-blue-950/70">
+              <p key={i} className="mb-1.5 mt-5 px-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-cyan-100/60">
                 {n.group}
               </p>
             ) : (
@@ -109,18 +109,18 @@ export default function AdminShell({ children }) {
                 aria-current={active(n.href) ? 'page' : undefined}
                 className={`group mb-0.5 flex items-center gap-3 rounded-xl px-3 py-2 transition ${
                   active(n.href)
-                    ? 'bg-gradient-to-r from-blue-600 to-indigo-500 font-medium text-white shadow-md shadow-blue-600/25'
-                    : 'hover:bg-white/70 hover:text-blue-700 hover:shadow-sm'
+                    ? 'bg-white/15 font-semibold text-white shadow-lg shadow-black/10 ring-1 ring-inset ring-white/20'
+                    : 'text-slate-200 hover:bg-white/10 hover:text-white'
                 }`}
               >
-                <span className={active(n.href) ? 'text-white' : 'text-slate-600 group-hover:text-blue-600'}>
+                <span className={active(n.href) ? 'text-cyan-200' : 'text-slate-300 group-hover:text-cyan-200'}>
                   <Icon d={n.icon} />
                 </span>
                 <span className="flex-1">{n.label}</span>
                 {n.badge === 'newLeads' && newLeads > 0 && (
                   <span
                     className={`min-w-5 rounded-full px-1.5 py-0.5 text-center text-[11px] font-bold leading-none ${
-                      active(n.href) ? 'bg-white text-blue-700' : 'bg-blue-600 text-white'
+                      active(n.href) ? 'bg-white text-blue-800' : 'bg-cyan-400 text-slate-900'
                     }`}
                   >
                     {newLeads}
@@ -131,12 +131,12 @@ export default function AdminShell({ children }) {
           )}
         </nav>
 
-        <div className="relative shrink-0 border-t border-blue-300/50 bg-white/30 p-3 backdrop-blur">
+        <div className="relative shrink-0 border-t border-white/10 bg-black/10 p-3 backdrop-blur">
           <div className="flex gap-1.5">
-            <a href="/" target="_blank" className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-white/80 px-3 py-2.5 text-xs font-medium text-blue-700 shadow-sm transition hover:bg-white">
+            <a href="/" target="_blank" className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-white/15 px-3 py-2.5 text-xs font-medium text-white ring-1 ring-inset ring-white/15 transition hover:bg-white/25">
               <Icon d={I.globe} className="h-4 w-4" /> View site
             </a>
-            <button onClick={logout} className="flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-medium text-slate-700 transition hover:bg-white/70 hover:text-red-600">
+            <button onClick={logout} className="flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-medium text-slate-200 transition hover:bg-white/10 hover:text-rose-200">
               <Icon d={I.logout} className="h-4 w-4" /> Log out
             </button>
           </div>

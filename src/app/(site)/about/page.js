@@ -43,7 +43,7 @@ export default async function AboutPage() {
   return (
     <>
       {/* HERO */}
-      <section className="bg-machined relative overflow-hidden text-white">
+      <section className="bg-machined bg-banner relative overflow-hidden text-white">
         <div aria-hidden className="absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 md:grid-cols-[1.2fr_1fr] md:py-20">
           <div>
@@ -79,7 +79,7 @@ export default async function AboutPage() {
           <dl className="mx-auto grid max-w-6xl grid-cols-2 px-4 md:grid-cols-4 md:divide-x md:divide-zinc-200">
             {facts.map((f) => (
               <div key={f.label} className="py-7 text-center">
-                <dd className="text-4xl font-extrabold text-zinc-900">{f.value}</dd>
+                <dd className="text-4xl font-extrabold text-heading">{f.value}</dd>
                 <dt className="mt-1 text-sm text-zinc-500">{f.label}</dt>
               </div>
             ))}
@@ -92,7 +92,7 @@ export default async function AboutPage() {
         <div>
           <h2 className="text-2xl font-extrabold tracking-tight md:text-4xl">{s.aboutStoryTitle}</h2>
           <div className="mt-2 h-1 w-16 rounded-full bg-gold" />
-          <div className="mt-6">{s.aboutContent ? <Prose md={storyBody(s.aboutContent, s.aboutStoryTitle)} className="prose-article text-[17px]" /> : <p className="text-lg text-zinc-700">{s.aboutShort}</p>}</div>
+          <div className="mt-6">{s.aboutContent ? <Prose md={storyBody(s.aboutContent, s.aboutStoryTitle)} className="prose-article text-[17px]" /> : <p className="text-lg text-body-strong">{s.aboutShort}</p>}</div>
         </div>
         <aside className="space-y-4 self-start md:sticky md:top-24">
           <div className="rounded-2xl border border-zinc-200 p-6">
@@ -156,7 +156,7 @@ export default async function AboutPage() {
                     </svg>
                   </span>
                   <h3 className="relative mt-5 text-lg font-bold">{v.title}</h3>
-                  <p className="relative mt-2 text-sm leading-relaxed text-zinc-600">{v.text}</p>
+                  <p className="relative mt-2 text-sm leading-relaxed text-body">{v.text}</p>
                 </div>
               ))}
             </div>
@@ -204,7 +204,7 @@ export default async function AboutPage() {
                 <h3 className="font-bold">Industries we work for</h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {industries.map((ind) => (
-                    <li key={ind._id} className="rounded-full border border-zinc-300 px-3 py-1.5 text-sm text-zinc-700">
+                    <li key={ind._id} className="rounded-full border border-zinc-300 px-3 py-1.5 text-sm text-body-strong">
                       {ind.name}
                     </li>
                   ))}
@@ -223,7 +223,7 @@ export default async function AboutPage() {
         <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-[1fr_1.4fr]">
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight">Visit the workshop</h2>
-            <p className="mt-3 text-zinc-600">Bring a sample or your drawing and we can talk through the job in person.</p>
+            <p className="mt-3 text-body">Bring a sample or your drawing and we can talk through the job in person.</p>
             <address className="mt-6 space-y-3 text-sm not-italic">
               <p>
                 <span className="block text-zinc-500">Address</span>

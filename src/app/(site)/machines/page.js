@@ -35,7 +35,7 @@ export default async function MachinesPage() {
           <dl className="mx-auto grid max-w-6xl grid-cols-2 divide-zinc-200 px-4 md:grid-cols-4 md:divide-x">
             {glance.map((g) => (
               <div key={g.label} className="py-6 text-center md:py-8">
-                <dd className="text-3xl font-extrabold text-zinc-900 md:text-4xl">{g.value}</dd>
+                <dd className="text-3xl font-extrabold text-heading md:text-4xl">{g.value}</dd>
                 <dt className="mt-1 text-sm text-zinc-500">{g.label}</dt>
               </div>
             ))}
@@ -83,7 +83,7 @@ export default async function MachinesPage() {
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <h2 className="text-lg font-bold">{m.name}</h2>
-                  {m.description && <p className="mt-1 text-sm text-zinc-600">{m.description}</p>}
+                  {m.description && <p className="mt-1 text-sm text-body">{m.description}</p>}
                   {m.specs?.length > 0 && (
                     <details className="group/specs mt-4 rounded-lg border border-zinc-200 bg-zinc-50">
                       <summary className="flex cursor-pointer items-center justify-between px-3 py-2 text-sm font-semibold">
@@ -142,7 +142,7 @@ export default async function MachinesPage() {
                 <span className="absolute right-4 top-3 text-4xl font-black text-zinc-100 transition group-hover:text-gold/20">{String(i + 1).padStart(2, '0')}</span>
                 {ind.image?.url && <Img img={{ ...ind.image, url: ind.image.thumb || ind.image.url, width: undefined }} alt={ind.name} className="mb-3 aspect-[16/10] w-full rounded-lg object-cover" />}
                 <h3 className="relative font-bold">{ind.name}</h3>
-                <p className="relative mt-1 text-sm text-zinc-600">{ind.description || `Machined parts for ${ind.name.toLowerCase()} customers.`}</p>
+                <p className="relative mt-1 text-sm text-body">{ind.description || `Machined parts for ${ind.name.toLowerCase()} customers.`}</p>
               </div>
             ))}
           </div>

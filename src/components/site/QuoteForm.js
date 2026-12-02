@@ -10,7 +10,7 @@ const input =
  * still works as a plain HTML form without it.
  */
 export default function QuoteForm({ services = [], page = '/get-quote', defaultService = '', dark = false }) {
-  const label = `mb-1 block text-sm font-medium ${dark ? 'text-zinc-200' : 'text-zinc-800'}`;
+  const label = `mb-1 block text-sm font-medium ${dark ? 'text-zinc-200' : 'text-heading'}`;
   return (
     <EnquiryForm className="grid gap-4 sm:grid-cols-2">
       <input type="hidden" name="page" value={page} />
@@ -77,7 +77,7 @@ export default function QuoteForm({ services = [], page = '/get-quote', defaultS
           name="attachment"
           type="file"
           accept=".pdf,.jpg,.jpeg,.png,.webp,.dxf,.dwg,.step,.stp,.igs,.iges,.zip"
-          className={`block w-full text-sm ${dark ? 'text-zinc-300' : 'text-zinc-600'} file:mr-3 file:rounded-md file:border-0 file:bg-zinc-200 file:px-3 file:py-2 file:text-sm file:font-medium file:text-zinc-900`}
+          className={`block w-full text-sm ${dark ? 'text-zinc-300' : 'text-body'} file:mr-3 file:rounded-md file:border-0 file:bg-zinc-200 file:px-3 file:py-2 file:text-sm file:font-medium file:text-zinc-900`}
         />
         <p className={`mt-1 text-xs ${dark ? 'text-zinc-400' : 'text-zinc-500'}`}>PDF, image, DXF, DWG, STEP or ZIP · max {ATTACHMENT_MAX_MB} MB</p>
       </div>
@@ -85,7 +85,7 @@ export default function QuoteForm({ services = [], page = '/get-quote', defaultS
         <button className="w-full rounded-md bg-gold px-6 py-3 font-semibold text-on-gold transition hover:bg-gold-light sm:w-auto">Send enquiry →</button>
         <p className={`mt-3 text-xs ${dark ? 'text-zinc-400' : 'text-zinc-500'}`}>
           We use your details only to reply to this enquiry. See our{' '}
-          <a href="/privacy-policy" className={`underline ${dark ? 'hover:text-white' : 'hover:text-zinc-800'}`}>
+          <a href="/privacy-policy" className={`underline ${dark ? 'hover:text-white' : 'hover:text-heading'}`}>
             Privacy Policy
           </a>
           .

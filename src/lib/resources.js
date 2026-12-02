@@ -197,6 +197,10 @@ export const settingsSections = [
     fields: [
       { name: 'themeAccent', type: 'color', label: 'Accent colour', default: '#c9a23a', help: 'Buttons, links, highlights and the banner animation. Default is the logo gold.' },
       { name: 'themeDark', type: 'color', label: 'Dark colour', default: '#0e0f11', help: 'Header, footer and dark sections. Keep it very dark so white text stays readable.' },
+      { name: 'themeBanner', type: 'color', label: 'Banner background colour', default: '', help: 'The big banner at the top of every page. Leave empty to use the dark colour. A slightly lighter shade makes the banner icons easier to see.' },
+      { name: 'themeHeading', type: 'color', label: 'Heading colour', default: '#18181b', help: 'Headings (H1–H4) and dark text on white sections.' },
+      { name: 'themeText', type: 'color', label: 'Paragraph text colour', default: '#52525b', help: 'Normal paragraph text on white sections.' },
+      { name: 'themeButtonText', type: 'color', label: 'Button text colour', default: '', help: 'Text on accent-coloured buttons. Leave empty to pick black or white automatically.' },
     ],
   },
   {

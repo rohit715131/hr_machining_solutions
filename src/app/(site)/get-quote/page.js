@@ -32,7 +32,7 @@ export default async function QuotePage() {
   return (
     <>
       {/* HERO */}
-      <section className="bg-machined relative overflow-hidden text-white">
+      <section className="bg-machined bg-banner relative overflow-hidden text-white">
         <div aria-hidden className="absolute -left-24 -top-24 h-96 w-96 rounded-full bg-gold/10 blur-3xl" />
         <div
           aria-hidden
@@ -104,7 +104,7 @@ export default async function QuotePage() {
             </div>
 
             {/* quotation card */}
-            <div className="absolute bottom-2 right-0 w-[72%] rotate-2 rounded-2xl bg-white p-5 text-zinc-900 shadow-2xl ring-1 ring-black/5">
+            <div className="absolute bottom-2 right-0 w-[72%] rotate-2 rounded-2xl bg-white p-5 text-heading shadow-2xl ring-1 ring-black/5">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -147,7 +147,7 @@ export default async function QuotePage() {
       {/* FORM */}
       <section className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:py-16 lg:grid-cols-[1.5fr_1fr]">
         <div id="quote-form" className="scroll-mt-24 overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-xl shadow-black/5">
-          <ol className="grid grid-cols-3 border-b border-zinc-200 bg-zinc-50 text-center text-xs font-semibold text-zinc-600 sm:text-sm">
+          <ol className="grid grid-cols-3 border-b border-zinc-200 bg-zinc-50 text-center text-xs font-semibold text-body sm:text-sm">
             {FORM_STEPS.map((st, i) => (
               <li key={st} className="flex flex-col items-center gap-1.5 px-2 py-3 sm:flex-row sm:justify-center sm:gap-2">
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-[11px] text-white">{i + 1}</span>
@@ -157,7 +157,7 @@ export default async function QuotePage() {
           </ol>
           <div className="p-6 md:p-8">
             <h2 className="text-2xl font-extrabold tracking-tight">{s.quoteFormTitle}</h2>
-            <p className="mb-6 mt-1 text-sm text-zinc-600">{s.quoteFormIntro}</p>
+            <p className="mb-6 mt-1 text-sm text-body">{s.quoteFormIntro}</p>
             <QuoteForm services={services} page="/get-quote" />
           </div>
         </div>
@@ -183,7 +183,7 @@ export default async function QuotePage() {
             <h2 className="font-bold">Drawing formats we accept</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {FORMATS.map((f) => (
-                <li key={f} className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-xs font-semibold text-zinc-700">
+                <li key={f} className="rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-xs font-semibold text-body-strong">
                   {f}
                 </li>
               ))}

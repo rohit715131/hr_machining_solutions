@@ -56,7 +56,7 @@ export default async function BlogPage() {
                     {featured.title}
                   </Link>
                 </h2>
-                {featured.excerpt && <p className="mt-3 text-zinc-600">{featured.excerpt}</p>}
+                {featured.excerpt && <p className="mt-3 text-body">{featured.excerpt}</p>}
                 <span className="mt-6 inline-flex items-center gap-2 font-semibold">
                   Read the article <span className="transition group-hover:translate-x-1">→</span>
                 </span>
@@ -91,7 +91,7 @@ export default async function BlogPage() {
                   <ul className="space-y-2 text-sm">
                     {services.slice(0, 6).map((sv) => (
                       <li key={sv._id}>
-                        <Link href={`/services/${sv.slug}`} className="group/l flex items-center justify-between text-zinc-700 hover:text-gold-dark">
+                        <Link href={`/services/${sv.slug}`} className="group/l flex items-center justify-between text-body-strong hover:text-gold-dark">
                           {sv.title}
                           <span className="opacity-0 transition group-hover/l:opacity-100">→</span>
                         </Link>

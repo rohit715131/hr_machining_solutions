@@ -5,7 +5,7 @@ import { marked } from 'marked';
 import { api, uploadImages } from './api';
 import { toast } from '@/components/Toaster';
 import { STATUS_OPTIONS, getResource } from '@/lib/resources';
-import { ACCENT_PRESETS, DARK_PRESETS, THEME_DEFAULTS, contrastWithWhite } from '@/lib/theme';
+import { THEME_PRESETS, contrast, contrastWithWhite, resolveTheme } from '@/lib/theme';
 
 export const inputCls =
   'w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-[inset_0_1px_2px_rgba(15,23,42,0.04)] outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 disabled:bg-slate-50 disabled:text-slate-500';
@@ -375,9 +375,29 @@ export function FileView({ field, value }) {
   );
 }
 
+const AUTO_LABEL = {
+  themeBanner: 'Same as dark colour',
+  themeButtonText: 'Automatic',
+};
+
 export function ColorField({ field, value, onChange, doc }) {
-  const current = /^#[0-9a-f]{6}$/i.test(value || '') ? value : field.default;
-  const isAccent = field.name === 'themeAccent';
+  const theme = resolveTheme({ ...doc, [field.name]: value });
+  const valid = /^#[0-9a-f]{6}$/i.test(value || '');
+  // Optional colours (empty default) show what is used right now when left blank.
+  const shown = { themeBanner: theme.banner, themeButtonText: theme.buttonText }[field.name];
+  const current = valid ? value.toLowerCase() : shown || field.default;
+  const presets = THEME_PRESETS[field.name] || [];
+  const optional = !field.default;
+
+  let warning = '';
+  if ((field.name === 'themeDark' && contrastWithWhite(current) < 7) || (field.name === 'themeBanner' && contrastWithWhite(current) < 4.5)) {
+    warning = 'This colour is quite light. White text on it may be hard to read. Pick a darker shade.';
+  } else if ((field.name === 'themeHeading' || field.name === 'themeText') && contrastWithWhite(current) < 4.5) {
+    warning = 'This colour is too light to read on a white background. Pick a darker shade.';
+  } else if (field.name === 'themeButtonText' && contrast(current, theme.accent) < 3) {
+    warning = 'This text colour is hard to read on the accent colour. Try black or white.';
+  }
+
   return (
     <div>
       <Label field={field} />
@@ -390,46 +410,47 @@ export function ColorField({ field, value, onChange, doc }) {
           aria-label={`${field.label} picker`}
         />
         <input
-          className={`${inputCls.replace("w-full", "w-32")} font-mono uppercase`}
+          className={`${inputCls.replace('w-full', 'w-32')} font-mono uppercase`}
           value={value || ''}
-          placeholder={field.default}
+          placeholder={field.default || 'Auto'}
           maxLength={7}
           onChange={(e) => onChange(e.target.value.trim())}
         />
+        {optional && !value && (
+          <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-200">{AUTO_LABEL[field.name] || 'Default'}</span>
+        )}
         {value && value !== field.default && (
           <button type="button" onClick={() => onChange(field.default)} className="text-xs text-slate-600 underline hover:text-slate-800">
-            Reset to default
+            {optional ? `Use ${(AUTO_LABEL[field.name] || 'default').toLowerCase()}` : 'Reset to default'}
           </button>
         )}
       </div>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {(isAccent ? ACCENT_PRESETS : DARK_PRESETS).map((p) => (
-          <button
-            key={p.name}
-            type="button"
-            title={`${p.name} ${p.value}`}
-            onClick={() => onChange(p.value)}
-            className={`flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs ${current.toLowerCase() === p.value ? 'border-blue-500 bg-blue-50 text-blue-700 ring-2 ring-blue-500/15' : 'border-slate-200 bg-white hover:border-blue-300'}`}
-          >
-            <span className="h-4 w-4 rounded-full border border-black/10" style={{ background: p.value }} />
-            {p.name}
-          </button>
-        ))}
-      </div>
-      {!isAccent && contrastWithWhite(current) < 7 && (
-        <p className="mt-2 rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-800">
-          This colour is quite light. White text on the header, footer and banners may be hard to read. Pick a darker shade.
-        </p>
+      {presets.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {presets.map((p) => (
+            <button
+              key={p.name}
+              type="button"
+              title={`${p.name} ${p.value}`}
+              onClick={() => onChange(p.value)}
+              className={`flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs ${valid && current === p.value ? 'border-blue-500 bg-blue-50 text-blue-700 ring-2 ring-blue-500/15' : 'border-slate-200 bg-white hover:border-blue-300'}`}
+            >
+              <span className="h-4 w-4 rounded-full border border-black/10" style={{ background: p.value }} />
+              {p.name}
+            </button>
+          ))}
+        </div>
       )}
+      {warning && <p className="mt-2 rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-800">{warning}</p>}
       <Help text={field.help} />
-      {!isAccent && <SitePreview accent={/^#[0-9a-f]{6}$/i.test(doc?.themeAccent || '') ? doc.themeAccent : THEME_DEFAULTS.themeAccent} dark={current} />}
+      {field.name === 'themeButtonText' && <SitePreview theme={theme} />}
     </div>
   );
 }
 
 /** Small mock of the website so theme changes are visible before saving. */
-function SitePreview({ accent, dark }) {
-  const on = onColor(accent);
+function SitePreview({ theme }) {
+  const { accent, dark, banner, heading, text, buttonText } = theme;
   return (
     <div className="mt-5">
       <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-600">Live preview (before saving)</p>
@@ -445,42 +466,43 @@ function SitePreview({ accent, dark }) {
             <span>Gallery</span>
             <span>Contact</span>
           </span>
-          <span className="rounded px-2 py-1 text-[11px] font-semibold" style={{ background: accent, color: on }}>
+          <span className="rounded px-2 py-1 text-[11px] font-semibold" style={{ background: accent, color: buttonText }}>
             Get a Quote
           </span>
         </div>
         {/* banner */}
-        <div className="px-4 py-5" style={{ background: dark, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-          <p className="text-[11px] text-slate-500">Machine shop · Ghaziabad</p>
+        <div className="relative overflow-hidden px-4 py-5" style={{ background: banner, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+          <svg aria-hidden viewBox="0 0 24 24" className="absolute -right-3 -top-3 h-20 w-20 opacity-20" fill="none" stroke={accent} strokeWidth="1.5">
+            <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" />
+          </svg>
+          <p className="text-[11px] text-slate-400">Machine shop · Ghaziabad</p>
           <p className="mt-1 text-lg font-extrabold leading-tight text-white">Lathe &amp; milling job work</p>
-          <span className="mt-3 inline-block rounded px-3 py-1.5 text-[11px] font-semibold" style={{ background: accent, color: on }}>
+          <span className="mt-3 inline-block rounded px-3 py-1.5 text-[11px] font-semibold" style={{ background: accent, color: buttonText }}>
             Send us your drawing
           </span>
         </div>
         {/* light content */}
-        <div className="flex gap-2 bg-white px-4 py-4">
-          {['Lathe', 'Milling', 'Grinding'].map((t) => (
-            <div key={t} className="flex-1 rounded border border-slate-200 p-2">
-              <div className="h-1 w-6 rounded" style={{ background: accent }} />
-              <p className="mt-1.5 text-[11px] font-semibold text-slate-800">{t}</p>
-            </div>
-          ))}
+        <div className="bg-white px-4 py-4">
+          <p className="text-sm font-extrabold" style={{ color: heading }}>What we do</p>
+          <p className="mt-1 text-[11px]" style={{ color: text }}>Turning, milling and grinding to your drawing.</p>
+          <div className="mt-3 flex gap-2">
+            {['Lathe', 'Milling', 'Grinding'].map((t) => (
+              <div key={t} className="flex-1 rounded border border-slate-200 p-2">
+                <div className="h-1 w-6 rounded" style={{ background: accent }} />
+                <p className="mt-1.5 text-[11px] font-semibold" style={{ color: heading }}>{t}</p>
+              </div>
+            ))}
+          </div>
         </div>
         {/* footer */}
-        <div className="flex items-center justify-between px-4 py-3 text-[11px] text-slate-500" style={{ background: dark }}>
+        <div className="flex items-center justify-between px-4 py-3 text-[11px] text-slate-400" style={{ background: dark }}>
           <span>© HR Machining Solutions</span>
           <span style={{ color: accent }}>Privacy Policy</span>
         </div>
       </div>
-      <p className="mt-2 text-xs text-slate-600">Dark colour is used for the header, footer, page banners and dark cards. Click “Save settings” to apply it to the website.</p>
+      <p className="mt-2 text-xs text-slate-600">Click “Save settings” to apply these colours to the website.</p>
     </div>
   );
-}
-
-function onColor(hex) {
-  const n = parseInt(hex.slice(1), 16);
-  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.55 ? '#000' : '#fff';
 }
 
 /** Repeatable list of small records, e.g. steps (title + text) or materials (name + note). */

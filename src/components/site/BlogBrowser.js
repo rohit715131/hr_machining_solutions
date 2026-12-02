@@ -46,7 +46,7 @@ export default function BlogBrowser({ posts, featuredId }) {
               type="button"
               aria-pressed={sort === k}
               onClick={() => setSort(k)}
-              className={`rounded-md px-3 py-1.5 ${sort === k ? 'bg-ink font-semibold text-white' : 'text-zinc-600 hover:text-zinc-900'}`}
+              className={`rounded-md px-3 py-1.5 ${sort === k ? 'bg-ink font-semibold text-white' : 'text-body hover:text-heading'}`}
             >
               {label}
             </button>
@@ -94,8 +94,8 @@ export default function BlogBrowser({ posts, featuredId }) {
                     {p.title}
                   </Link>
                 </h3>
-                {p.excerpt && <p className="mt-2 line-clamp-2 text-sm text-zinc-600">{p.excerpt}</p>}
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-zinc-900">
+                {p.excerpt && <p className="mt-2 line-clamp-2 text-sm text-body">{p.excerpt}</p>}
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-heading">
                   Read article <span className="transition group-hover:translate-x-1">→</span>
                 </span>
               </div>
