@@ -14,14 +14,16 @@ export default async function HomePage() {
   const [s, services, featured, latest, machines, industries, testimonials, faqs] = await Promise.all([
     getSettings(),
     getServices(),
-    getProducts({ featured: true, limit: 4 }),
-    getProducts({ limit: 4 }),
+    getProducts({ featured: true, limit: HOME_PRODUCTS }),
+    getProducts({ limit: HOME_PRODUCTS * 2 }),
     getMachines(),
     getIndustries(),
     getTestimonials(),
     getFaqs(),
   ]);
-  const products = featured.length ? featured : latest;
+  // Featured products first, then fill up to HOME_PRODUCTS with the rest.
+  const featuredIds = new Set(featured.map((p) => String(p._id)));
+  const products = [...featured, ...latest.filter((p) => !featuredIds.has(String(p._id)))].slice(0, HOME_PRODUCTS);
   const stats = s.stats || [];
 
   return (
